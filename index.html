@@ -7,10 +7,10 @@
 
   <!-- ربط PWA -->
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#b33939" />
+  <meta name="theme-color" content="#2481cc" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
-  <!-- خط الرقعة (بديل الويب + احتياطي محلي) -->
+  <!-- خط الرقعة -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
@@ -24,16 +24,18 @@
     }
 
     :root {
-      --paper: #fdf8f0;
-      --paper-dark: #f4ecdd;
-      --ink: #2c241e;
-      --muted: #7a6b5d;
-      --line: #cfe0ee;
-      --margin: #d96b6b;
-      --accent: #b33939;
-      --accent-soft: rgba(179, 57, 57, 0.12);
-      --green: #218c5a;
-      --shadow: 0 4px 18px rgba(44, 36, 30, 0.08);
+      --tg-blue: #2481cc;
+      --tg-blue-dark: #1d6aa8;
+      --tg-bg: #ffffff;
+      --tg-chat-bg: #e4eef7;
+      --tg-panel: #f4f6f8;
+      --tg-border: #e6eaee;
+      --tg-text: #1c242b;
+      --tg-muted: #707579;
+      --tg-bubble-out: #eeffde;
+      --tg-bubble-in: #ffffff;
+      --tg-green: #2ca05a;
+      --tg-red: #d64545;
     }
 
     * {
@@ -45,170 +47,339 @@
       margin: 0;
       padding: 0;
       font-family: "YawmiRuqaa", "Aref Ruqaa", serif;
-      background-color: #e8dfd1;
-      color: var(--ink);
+      background: #dce3ea;
+      color: var(--tg-text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
     }
 
-    /* غلاف الكراسة */
-    .notebook {
+    .app {
       width: 100%;
       max-width: 520px;
       min-height: 100vh;
-      background-color: var(--paper);
-      background-image:
-        linear-gradient(to left, transparent 34px, var(--margin) 34px, var(--margin) 35px, transparent 35px, transparent 38px, var(--margin) 38px, var(--margin) 39px, transparent 39px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, var(--line) 33px, var(--line) 34px);
-      background-position: 0 0, 0 64px;
+      background: var(--tg-bg);
       position: relative;
-      padding-bottom: 92px;
-      box-shadow: 0 0 28px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 68px;
+      box-shadow: 0 0 26px rgba(0, 0, 0, 0.12);
     }
 
-    /* ثقوب سلك الكراسة */
-    .notebook::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      right: calc(50% - 260px + 8px);
-      width: 14px;
-      height: 100vh;
-      background-image: radial-gradient(circle, #e8dfd1 5px, #cbbca8 6px, transparent 6.5px);
-      background-size: 14px 36px;
-      background-repeat: repeat-y;
-      pointer-events: none;
-      z-index: 2;
-    }
-    @media (max-width: 520px) {
-      .notebook::before {
-        right: 8px;
-      }
-    }
-
-    /* الشريط العلوي */
-    .header {
+    /* الهيدر العلوي بأسلوب تليجرام */
+    .tg-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(253, 248, 240, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--margin);
-      padding: 10px 44px 10px 10px;
+      z-index: 30;
+      background: var(--tg-blue);
+      color: #fff;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .tg-header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .brand {
+    .tg-brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-size: 1.35rem;
       font-weight: 700;
-      color: var(--accent);
     }
 
-    .header-actions {
+    .tg-status {
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 8px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .tg-actions {
       display: flex;
       align-items: center;
       gap: 5px;
       flex-wrap: wrap;
     }
 
-    .save-badge {
-      font-size: 0.78rem;
-      color: var(--green);
-      background: rgba(33, 140, 90, 0.1);
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .cloud-btn {
-      border: 1px solid rgba(179, 57, 57, 0.35);
-      background: #fff;
-      color: var(--accent);
+    .tg-action-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
       border-radius: 10px;
-      padding: 3px 7px;
-      font-size: 0.78rem;
+      padding: 3px 8px;
       font-family: inherit;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* المحتوى الرئيسي */
-    .content {
-      padding: 16px 48px 16px 16px;
-    }
-
+    /* التبويبات */
     .tab-panel {
       display: none;
-      animation: fadeIn 0.2s ease;
+      flex: 1;
     }
     .tab-panel.active {
-      display: block;
+      display: flex;
+      flex-direction: column;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* 1. قائمة المحادثات (الأيام) */
+    .search-box {
+      padding: 8px 12px;
+      background: var(--tg-panel);
+      border-bottom: 1px solid var(--tg-border);
     }
 
-    .section-title {
-      margin: 0 0 12px 0;
-      font-size: 1.3rem;
-      color: var(--accent);
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--tg-border);
+      border-radius: 18px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--tg-border);
+      cursor: pointer;
+      background: #fff;
+    }
+    .chat-row:active {
+      background: #f1f6fb;
+    }
+
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2481cc, #50a8eb);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .chat-avatar.today {
+      background: linear-gradient(135deg, #2ca05a, #4cc378);
+    }
+
+    .chat-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .chat-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--tg-text);
+    }
+
+    .chat-date {
+      font-size: 0.8rem;
+      color: var(--tg-muted);
+    }
+
+    .chat-preview {
+      font-size: 0.92rem;
+      color: var(--tg-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-badge {
+      background: var(--tg-blue);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+    .chat-badge.done {
+      background: var(--tg-green);
+    }
+
+    /* 2. شاشة الشات (اليوم) */
+    .chat-screen {
+      background: var(--tg-chat-bg);
+      background-image: radial-gradient(rgba(36, 129, 204, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+      padding: 12px;
+      gap: 10px;
+      min-height: calc(100vh - 155px);
+    }
+
+    .chat-day-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .mood-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mood-pill {
+      border: 1px solid var(--tg-border);
+      background: #f8fafc;
+      border-radius: 99px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .mood-pill.active {
+      background: var(--tg-blue);
+      border-color: var(--tg-blue);
+      color: #fff;
+    }
+
+    .bubble {
+      max-width: 92%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      position: relative;
+    }
+
+    .bubble.out {
+      background: var(--tg-bubble-out);
+      align-self: flex-start;
+      border-top-right-radius: 4px;
+      width: 100%;
+    }
+
+    .bubble.in {
+      background: var(--tg-bubble-in);
+      align-self: flex-end;
+      border-top-left-radius: 4px;
+      width: 100%;
+    }
+
+    .bubble-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--tg-blue);
+      margin-bottom: 4px;
+    }
+
+    .note-input {
+      width: 100%;
+      min-height: 150px;
+      border: none;
+      background: transparent;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      outline: none;
+      color: var(--tg-text);
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-top: auto;
+    }
+
+    .composer-row input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 1.02rem;
+      padding: 4px 8px;
+    }
+
+    .send-btn {
+      background: var(--tg-blue);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 3. التقويم & المكررة */
+    .pane-pad {
+      padding: 12px;
+      background: var(--tg-panel);
+      flex: 1;
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid #e2d6c4;
+      background: #fff;
+      border: 1px solid var(--tg-border);
       border-radius: 14px;
       padding: 12px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(44, 36, 30, 0.04);
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
 
-    /* التقويم */
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .cal-nav-btn {
-      background: var(--paper-dark);
-      border: 1px solid #d8cab6;
-      color: var(--ink);
+    .cal-nav {
+      border: 1px solid var(--tg-border);
+      background: var(--tg-panel);
+      border-radius: 10px;
       width: 34px;
       height: 34px;
-      border-radius: 10px;
       font-size: 1.15rem;
-      cursor: pointer;
-    }
-
-    .cal-month-label {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-
-    .today-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
       cursor: pointer;
     }
 
@@ -220,10 +391,9 @@
     }
 
     .cal-weekdays div {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--tg-muted);
       font-weight: 700;
-      color: var(--muted);
-      padding-bottom: 4px;
     }
 
     .cal-day {
@@ -233,28 +403,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
       font-weight: 700;
-      cursor: pointer;
       position: relative;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid transparent;
+      cursor: pointer;
+      background: #f8fafc;
     }
-
-    .cal-day.empty {
-      background: transparent;
-      cursor: default;
-    }
-
-    .cal-day.is-today {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .cal-day.is-selected {
-      background: var(--accent);
-      color: #fff;
-    }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.is-today { border: 2px solid var(--tg-blue); color: var(--tg-blue); }
+    .cal-day.is-selected { background: var(--tg-blue); color: #fff; }
 
     .cal-dots {
       display: flex;
@@ -262,69 +418,10 @@
       position: absolute;
       bottom: 4px;
     }
-
-    .dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-    }
-    .dot.note { background: #b33939; }
-    .dot.recurring { background: #218c5a; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; }
+    .dot.note { background: var(--tg-blue); }
+    .dot.rec { background: var(--tg-green); }
     .cal-day.is-selected .dot { background: #fff; }
-
-    /* المهام المكررة */
-    .progress-wrap {
-      margin-bottom: 14px;
-    }
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: #e5dac9;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--green);
-      transition: width 0.25s ease;
-    }
-
-    .add-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .add-row input {
-      flex: 1;
-      padding: 8px 12px;
-      border: 1px solid #d5c7b2;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 1.05rem;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
 
     .list-item {
       display: flex;
@@ -333,110 +430,41 @@
       gap: 8px;
       padding: 10px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #e6dac8;
+      background: #fff;
+      border: 1px solid var(--tg-border);
       margin-bottom: 8px;
     }
-
     .list-item.done {
-      background: rgba(33, 140, 90, 0.08);
-      border-color: rgba(33, 140, 90, 0.3);
-    }
-
-    .item-main {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
+      background: #f1fbf4;
+      border-color: #b7e4c7;
     }
 
     .check-btn {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      border: 2px solid var(--accent);
+      border: 2px solid var(--tg-blue);
       background: #fff;
       color: #fff;
-      font-size: 0.95rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-
     .list-item.done .check-btn {
-      background: var(--green);
-      border-color: var(--green);
+      background: var(--tg-green);
+      border-color: var(--tg-green);
     }
 
-    .item-text {
-      display: flex;
-      flex-direction: column;
-    }
+    .item-main { display: flex; align-items: center; gap: 10px; flex: 1; }
+    .item-title { font-weight: 700; font-size: 1.05rem; }
+    .list-item.done .item-title { text-decoration: line-through; color: var(--tg-muted); }
+    .item-stamp { display: block; font-size: 0.78rem; color: var(--tg-green); }
+    .del-btn { border: none; background: transparent; color: var(--tg-red); font-size: 1.2rem; cursor: pointer; }
 
-    .item-title {
-      font-weight: 700;
-      font-size: 1.12rem;
-    }
-
-    .list-item.done .item-title {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .item-stamp {
-      font-size: 0.85rem;
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    .del-btn {
-      background: transparent;
-      border: none;
-      color: #b56565;
-      font-size: 1.2rem;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    /* صفحة اليوم */
-    .mood-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .mood-btn {
-      border: 1px solid #dccfbe;
-      background: #fff;
-      border-radius: 12px;
-      padding: 6px 10px;
-      font-family: inherit;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .mood-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .note-area {
-      width: 100%;
-      min-height: 238px;
-      border: none;
-      background: transparent;
-      resize: vertical;
-      font-family: inherit;
-      font-size: 1.18rem;
-      line-height: 34px;
-      color: var(--ink);
-      outline: none;
-      padding: 0;
-    }
+    .progress-bar { width: 100%; height: 9px; background: #e3e9ef; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--tg-green); transition: width 0.25s ease; }
 
     /* شريط الأيقونات السفلي */
     .bottom-nav {
@@ -446,42 +474,28 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 520px;
-      height: 70px;
-      background: rgba(253, 248, 240, 0.94);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid #dfd2be;
+      height: 64px;
+      background: #fff;
+      border-top: 1px solid var(--tg-border);
       display: flex;
       align-items: center;
       justify-content: space-around;
-      z-index: 50;
-      box-shadow: 0 -4px 18px rgba(44, 36, 30, 0.08);
+      z-index: 40;
     }
 
     .nav-btn {
       flex: 1;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--tg-muted);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
-      padding: 6px 0;
-    }
-
-    .nav-icon-wrap {
-      width: 52px;
-      height: 30px;
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s ease, transform 0.2s ease;
     }
 
     .nav-btn svg {
@@ -495,133 +509,123 @@
     }
 
     .nav-btn.active {
-      color: var(--accent);
-    }
-
-    .nav-btn.active .nav-icon-wrap {
-      background: var(--accent-soft);
-      transform: translateY(-2px);
+      color: var(--tg-blue);
     }
   </style>
 </head>
 <body>
-  <div class="notebook">
-    <header class="header">
-      <div class="brand">📓 يومي</div>
-      <div class="header-actions">
-        <span id="saveStatus" class="save-badge">نسخ احتياطي: جاهز</span>
-        <button class="cloud-btn" id="exportJsonBtn" title="تنزيل نسخة احتياطية على الجهاز">💾 نسخ احتياطي</button>
-        <button class="cloud-btn" id="importJsonBtn" title="استيراد ملف من الجهاز">📂 استرجاع</button>
-        <button class="cloud-btn" id="cloudBackupBtn" title="نسخ احتياطي للسحابة">☁️ حفظ سحابي</button>
-        <button class="cloud-btn" id="cloudRestoreBtn" title="استرجاع من السحابة">⬇️ استرجاع سحابي</button>
+  <div class="app">
+    <header class="tg-header">
+      <div class="tg-header-top">
+        <div class="tg-brand">✈️ يومي</div>
+        <span id="saveStatus" class="tg-status">نسخ احتياطي: جاهز</span>
+      </div>
+      <div class="tg-actions">
+        <button class="tg-action-btn" id="exportJsonBtn">💾 نسخ احتياطي</button>
+        <button class="tg-action-btn" id="importJsonBtn">📂 استرجاع</button>
+        <button class="tg-action-btn" id="cloudBackupBtn">☁️ حفظ سحابي</button>
+        <button class="tg-action-btn" id="cloudRestoreBtn">⬇️ استرجاع سحابي</button>
         <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
       </div>
     </header>
 
-    <main class="content">
-      <!-- 1. تبويبة التقويم -->
-      <section id="tab-calendar" class="tab-panel active">
-        <div class="section-title">
-          <span>التقويم</span>
-          <button class="today-btn" id="goTodayBtn">اليوم</button>
-        </div>
+    <!-- 1. تبويبة المحادثات (الأيام) -->
+    <section id="tab-chats" class="tab-panel active">
+      <div class="search-box">
+        <input type="text" id="chatSearchInput" placeholder="بحث في الأيام والمذكرات..." />
+      </div>
+      <div class="chat-list" id="chatList"></div>
+    </section>
+
+    <!-- 2. تبويبة التقويم -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="pane-pad">
         <div class="card">
           <div class="cal-header">
-            <button class="cal-nav-btn" id="prevMonth">‹</button>
-            <div class="cal-month-label" id="calMonthLabel"></div>
-            <button class="cal-nav-btn" id="nextMonth">›</button>
+            <button class="cal-nav" id="prevMonth">‹</button>
+            <strong id="calMonthLabel"></strong>
+            <button class="cal-nav" id="nextMonth">›</button>
           </div>
           <div class="cal-weekdays">
             <div>سبت</div><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div>
           </div>
           <div class="cal-grid" id="calGrid"></div>
         </div>
-        <div style="font-size:0.95rem; color:var(--muted); display:flex; gap:14px; align-items:center;">
-          <span><span class="dot note" style="display:inline-block;"></span> مذكرة / مهمة يومية</span>
-          <span><span class="dot recurring" style="display:inline-block;"></span> إنجاز مهام مكررة</span>
-        </div>
-      </section>
+        <button id="goTodayBtn" style="width:100%; padding:10px; border:none; border-radius:12px; background:var(--tg-blue); color:#fff; font-family:inherit; font-size:1rem; font-weight:700; cursor:pointer;">الذهاب إلى اليوم</button>
+      </div>
+    </section>
 
-      <!-- 2. تبويبة مهام الشغل المكررة -->
-      <section id="tab-recurring" class="tab-panel">
-        <div class="section-title">
-          <span>أشياء مكررة (الشغل)</span>
-          <span id="recDateBadge" style="font-size:0.95rem; color:var(--muted);"></span>
-        </div>
-
-        <div class="card progress-wrap">
-          <div class="progress-label">
-            <span>إنجاز اليوم</span>
+    <!-- 3. تبويبة أشياء مكررة (الشغل) -->
+    <section id="tab-recurring" class="tab-panel">
+      <div class="pane-pad">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; font-weight:700;">
+            <span>إنجاز اليوم (<span id="recDateBadge"></span>)</span>
             <span id="recProgressText">0%</span>
           </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="recProgressFill"></div>
-          </div>
+          <div class="progress-bar"><div class="progress-fill" id="recProgressFill"></div></div>
         </div>
 
-        <div class="add-row">
-          <input type="text" id="newRecurringInput" placeholder="أضف مهمة شغل يومية جديدة..." />
-          <button class="btn-primary" id="addRecurringBtn">إضافة</button>
+        <div class="composer-row" style="margin-bottom:12px;">
+          <input type="text" id="newRecurringInput" placeholder="أضف مهمة شغل يومية..." />
+          <button class="send-btn" id="addRecurringBtn" title="إضافة">+</button>
         </div>
 
         <div id="recurringList"></div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 3. تبويبة تاريخ اليوم -->
-      <section id="tab-day" class="tab-panel">
-        <div class="section-title">
-          <span id="dayTitleLabel">صفحة اليوم</span>
-        </div>
-
-        <div class="card">
-          <div style="font-weight:700; font-size:1rem; margin-bottom:8px;">مزاج اليوم</div>
-          <div class="mood-row" id="moodRow">
-            <button class="mood-btn" data-mood="مبسوط">😊 مبسوط</button>
-            <button class="mood-btn" data-mood="تمام">🙂 تمام</button>
-            <button class="mood-btn" data-mood="مضغوط">😅 مضغوط</button>
-            <button class="mood-btn" data-mood="تعبان">😴 تعبان</button>
+    <!-- 4. شاشة الشات (تفاصيل اليوم) -->
+    <section id="tab-day" class="tab-panel">
+      <div class="chat-screen" style="display:flex; flex-direction:column; flex:1;">
+        <div class="chat-day-bar">
+          <strong id="dayTitleLabel" style="color:var(--tg-blue);">اليوم</strong>
+          <div class="mood-pills" id="moodRow">
+            <button class="mood-pill" data-mood="مبسوط">😊</button>
+            <button class="mood-pill" data-mood="تمام">🙂</button>
+            <button class="mood-pill" data-mood="مضغوط">😅</button>
+            <button class="mood-pill" data-mood="تعبان">😴</button>
           </div>
         </div>
 
-        <div class="card" style="background:transparent; border:1px dashed #d5c7b2; box-shadow:none;">
-          <textarea id="dayNoteInput" class="note-area" placeholder="اكتب مذكرتك أو ملاحظات الشيفت هنا..."></textarea>
+        <div class="bubble out">
+          <div class="bubble-label">مذكرة اليوم</div>
+          <textarea id="dayNoteInput" class="note-input" placeholder="اكتب ملاحظاتك أو ملخص الشيفت كأنك تبعت رسالة لنفسك..."></textarea>
         </div>
 
-        <div class="section-title" style="font-size:1.15rem;">مهام اليوم</div>
-        <div class="add-row">
-          <input type="text" id="newTaskInput" placeholder="أضف مهمة لهذا اليوم..." />
-          <button class="btn-primary" id="addTaskBtn">إضافة</button>
+        <div class="bubble in">
+          <div class="bubble-label">مهام اليوم</div>
+          <div id="dayTasksList"></div>
         </div>
-        <div id="dayTasksList"></div>
-      </section>
-    </main>
+
+        <div class="composer-row">
+          <input type="text" id="newTaskInput" placeholder="أضف مهمة جديدة لليوم..." />
+          <button class="send-btn" id="addTaskBtn" title="إرسال">➤</button>
+        </div>
+      </div>
+    </section>
 
     <!-- شريط الأيقونات السفلي -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="calendar">
-        <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        </span>
+      <button class="nav-btn active" data-tab="chats">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>الأيام</span>
+      </button>
+      <button class="nav-btn" data-tab="calendar">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>التقويم</span>
       </button>
-
       <button class="nav-btn" data-tab="recurring">
-        <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-        </span>
+        <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
         <span>مكررة</span>
       </button>
-
       <button class="nav-btn" data-tab="day">
-        <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </span>
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         <span id="navDayLabel">اليوم</span>
       </button>
     </nav>
   </div>
 
-  <!-- منطق التطبيق -->
   <script>
     const STORAGE_KEY = "yawmi_app_data_v1";
 
@@ -680,28 +684,21 @@
       } catch (e) {}
     }
 
-    function setStatusBadge(text) {
-      document.getElementById("saveStatus").textContent = text;
+    function refreshStatus(prefix = "نسخ احتياطي") {
+      document.getElementById("saveStatus").textContent =
+        state.lastBackupLabel ? `${prefix}: ${state.lastBackupLabel}` : `${prefix}: جاهز`;
     }
 
-    function refreshStatusFromState(prefix = "نسخ احتياطي") {
-      if (state.lastBackupLabel) {
-        setStatusBadge(`${prefix}: ${state.lastBackupLabel}`);
-      } else {
-        setStatusBadge(`${prefix}: جاهز`);
-      }
-    }
-
-    let cloudSyncTimer = null;
+    let cloudTimer = null;
     function scheduleCloudBackup() {
-      clearTimeout(cloudSyncTimer);
-      cloudSyncTimer = setTimeout(async () => {
+      clearTimeout(cloudTimer);
+      cloudTimer = setTimeout(async () => {
         if (typeof window.backupYawmiToCloud !== "function") return;
         try {
           await window.backupYawmiToCloud();
-          refreshStatusFromState("سحابة");
+          refreshStatus("سحابة");
         } catch (e) {
-          refreshStatusFromState("محلي");
+          refreshStatus("محلي");
         }
       }, 1200);
     }
@@ -711,20 +708,18 @@
       state.lastBackupAt = new Date().toISOString();
       state.lastBackupLabel = stamp.uiStamp;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      refreshStatusFromState("محلي");
+      refreshStatus("محلي");
       scheduleCloudBackup();
     }
 
-    // نسخ احتياطي كملف JSON باسم: يومي-YYYY-MM-DD-HH-MM.json
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       const stamp = formatBackupStamp(new Date());
       state.lastBackupAt = new Date().toISOString();
       state.lastBackupLabel = stamp.uiStamp;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      refreshStatusFromState("ملف");
+      refreshStatus("ملف");
 
-      const raw = localStorage.getItem(STORAGE_KEY) || JSON.stringify(state);
-      const blob = new Blob([raw], { type: "application/json;charset=utf-8" });
+      const blob = new Blob([localStorage.getItem(STORAGE_KEY) || "{}"], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -759,37 +754,81 @@
       return state.days[key];
     }
 
-    function switchTab(tabName) {
+    function updateNavDayLabel() {
+      const el = document.getElementById("navDayLabel");
+      if (state.selectedDate === todayKey) {
+        el.textContent = "اليوم";
+      } else {
+        const [, m, d] = state.selectedDate.split("-");
+        el.textContent = `${Number(d)}/${Number(m)}`;
+      }
+    }
+
+    function switchTab(name) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(`tab-${tabName}`).classList.add("active");
-      document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add("active");
-      if (tabName === "calendar") renderCalendar();
-      if (tabName === "recurring") renderRecurring();
-      if (tabName === "day") renderDay();
+      document.getElementById(`tab-${name}`).classList.add("active");
+      document.querySelector(`.nav-btn[data-tab="${name}"]`).classList.add("active");
+      if (name === "chats") renderChats();
+      if (name === "calendar") renderCalendar();
+      if (name === "recurring") renderRecurring();
+      if (name === "day") renderDay();
     }
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    function updateNavDayLabel() {
-      const labelEl = document.getElementById("navDayLabel");
-      if (state.selectedDate === todayKey) {
-        labelEl.textContent = "اليوم";
-      } else {
-        const [, m, d] = state.selectedDate.split("-");
-        labelEl.textContent = `${Number(d)}/${Number(m)}`;
-      }
+    // قائمة المحادثات (الأيام)
+    function renderChats() {
+      const q = (document.getElementById("chatSearchInput").value || "").trim().toLowerCase();
+      const list = document.getElementById("chatList");
+      list.innerHTML = "";
+
+      const keysSet = new Set([todayKey, ...Object.keys(state.days)]);
+      const keys = Array.from(keysSet).sort((a, b) => b.localeCompare(a));
+
+      keys.forEach(key => {
+        const data = state.days[key] || { note: "", mood: "", tasks: [], recurringDone: {} };
+        const preview = (data.note && data.note.trim())
+          ? data.note.trim().split("\n")[0]
+          : (data.tasks?.length ? `مهام: ${data.tasks.length}` : "اضغط لكتابة مذكرة أو إضافة مهام");
+
+        if (q && !key.includes(q) && !preview.toLowerCase().includes(q)) return;
+
+        const doneRec = Object.keys(data.recurringDone || {}).length;
+        const row = document.createElement("div");
+        row.className = "chat-row";
+        row.innerHTML = `
+          <div class="chat-avatar ${key === todayKey ? "today" : ""}">${key.slice(8)}/${key.slice(5, 7)}</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-title">${key === todayKey ? "اليوم" : key} ${data.mood ? "• " + data.mood : ""}</span>
+              <span class="chat-date">${key}</span>
+            </div>
+            <div class="chat-preview"></div>
+          </div>
+          ${doneRec ? `<span class="chat-badge done">${doneRec}✓</span>` : (data.tasks?.length ? `<span class="chat-badge">${data.tasks.length}</span>` : "")}
+        `;
+        row.querySelector(".chat-preview").textContent = preview;
+        row.addEventListener("click", () => {
+          state.selectedDate = key;
+          updateNavDayLabel();
+          switchTab("day");
+        });
+        list.appendChild(row);
+      });
     }
 
+    document.getElementById("chatSearchInput").addEventListener("input", renderChats);
+
+    // التقويم
     const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
     function renderCalendar() {
       document.getElementById("calMonthLabel").textContent = `${MONTHS_AR[state.calMonth]} ${state.calYear}`;
       const grid = document.getElementById("calGrid");
       grid.innerHTML = "";
-
       const firstDay = new Date(state.calYear, state.calMonth, 1);
       const startOffset = (firstDay.getDay() + 1) % 7;
       const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
@@ -801,38 +840,31 @@
       }
 
       for (let d = 1; d <= daysInMonth; d++) {
-        const dateObj = new Date(state.calYear, state.calMonth, d);
-        const key = formatDateKey(dateObj);
+        const key = formatDateKey(new Date(state.calYear, state.calMonth, d));
         const cell = document.createElement("div");
         cell.className = "cal-day";
         if (key === todayKey) cell.classList.add("is-today");
         if (key === state.selectedDate) cell.classList.add("is-selected");
         cell.textContent = d;
 
-        const dayData = state.days[key];
-        if (dayData) {
+        const data = state.days[key];
+        if (data) {
           const dots = document.createElement("div");
           dots.className = "cal-dots";
-          if ((dayData.note && dayData.note.trim()) || (dayData.tasks && dayData.tasks.length)) {
-            const dn = document.createElement("span");
-            dn.className = "dot note";
-            dots.appendChild(dn);
+          if ((data.note && data.note.trim()) || (data.tasks && data.tasks.length)) {
+            dots.innerHTML += '<span class="dot note"></span>';
           }
-          if (dayData.recurringDone && Object.keys(dayData.recurringDone).length > 0) {
-            const dr = document.createElement("span");
-            dr.className = "dot recurring";
-            dots.appendChild(dr);
+          if (data.recurringDone && Object.keys(data.recurringDone).length > 0) {
+            dots.innerHTML += '<span class="dot rec"></span>';
           }
           cell.appendChild(dots);
         }
 
         cell.addEventListener("click", () => {
           state.selectedDate = key;
-          saveState();
           updateNavDayLabel();
           switchTab("day");
         });
-
         grid.appendChild(cell);
       }
     }
@@ -842,28 +874,25 @@
       if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
       renderCalendar();
     });
-
     document.getElementById("nextMonth").addEventListener("click", () => {
       state.calMonth++;
       if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
       renderCalendar();
     });
-
     document.getElementById("goTodayBtn").addEventListener("click", () => {
+      state.selectedDate = todayKey;
       state.calYear = today.getFullYear();
       state.calMonth = today.getMonth();
-      state.selectedDate = todayKey;
       updateNavDayLabel();
-      renderCalendar();
+      switchTab("day");
     });
 
+    // المكررة
     function renderRecurring() {
       const dayData = getDayData(state.selectedDate);
       document.getElementById("recDateBadge").textContent = state.selectedDate;
       const list = document.getElementById("recurringList");
       list.innerHTML = "";
-
-      const total = state.recurringItems.length;
       let doneCount = 0;
 
       state.recurringItems.forEach(item => {
@@ -873,42 +902,37 @@
 
         const row = document.createElement("div");
         row.className = `list-item ${isDone ? "done" : ""}`;
-
         row.innerHTML = `
           <div class="item-main">
-            <button class="check-btn" title="تم">${isDone ? "✓" : ""}</button>
-            <div class="item-text">
+            <button class="check-btn">${isDone ? "✓" : ""}</button>
+            <div>
               <span class="item-title"></span>
-              ${isDone ? `<span class="item-stamp">تم الإنجاز: ${stamp}</span>` : ""}
+              ${isDone ? `<span class="item-stamp">تم: ${stamp}</span>` : ""}
             </div>
           </div>
-          <button class="del-btn" title="حذف">×</button>
+          <button class="del-btn">×</button>
         `;
-
         row.querySelector(".item-title").textContent = item.title;
-
         row.querySelector(".check-btn").addEventListener("click", () => {
           if (!dayData.recurringDone) dayData.recurringDone = {};
           if (dayData.recurringDone[item.id]) {
             delete dayData.recurringDone[item.id];
           } else {
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+            const timeStr = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
             dayData.recurringDone[item.id] = `${state.selectedDate} • ${timeStr}`;
           }
           saveState();
           renderRecurring();
         });
-
         row.querySelector(".del-btn").addEventListener("click", () => {
           state.recurringItems = state.recurringItems.filter(r => r.id !== item.id);
           saveState();
           renderRecurring();
         });
-
         list.appendChild(row);
       });
 
+      const total = state.recurringItems.length;
       const pct = total ? Math.round((doneCount / total) * 100) : 0;
       document.getElementById("recProgressText").textContent = `${doneCount}/${total} (${pct}%)`;
       document.getElementById("recProgressFill").style.width = `${pct}%`;
@@ -924,12 +948,13 @@
       renderRecurring();
     });
 
+    // اليوم (شات)
     function renderDay() {
       const dayData = getDayData(state.selectedDate);
       document.getElementById("dayTitleLabel").textContent =
-        state.selectedDate === todayKey ? `اليوم (${state.selectedDate})` : `يوم ${state.selectedDate}`;
+        state.selectedDate === todayKey ? `اليوم (${state.selectedDate})` : state.selectedDate;
 
-      document.querySelectorAll(".mood-btn").forEach(btn => {
+      document.querySelectorAll(".mood-pill").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.mood === dayData.mood);
       });
 
@@ -943,7 +968,7 @@
         row.innerHTML = `
           <div class="item-main">
             <button class="check-btn">${task.done ? "✓" : ""}</button>
-            <div class="item-text"><span class="item-title"></span></div>
+            <span class="item-title"></span>
           </div>
           <button class="del-btn">×</button>
         `;
@@ -962,19 +987,17 @@
       });
     }
 
-    document.querySelectorAll(".mood-btn").forEach(btn => {
+    document.querySelectorAll(".mood-pill").forEach(btn => {
       btn.addEventListener("click", () => {
-        const dayData = getDayData(state.selectedDate);
-        dayData.mood = btn.dataset.mood;
+        getDayData(state.selectedDate).mood = btn.dataset.mood;
         saveState();
         renderDay();
       });
     });
 
     let noteTimer = null;
-    document.getElementById("dayNoteInput").addEventListener("input", (e) => {
-      const dayData = getDayData(state.selectedDate);
-      dayData.note = e.target.value;
+    document.getElementById("dayNoteInput").addEventListener("input", e => {
+      getDayData(state.selectedDate).note = e.target.value;
       clearTimeout(noteTimer);
       noteTimer = setTimeout(saveState, 400);
     });
@@ -983,29 +1006,29 @@
       const input = document.getElementById("newTaskInput");
       const title = input.value.trim();
       if (!title) return;
-      const dayData = getDayData(state.selectedDate);
-      dayData.tasks.push({ id: "t_" + Date.now(), title, done: false });
+      getDayData(state.selectedDate).tasks.push({ id: "t_" + Date.now(), title, done: false });
       input.value = "";
       saveState();
       renderDay();
     });
 
     loadState();
-    refreshStatusFromState("نسخ احتياطي");
+    refreshStatus("نسخ احتياطي");
     updateNavDayLabel();
-    renderCalendar();
+    renderChats();
 
     window.reloadYawmiUI = () => {
       loadState();
-      refreshStatusFromState("نسخ احتياطي");
+      refreshStatus("نسخ احتياطي");
       updateNavDayLabel();
+      renderChats();
       renderCalendar();
       renderRecurring();
       renderDay();
     };
   </script>
 
-  <!-- ربط النسخ الاحتياطي السحابي Firebase (eslam-eef20) -->
+  <!-- Firebase (eslam-eef20) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
@@ -1033,13 +1056,10 @@
       const d = String(now.getDate()).padStart(2, "0");
       const hh = String(now.getHours()).padStart(2, "0");
       const mm = String(now.getMinutes()).padStart(2, "0");
-      const label = `${y}-${m}-${d} • ${hh}:${mm}`;
-      const fileName = `يومي-${y}-${m}-${d}-${hh}-${mm}.json`;
-
       const payload = {
-        fileName,
+        fileName: `يومي-${y}-${m}-${d}-${hh}-${mm}.json`,
         updatedAt: now.toISOString(),
-        updatedLabel: label,
+        updatedLabel: `${y}-${m}-${d} • ${hh}:${mm}`,
         raw: localStorage.getItem("yawmi_app_data_v1") || "{}"
       };
       await setDoc(doc(db, "yawmi_backups", "main"), payload, { merge: true });
@@ -1077,7 +1097,6 @@
     });
   </script>
 
-  <!-- تسجيل Service Worker -->
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
