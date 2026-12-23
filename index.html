@@ -8,14 +8,21 @@
   <!-- ربط PWA -->
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#b33939" />
-  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 
-  <!-- خط النسخ العربي -->
+  <!-- خط الرقعة (بديل الويب + احتياطي محلي) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
 
   <style>
+    @font-face {
+      font-family: "YawmiRuqaa";
+      src: url("./ruqaa.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
     :root {
       --paper: #fdf8f0;
       --paper-dark: #f4ecdd;
@@ -37,7 +44,7 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: "Noto Naskh Arabic", "Amiri", serif;
+      font-family: "YawmiRuqaa", "Aref Ruqaa", serif;
       background-color: #e8dfd1;
       color: var(--ink);
       min-height: 100vh;
@@ -52,10 +59,8 @@
       min-height: 100vh;
       background-color: var(--paper);
       background-image:
-        /* خط الهامش الأحمر المزدوج على اليمين */
         linear-gradient(to left, transparent 34px, var(--margin) 34px, var(--margin) 35px, transparent 35px, transparent 38px, var(--margin) 38px, var(--margin) 39px, transparent 39px),
-        /* سطور الكراسة الأفقية */
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--line) 31px, var(--line) 32px);
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, var(--line) 33px, var(--line) 34px);
       background-position: 0 0, 0 64px;
       position: relative;
       padding-bottom: 92px;
@@ -101,7 +106,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--accent);
     }
@@ -113,12 +118,12 @@
     }
 
     .save-badge {
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       color: var(--green);
       background: rgba(33, 140, 90, 0.1);
       padding: 2px 8px;
       border-radius: 12px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .cloud-btn {
@@ -127,7 +132,7 @@
       color: var(--accent);
       border-radius: 10px;
       padding: 4px 8px;
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       font-family: inherit;
       font-weight: 700;
       cursor: pointer;
@@ -151,10 +156,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* العناوين والبطاقات */
     .section-title {
       margin: 0 0 12px 0;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       color: var(--accent);
       display: flex;
       align-items: center;
@@ -185,12 +189,12 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
     }
 
     .cal-month-label {
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       font-weight: 700;
     }
 
@@ -201,7 +205,7 @@
       border-radius: 10px;
       padding: 4px 10px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       cursor: pointer;
     }
 
@@ -213,7 +217,7 @@
     }
 
     .cal-weekdays div {
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--muted);
       padding-bottom: 4px;
@@ -226,8 +230,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 1.05rem;
+      font-weight: 700;
       cursor: pointer;
       position: relative;
       background: rgba(255, 255, 255, 0.65);
@@ -242,7 +246,6 @@
     .cal-day.is-today {
       border-color: var(--accent);
       color: var(--accent);
-      font-weight: 700;
     }
 
     .cal-day.is-selected {
@@ -273,7 +276,7 @@
     .progress-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
+      font-size: 1rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -303,7 +306,7 @@
       border: 1px solid #d5c7b2;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       background: #fff;
       color: var(--ink);
     }
@@ -315,6 +318,7 @@
       border-radius: 10px;
       padding: 8px 14px;
       font-family: inherit;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -350,7 +354,7 @@
       border: 2px solid var(--accent);
       background: #fff;
       color: #fff;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -370,7 +374,7 @@
 
     .item-title {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 1.12rem;
     }
 
     .list-item.done .item-title {
@@ -379,16 +383,16 @@
     }
 
     .item-stamp {
-      font-size: 0.76rem;
+      font-size: 0.85rem;
       color: var(--green);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .del-btn {
       background: transparent;
       border: none;
       color: #b56565;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       cursor: pointer;
       padding: 4px;
     }
@@ -407,7 +411,7 @@
       border-radius: 12px;
       padding: 6px 10px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 1rem;
       cursor: pointer;
     }
     .mood-btn.active {
@@ -419,13 +423,13 @@
 
     .note-area {
       width: 100%;
-      min-height: 224px;
+      min-height: 238px;
       border: none;
       background: transparent;
       resize: vertical;
       font-family: inherit;
-      font-size: 1.05rem;
-      line-height: 32px;
+      font-size: 1.18rem;
+      line-height: 34px;
       color: var(--ink);
       outline: none;
       padding: 0;
@@ -456,7 +460,7 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
@@ -499,7 +503,6 @@
 </head>
 <body>
   <div class="notebook">
-    <!-- الرأس العلوي -->
     <header class="header">
       <div class="brand">📓 يومي</div>
       <div class="header-actions">
@@ -527,7 +530,7 @@
           </div>
           <div class="cal-grid" id="calGrid"></div>
         </div>
-        <div style="font-size:0.84rem; color:var(--muted); display:flex; gap:14px; align-items:center;">
+        <div style="font-size:0.95rem; color:var(--muted); display:flex; gap:14px; align-items:center;">
           <span><span class="dot note" style="display:inline-block;"></span> مذكرة / مهمة يومية</span>
           <span><span class="dot recurring" style="display:inline-block;"></span> إنجاز مهام مكررة</span>
         </div>
@@ -537,7 +540,7 @@
       <section id="tab-recurring" class="tab-panel">
         <div class="section-title">
           <span>أشياء مكررة (الشغل)</span>
-          <span id="recDateBadge" style="font-size:0.85rem; color:var(--muted);"></span>
+          <span id="recDateBadge" style="font-size:0.95rem; color:var(--muted);"></span>
         </div>
 
         <div class="card progress-wrap">
@@ -565,7 +568,7 @@
         </div>
 
         <div class="card">
-          <div style="font-weight:700; font-size:0.9rem; margin-bottom:8px;">مزاج اليوم</div>
+          <div style="font-weight:700; font-size:1rem; margin-bottom:8px;">مزاج اليوم</div>
           <div class="mood-row" id="moodRow">
             <button class="mood-btn" data-mood="مبسوط">😊 مبسوط</button>
             <button class="mood-btn" data-mood="تمام">🙂 تمام</button>
@@ -578,7 +581,7 @@
           <textarea id="dayNoteInput" class="note-area" placeholder="اكتب مذكرتك أو ملاحظات الشيفت هنا..."></textarea>
         </div>
 
-        <div class="section-title" style="font-size:1.05rem;">مهام اليوم</div>
+        <div class="section-title" style="font-size:1.15rem;">مهام اليوم</div>
         <div class="add-row">
           <input type="text" id="newTaskInput" placeholder="أضف مهمة لهذا اليوم..." />
           <button class="btn-primary" id="addTaskBtn">إضافة</button>
@@ -639,7 +642,7 @@
       calYear: today.getFullYear(),
       calMonth: today.getMonth(),
       recurringItems: DEFAULT_RECURRING,
-      days: {} // { "YYYY-MM-DD": { note: "", mood: "", tasks: [], recurringDone: { id: "HH:MM - DD/MM" } } }
+      days: {}
     };
 
     function loadState() {
@@ -658,8 +661,7 @@
     }
 
     function showSavedBadge(text = "تم الحفظ ✓") {
-      const el = document.getElementById("saveStatus");
-      el.textContent = text;
+      document.getElementById("saveStatus").textContent = text;
     }
 
     function saveState() {
@@ -701,7 +703,6 @@
       }
     }
 
-    // التقويم
     const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
     function renderCalendar() {
@@ -710,7 +711,6 @@
       grid.innerHTML = "";
 
       const firstDay = new Date(state.calYear, state.calMonth, 1);
-      // تحويل الأحد (0) إلى بداية الأسبوع من السبت (0)
       const startOffset = (firstDay.getDay() + 1) % 7;
       const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
 
@@ -777,7 +777,6 @@
       renderCalendar();
     });
 
-    // مهام الشغل المكررة
     function renderRecurring() {
       const dayData = getDayData(state.selectedDate);
       document.getElementById("recDateBadge").textContent = state.selectedDate;
@@ -845,7 +844,6 @@
       renderRecurring();
     });
 
-    // صفحة اليوم
     function renderDay() {
       const dayData = getDayData(state.selectedDate);
       document.getElementById("dayTitleLabel").textContent =
@@ -855,8 +853,7 @@
         btn.classList.toggle("active", btn.dataset.mood === dayData.mood);
       });
 
-      const noteInput = document.getElementById("dayNoteInput");
-      noteInput.value = dayData.note || "";
+      document.getElementById("dayNoteInput").value = dayData.note || "";
 
       const list = document.getElementById("dayTasksList");
       list.innerHTML = "";
@@ -913,12 +910,10 @@
       renderDay();
     });
 
-    // تهيئة أولية
     loadState();
     updateNavDayLabel();
     renderCalendar();
 
-    // إتاحة إعادة العرض بعد الاسترجاع من السحابة
     window.reloadYawmiUI = () => {
       loadState();
       updateNavDayLabel();
