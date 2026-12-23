@@ -33,6 +33,12 @@
       --j-ok-bg: #edf7f2;
       --j-glow: #25d366;
       --j-danger: #c63d3d;
+
+      /* ألوان أقسام قائمة ⋮ */
+      --sec-backup: #0f766e;
+      --sec-nav: #1d4ed8;
+      --sec-sync: #7c3aed;
+      --sec-tools: #b45309;
     }
 
     * {
@@ -171,13 +177,6 @@
       gap: 8px;
     }
 
-    .brand-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      min-width: 0;
-    }
-
     .brand-title {
       font-size: 1.45rem;
       font-weight: 700;
@@ -202,58 +201,126 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 190px;
+      max-width: 195px;
     }
 
-    .menu-btn {
+    .dots-btn {
       border: 1px solid var(--j-line);
       background: var(--j-paper);
       color: var(--j-ink);
       border-radius: 10px;
-      padding: 5px 11px;
-      font-size: 1.15rem;
+      width: 38px;
+      height: 36px;
+      font-size: 1.25rem;
       font-weight: 700;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .menu-btn:active { background: var(--j-accent-soft); }
+    .dots-btn:active { background: var(--j-accent-soft); }
 
-    .menu-dropdown {
+    /* قائمة ⋮ الشاملة المقسّمة بألوان */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(15, 23, 42, 0.25);
+    }
+    .backdrop.open { display: block; }
+
+    .dots-menu {
       display: none;
       position: fixed;
       top: 62px;
-      right: 12px;
-      width: 235px;
+      left: 10px;
+      right: 10px;
+      margin: 0 auto;
+      max-width: 496px;
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
       background: var(--j-card);
       border: 1px solid var(--j-line);
-      border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
-      padding: 6px;
-      z-index: 90;
+      border-radius: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+      padding: 8px;
+      z-index: 95;
       flex-direction: column;
-      gap: 4px;
+      gap: 7px;
     }
-    .menu-dropdown.open { display: flex; }
+    .dots-menu.open { display: flex; }
 
-    .menu-item {
+    .menu-section {
+      border: 1px solid var(--j-line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .menu-section-btn {
       width: 100%;
       border: none;
-      background: transparent;
-      color: var(--j-ink);
+      background: var(--j-paper);
+      color: var(--sec-color, var(--j-ink));
+      border-right: 5px solid var(--sec-color, var(--j-accent));
+      padding: 10px 12px;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .menu-section[data-sec="backup"] { --sec-color: var(--sec-backup); }
+    .menu-section[data-sec="nav"]    { --sec-color: var(--sec-nav); }
+    .menu-section[data-sec="sync"]   { --sec-color: var(--sec-sync); }
+    .menu-section[data-sec="tools"]  { --sec-color: var(--sec-tools); }
+
+    .menu-chevron {
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+    }
+    .menu-section.open .menu-chevron { transform: rotate(90deg); }
+
+    .menu-sublist {
+      display: none;
+      flex-direction: column;
+      padding: 6px;
+      gap: 4px;
+      background: #fcfbf8;
+    }
+    .menu-section.open .menu-sublist { display: flex; }
+
+    .menu-sub-item {
+      width: 100%;
+      border: none;
+      background: #fff;
+      color: var(--j-ink);
+      border-right: 3px solid var(--item-color, var(--sec-color));
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.94rem;
       font-weight: 700;
       text-align: right;
-      padding: 10px 12px;
-      border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
-    .menu-item:hover,
-    .menu-item:active { background: var(--j-paper); }
+    .menu-sub-item:active { filter: brightness(0.96); }
+
+    .sub-pill {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--j-paper);
+      color: var(--item-color, var(--sec-color));
+      white-space: nowrap;
+    }
 
     .tab-panel { display: none; flex: 1; }
     .tab-panel.active { display: flex; flex-direction: column; }
@@ -275,18 +342,9 @@
       margin-bottom: 8px;
     }
 
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--j-accent);
-    }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--j-accent); }
 
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .kpi-box {
       background: var(--j-paper);
       border: 1px solid var(--j-line);
@@ -294,7 +352,6 @@
       padding: 8px;
       text-align: center;
     }
-
     .kpi-val { font-size: 1.15rem; font-weight: 700; color: var(--j-accent); }
     .kpi-lbl { font-size: 0.78rem; color: var(--j-muted); }
 
@@ -308,11 +365,7 @@
       font-size: 0.9rem;
       cursor: pointer;
     }
-    .mood-pill.active {
-      background: var(--j-accent);
-      border-color: var(--j-accent);
-      color: #fff;
-    }
+    .mood-pill.active { background: var(--j-accent); border-color: var(--j-accent); color: #fff; }
 
     .note-area {
       width: 100%;
@@ -341,11 +394,7 @@
       border: 1px solid var(--j-line);
       margin-bottom: 8px;
     }
-    .list-item.done {
-      background: var(--j-ok-bg);
-      border-color: #b8dfc9;
-    }
-
+    .list-item.done { background: var(--j-ok-bg); border-color: #b8dfc9; }
     .item-main { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
     .check-btn {
       width: 24px;
@@ -520,23 +569,109 @@
     </div>
 
     <header class="journal-header">
-      <div class="brand-wrap">
-        <div class="brand-title">يومي</div>
-      </div>
+      <div class="brand-title">يومي</div>
       <div class="header-right">
         <span id="saveStatus" class="save-badge">نسخ احتياطي: جاهز</span>
-        <div class="menu-wrap">
-          <button id="menuBtn" class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
-        </div>
+        <button id="dotsBtn" class="dots-btn" type="button" aria-label="القائمة الشاملة" aria-expanded="false">⋮</button>
       </div>
       <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
     </header>
 
-    <div id="menuDropdown" class="menu-dropdown" role="menu">
-      <button class="menu-item" id="exportJsonBtn" role="menuitem">💾 نسخ احتياطي JSON</button>
-      <button class="menu-item" id="importJsonBtn" role="menuitem">📂 استرجاع ملف JSON</button>
-      <button class="menu-item" id="cloudBackupBtn" role="menuitem">☁️ حفظ سحابي (Firebase)</button>
-      <button class="menu-item" id="cloudRestoreBtn" role="menuitem">⬇️ استرجاع سحابي</button>
+    <div id="menuBackdrop" class="backdrop"></div>
+
+    <!-- قائمة ⋮ الشاملة المقسّمة بأقسام منسدلة وألوان مختلفة -->
+    <div id="dotsMenu" class="dots-menu" role="menu">
+      <!-- 1. النسخ الاحتياطي -->
+      <div class="menu-section open" data-sec="backup">
+        <button class="menu-section-btn" type="button">
+          <span>💾 النسخ الاحتياطي</span>
+          <span class="menu-chevron">◀</span>
+        </button>
+        <div class="menu-sublist">
+          <button class="menu-sub-item" id="exportJsonBtn" style="--item-color:#0d9488;">
+            <span>تصدير نسخة JSON</span>
+            <span class="sub-pill">ملف</span>
+          </button>
+          <button class="menu-sub-item" id="importJsonBtn" style="--item-color:#0284c7;">
+            <span>استرجاع ملف JSON</span>
+            <span class="sub-pill">محلي</span>
+          </button>
+          <button class="menu-sub-item" id="cloudBackupBtn" style="--item-color:#7c3aed;">
+            <span>حفظ سحابي (Firebase)</span>
+            <span class="sub-pill">رفع</span>
+          </button>
+          <button class="menu-sub-item" id="cloudRestoreBtn" style="--item-color:#9333ea;">
+            <span>استرجاع سحابي</span>
+            <span class="sub-pill">سحب</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. التنقل والعرض -->
+      <div class="menu-section" data-sec="nav">
+        <button class="menu-section-btn" type="button">
+          <span>🧭 أقسام التطبيق</span>
+          <span class="menu-chevron">◀</span>
+        </button>
+        <div class="menu-sublist">
+          <button class="menu-sub-item" data-go-tab="today" style="--item-color:#1e3a34;">
+            <span>دفتر اليوم</span>
+            <span class="sub-pill">رئيسي</span>
+          </button>
+          <button class="menu-sub-item" data-go-tab="logs" style="--item-color:#2563eb;">
+            <span>سجل الأيام</span>
+            <span class="sub-pill">أرشيف</span>
+          </button>
+          <button class="menu-sub-item" data-go-tab="calendar" style="--item-color:#0891b2;">
+            <span>التقويم الشهري</span>
+            <span class="sub-pill">أيام</span>
+          </button>
+          <button class="menu-sub-item" data-go-tab="recurring" style="--item-color:#16a34a;">
+            <span>مهام الشغل المكررة</span>
+            <span class="sub-pill">يومي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. المزامنة والتحديث -->
+      <div class="menu-section" data-sec="sync">
+        <button class="menu-section-btn" type="button">
+          <span>🔄 المزامنة والتحديث</span>
+          <span class="menu-chevron">◀</span>
+        </button>
+        <div class="menu-sublist">
+          <button class="menu-sub-item" id="menuCheckUpdateBtn" style="--item-color:#7c3aed;">
+            <span>فحص تحديث التطبيق الآن</span>
+            <span class="sub-pill">SW</span>
+          </button>
+          <button class="menu-sub-item" id="menuForceAutoBackupBtn" style="--item-color:#6d28d9;">
+            <span>تشغيل النسخ التلقائي الآن</span>
+            <span class="sub-pill">سحابة</span>
+          </button>
+          <button class="menu-sub-item" id="menuDismissAlertBtn" style="--item-color:#4f46e5;">
+            <span>إخفاء تنبيه النسخ المؤقت</span>
+            <span class="sub-pill">تنبيه</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. الأدوات والحالة -->
+      <div class="menu-section" data-sec="tools">
+        <button class="menu-section-btn" type="button">
+          <span>⚙️ الأدوات والحالة</span>
+          <span class="menu-chevron">◀</span>
+        </button>
+        <div class="menu-sublist">
+          <button class="menu-sub-item" id="menuJumpTodayBtn" style="--item-color:#b45309;">
+            <span>العودة لتاريخ اليوم</span>
+            <span class="sub-pill" id="menuTodayKeyPill">--</span>
+          </button>
+          <button class="menu-sub-item" id="menuStatsInfoBtn" style="--item-color:#d97706;">
+            <span>ملخص الأيام المحفوظة</span>
+            <span class="sub-pill" id="menuDaysCountPill">0 يوم</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- 1. مركز القيادة: اليوم -->
@@ -570,16 +705,12 @@
         </div>
 
         <div class="card">
-          <div class="card-head">
-            <strong class="card-title">دفتر اليوم</strong>
-          </div>
+          <div class="card-head"><strong class="card-title">دفتر اليوم</strong></div>
           <textarea id="dayNoteInput" class="note-area" placeholder="اكتب ملخص الشيفت أو ملاحظاتك اليومية..."></textarea>
         </div>
 
         <div class="card">
-          <div class="card-head">
-            <strong class="card-title">مهام اليوم</strong>
-          </div>
+          <div class="card-head"><strong class="card-title">مهام اليوم</strong></div>
           <div id="dayTasksList"></div>
           <div class="composer-row">
             <input type="text" id="newTaskInput" placeholder="أضف مهمة لليوم..." />
@@ -705,9 +836,16 @@
       } catch (e) {}
     }
 
+    function refreshMenuMeta() {
+      document.getElementById("menuTodayKeyPill").textContent = todayKey;
+      const count = Object.keys(state.days || {}).length;
+      document.getElementById("menuDaysCountPill").textContent = `${count} يوم`;
+    }
+
     function refreshStatus(prefix = "نسخ احتياطي") {
       document.getElementById("saveStatus").textContent =
         state.lastBackupLabel ? `${prefix}: ${state.lastBackupLabel}` : `${prefix}: جاهز`;
+      refreshMenuMeta();
     }
 
     let backupAlertTimer = null;
@@ -746,30 +884,40 @@
       scheduleCloudBackup();
     }
 
-    // قائمة ☰ المنسدلة
-    const menuBtn = document.getElementById("menuBtn");
-    const menuDropdown = document.getElementById("menuDropdown");
+    // إدارة قائمة ⋮ الشاملة والأقسام المنسدلة
+    const dotsBtn = document.getElementById("dotsBtn");
+    const dotsMenu = document.getElementById("dotsMenu");
+    const menuBackdrop = document.getElementById("menuBackdrop");
 
-    function closeMenu() {
-      menuDropdown.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
+    function closeDotsMenu() {
+      dotsMenu.classList.remove("open");
+      menuBackdrop.classList.remove("open");
+      dotsBtn.setAttribute("aria-expanded", "false");
     }
 
-    menuBtn.addEventListener("click", (e) => {
+    dotsBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      const rect = menuBtn.getBoundingClientRect();
-      menuDropdown.style.top = `${Math.round(rect.bottom + 8)}px`;
-      const isOpen = menuDropdown.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      const rect = dotsBtn.getBoundingClientRect();
+      dotsMenu.style.top = `${Math.round(rect.bottom + 8)}px`;
+      const isOpen = dotsMenu.classList.toggle("open");
+      menuBackdrop.classList.toggle("open", isOpen);
+      dotsBtn.setAttribute("aria-expanded", String(isOpen));
+      refreshMenuMeta();
     });
 
-    document.addEventListener("click", (e) => {
-      if (!menuDropdown.contains(e.target) && e.target !== menuBtn) closeMenu();
+    menuBackdrop.addEventListener("click", closeDotsMenu);
+
+    document.querySelectorAll(".menu-section-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
     });
 
-    ["exportJsonBtn", "importJsonBtn", "cloudBackupBtn", "cloudRestoreBtn"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("click", closeMenu);
+    document.querySelectorAll("[data-go-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        switchTab(btn.dataset.goTab);
+        closeDotsMenu();
+      });
     });
 
     function triggerJsonBackupDownload() {
@@ -787,7 +935,7 @@
       URL.revokeObjectURL(url);
     }
 
-    document.getElementById("exportJsonBtn").addEventListener("click", () => { triggerJsonBackupDownload(); clearBackupAlert(); });
+    document.getElementById("exportJsonBtn").addEventListener("click", () => { triggerJsonBackupDownload(); clearBackupAlert(); closeDotsMenu(); });
     document.getElementById("alertBackupBtn").addEventListener("click", async () => {
       triggerJsonBackupDownload();
       if (typeof window.backupYawmiToCloud === "function") { try { await window.backupYawmiToCloud(); } catch (e) {} }
@@ -796,7 +944,7 @@
     document.getElementById("alertDismissBtn").addEventListener("click", () => document.getElementById("backupAlert").classList.remove("show"));
 
     const jsonFileInput = document.getElementById("jsonFileInput");
-    document.getElementById("importJsonBtn").addEventListener("click", () => jsonFileInput.click());
+    document.getElementById("importJsonBtn").addEventListener("click", () => { closeDotsMenu(); jsonFileInput.click(); });
     jsonFileInput.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -809,6 +957,49 @@
         alert("تم استرجاع النسخة الاحتياطية بنجاح ✓");
       } catch (err) { alert("ملف JSON غير صالح."); }
       e.target.value = "";
+    });
+
+    document.getElementById("menuCheckUpdateBtn").addEventListener("click", async () => {
+      closeDotsMenu();
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) {
+          await reg.update();
+          if (reg.waiting) document.getElementById("updateBanner").classList.add("show");
+          else alert("لا يوجد تحديث منتظر حالياً.");
+        }
+      }
+    });
+
+    document.getElementById("menuForceAutoBackupBtn").addEventListener("click", async () => {
+      closeDotsMenu();
+      if (typeof window.backupYawmiToCloud === "function") {
+        try {
+          await window.backupYawmiToCloud();
+          saveState();
+          alert("تم تشغيل النسخ السحابي بنجاح ☁️");
+        } catch (e) { alert("تعذر النسخ السحابي."); }
+      }
+    });
+
+    document.getElementById("menuDismissAlertBtn").addEventListener("click", () => {
+      clearBackupAlert();
+      closeDotsMenu();
+    });
+
+    document.getElementById("menuJumpTodayBtn").addEventListener("click", () => {
+      state.selectedDate = todayKey;
+      state.calYear = today.getFullYear();
+      state.calMonth = today.getMonth();
+      updateNavDayLabel();
+      switchTab("today");
+      closeDotsMenu();
+    });
+
+    document.getElementById("menuStatsInfoBtn").addEventListener("click", () => {
+      const keys = Object.keys(state.days || {});
+      alert(`عدد الأيام المسجلة: ${keys.length}\nآخر حفظ: ${state.lastBackupLabel || "غير مسجل"}`);
+      closeDotsMenu();
     });
 
     function getDayData(key) {
@@ -826,7 +1017,7 @@
     }
 
     function switchTab(name) {
-      closeMenu();
+      closeDotsMenu();
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(`tab-${name}`).classList.add("active");
@@ -1093,11 +1284,13 @@
     };
 
     document.getElementById("cloudBackupBtn").addEventListener("click", async () => {
+      closeDotsMenu();
       try { await window.backupYawmiToCloud(); window.reloadYawmiUI(); clearBackupAlert(); alert("تم الحفظ السحابي بنجاح ☁️"); }
       catch (e) { alert("تعذر الحفظ السحابي."); }
     });
 
     document.getElementById("cloudRestoreBtn").addEventListener("click", async () => {
+      closeDotsMenu();
       try { const ok = await window.restoreYawmiFromCloud(); if (ok) clearBackupAlert(); alert(ok ? "تم الاسترجاع ✓" : "لا توجد نسخة سحابية."); }
       catch (e) { alert("تعذر الاسترجاع."); }
     });
