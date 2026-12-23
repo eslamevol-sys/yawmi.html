@@ -187,10 +187,10 @@
       z-index: 30;
       background: var(--wa-teal);
       color: #fff;
-      padding: 10px 12px;
+      padding: 10px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
 
@@ -198,55 +198,55 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      min-width: 0;
     }
 
     .wa-brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 1.32rem;
+      gap: 6px;
+      font-size: 1.28rem;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .wa-status {
-      font-size: 0.76rem;
+      font-size: 0.7rem;
       background: rgba(255, 255, 255, 0.16);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 12px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 68%;
     }
 
-    /* أزرار الهيدر مثبتة في صف واحد */
+    /* هيدر شبكي متساوي للأزرار الأربعة */
     .wa-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 1px;
-    }
-    .wa-actions::-webkit-scrollbar {
-      display: none;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      width: 100%;
+      overflow: hidden;
     }
 
     .wa-action-btn {
       border: 1px solid rgba(255, 255, 255, 0.32);
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
-      border-radius: 10px;
-      padding: 3px 7px;
+      border-radius: 9px;
+      padding: 5px 3px;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      min-width: 0;
     }
 
     /* التبويبات */
@@ -664,10 +664,10 @@
         <span id="saveStatus" class="wa-status">نسخ احتياطي: جاهز</span>
       </div>
       <div class="wa-actions">
-        <button class="wa-action-btn" id="exportJsonBtn">💾 نسخ احتياطي</button>
-        <button class="wa-action-btn" id="importJsonBtn">📂 استرجاع</button>
-        <button class="wa-action-btn" id="cloudBackupBtn">☁️ حفظ سحابي</button>
-        <button class="wa-action-btn" id="cloudRestoreBtn">⬇️ استرجاع سحابي</button>
+        <button class="wa-action-btn" id="exportJsonBtn" title="تنزيل نسخة JSON">💾 JSON</button>
+        <button class="wa-action-btn" id="importJsonBtn" title="استرجاع ملف JSON">📂 استرجاع</button>
+        <button class="wa-action-btn" id="cloudBackupBtn" title="نسخ احتياطي سحابي">☁️ سحابة</button>
+        <button class="wa-action-btn" id="cloudRestoreBtn" title="استرجاع من السحابة">⬇️ تنزيل</button>
         <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
       </div>
     </header>
