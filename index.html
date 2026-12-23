@@ -207,21 +207,32 @@
       gap: 8px;
       font-size: 1.32rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .wa-status {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       background: rgba(255, 255, 255, 0.16);
       padding: 2px 8px;
       border-radius: 12px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
+    /* أزرار الهيدر مثبتة في صف واحد */
     .wa-actions {
       display: flex;
       align-items: center;
       gap: 5px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 1px;
+    }
+    .wa-actions::-webkit-scrollbar {
+      display: none;
     }
 
     .wa-action-btn {
@@ -229,11 +240,13 @@
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
       border-radius: 10px;
-      padding: 4px 8px;
+      padding: 3px 7px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* التبويبات */
@@ -890,7 +903,12 @@
     }, 5 * 60 * 1000);
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") runPeriodicBackup(false);
+      if (document.visibilityState === "visible") {
+        runPeriodicBackup(false);
+        if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.getRegistration().then(r => r && r.update());
+        }
+      }
     });
 
     window.addEventListener("load", () => {
