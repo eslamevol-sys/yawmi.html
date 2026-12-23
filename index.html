@@ -97,6 +97,89 @@
       white-space: nowrap;
     }
 
+    /* إشعار النسخ الاحتياطي الشبيه بواتساب مع إضاءة ووميض */
+    @keyframes waGlowPulse {
+      0%, 100% {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(37, 211, 102, 0.8);
+      }
+      50% {
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45), 0 0 0 7px rgba(37, 211, 102, 0.16);
+      }
+    }
+
+    .wa-backup-alert {
+      display: none;
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 500px;
+      background: #111b21;
+      color: #fff;
+      border: 1.5px solid var(--wa-light);
+      border-radius: 16px;
+      padding: 10px 12px;
+      z-index: 80;
+      align-items: center;
+      gap: 10px;
+      animation: waGlowPulse 1.3s ease-in-out infinite;
+    }
+    .wa-backup-alert.show {
+      display: flex;
+    }
+    .wa-alert-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--wa-light);
+      color: #062821;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .wa-alert-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .wa-alert-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--wa-light);
+    }
+    .wa-alert-msg {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .wa-alert-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wa-alert-btn {
+      border: none;
+      background: var(--wa-light);
+      color: #062821;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wa-alert-close {
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
     /* الهيدر العلوي بأسلوب واتساب */
     .wa-header {
       position: sticky;
@@ -542,6 +625,19 @@
   </style>
 </head>
 <body>
+  <!-- إشعار نسخ احتياطي شبيه بواتساب بعد دقيقة من أي تسجيل -->
+  <div id="waBackupAlert" class="wa-backup-alert" role="alert" aria-live="assertive">
+    <div class="wa-alert-icon">💬</div>
+    <div class="wa-alert-body">
+      <div class="wa-alert-title">يومي • تذكير</div>
+      <div class="wa-alert-msg">اعمل نسخ احتياطي</div>
+    </div>
+    <div class="wa-alert-actions">
+      <button id="waAlertBackupBtn" class="wa-alert-btn">نسخ احتياطي</button>
+      <button id="waAlertDismissBtn" class="wa-alert-close" title="إغلاق">×</button>
+    </div>
+  </div>
+
   <div class="app">
     <!-- إشعار التحديث من فوق -->
     <div id="updateBanner" class="update-banner" role="status" aria-live="polite">
@@ -723,6 +819,26 @@
         state.lastBackupLabel ? `${prefix}: ${state.lastBackupLabel}` : `${prefix}: جاهز`;
     }
 
+    // إشعار «اعمل نسخ احتياطي» بعد دقيقة من أي تسجيل بيانات
+    const BACKUP_ALERT_DELAY_MS = 60 * 1000;
+    let backupAlertTimer = null;
+    let hasUnsavedBackupReminder = false;
+
+    function armBackupAlertAfterWrite() {
+      hasUnsavedBackupReminder = true;
+      clearTimeout(backupAlertTimer);
+      backupAlertTimer = setTimeout(() => {
+        if (!hasUnsavedBackupReminder) return;
+        document.getElementById("waBackupAlert").classList.add("show");
+      }, BACKUP_ALERT_DELAY_MS);
+    }
+
+    function clearBackupAlert() {
+      hasUnsavedBackupReminder = false;
+      clearTimeout(backupAlertTimer);
+      document.getElementById("waBackupAlert").classList.remove("show");
+    }
+
     let cloudTimer = null;
     function scheduleCloudBackup() {
       clearTimeout(cloudTimer);
@@ -743,10 +859,46 @@
       state.lastBackupLabel = stamp.uiStamp;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       refreshStatus("محلي");
+      armBackupAlertAfterWrite();
       scheduleCloudBackup();
     }
 
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    // نسخ احتياطي تلقائي كل ساعتين على السحابة عند فتح التطبيق
+    const AUTO_BACKUP_INTERVAL_MS = 2 * 60 * 60 * 1000;
+    async function runPeriodicBackup(force = false) {
+      const lastMs = state.lastBackupAt ? Date.parse(state.lastBackupAt) : 0;
+      const due = force || !lastMs || (Date.now() - lastMs >= AUTO_BACKUP_INTERVAL_MS);
+      if (!due) return;
+
+      const stamp = formatBackupStamp(new Date());
+      state.lastBackupAt = new Date().toISOString();
+      state.lastBackupLabel = stamp.uiStamp;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+      if (typeof window.backupYawmiToCloud === "function") {
+        try {
+          await window.backupYawmiToCloud();
+          refreshStatus("سحابة تلقائي");
+          return;
+        } catch (e) {}
+      }
+      refreshStatus("محلي تلقائي");
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") runPeriodicBackup(false);
+    }, 5 * 60 * 1000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") runPeriodicBackup(false);
+    });
+
+    window.addEventListener("load", () => {
+      setTimeout(() => runPeriodicBackup(false), 2000);
+    });
+
+    // تصدير ملف JSON باسم يومي-YYYY-MM-DD-HH-MM.json
+    function triggerJsonBackupDownload() {
       const stamp = formatBackupStamp(new Date());
       state.lastBackupAt = new Date().toISOString();
       state.lastBackupLabel = stamp.uiStamp;
@@ -761,6 +913,23 @@
       a.click();
       URL.revokeObjectURL(url);
       scheduleCloudBackup();
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      triggerJsonBackupDownload();
+      clearBackupAlert();
+    });
+
+    document.getElementById("waAlertBackupBtn").addEventListener("click", async () => {
+      triggerJsonBackupDownload();
+      if (typeof window.backupYawmiToCloud === "function") {
+        try { await window.backupYawmiToCloud(); } catch (e) {}
+      }
+      clearBackupAlert();
+    });
+
+    document.getElementById("waAlertDismissBtn").addEventListener("click", () => {
+      document.getElementById("waBackupAlert").classList.remove("show");
     });
 
     const jsonFileInput = document.getElementById("jsonFileInput");
@@ -773,6 +942,7 @@
         JSON.parse(text);
         localStorage.setItem(STORAGE_KEY, text);
         window.reloadYawmiUI();
+        clearBackupAlert();
         scheduleCloudBackup();
         alert("تم استرجاع النسخة الاحتياطية بنجاح ✓");
       } catch (err) {
@@ -1111,6 +1281,7 @@
       try {
         await window.backupYawmiToCloud();
         window.reloadYawmiUI();
+        clearBackupAlert();
         alert("تم إنشاء نسخ احتياطي على Firebase بنجاح ☁️");
       } catch (e) {
         alert("تعذر الحفظ السحابي — تأكد من تفعيل Firestore Database وقواعدها.");
@@ -1120,6 +1291,7 @@
     document.getElementById("cloudRestoreBtn").addEventListener("click", async () => {
       try {
         const ok = await window.restoreYawmiFromCloud();
+        if (ok) clearBackupAlert();
         alert(ok ? "تم استرجاع أحدث نسخة احتياطية بنجاح ✓" : "لا توجد نسخة احتياطية محفوظة بعد.");
       } catch (e) {
         alert("تعذر الاسترجاع — تأكد من تفعيل Firestore Database وقواعدها.");
