@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>يومي</title>
+
+  <!-- ربط PWA -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#b33939" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+
+  <!-- خط النسخ العربي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #fdf8f0;
+      --paper-dark: #f4ecdd;
+      --ink: #2c241e;
+      --muted: #7a6b5d;
+      --line: #cfe0ee;
+      --margin: #d96b6b;
+      --accent: #b33939;
+      --accent-soft: rgba(179, 57, 57, 0.12);
+      --green: #218c5a;
+      --shadow: 0 4px 18px rgba(44, 36, 30, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Naskh Arabic", "Amiri", serif;
+      background-color: #e8dfd1;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* غلاف الكراسة */
+    .notebook {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      background-color: var(--paper);
+      background-image:
+        /* خط الهامش الأحمر المزدوج على اليمين */
+        linear-gradient(to left, transparent 34px, var(--margin) 34px, var(--margin) 35px, transparent 35px, transparent 38px, var(--margin) 38px, var(--margin) 39px, transparent 39px),
+        /* سطور الكراسة الأفقية */
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--line) 31px, var(--line) 32px);
+      background-position: 0 0, 0 64px;
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ثقوب سلك الكراسة */
+    .notebook::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      right: calc(50% - 260px + 8px);
+      width: 14px;
+      height: 100vh;
+      background-image: radial-gradient(circle, #e8dfd1 5px, #cbbca8 6px, transparent 6.5px);
+      background-size: 14px 36px;
+      background-repeat: repeat-y;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @media (max-width: 520px) {
+      .notebook::before {
+        right: 8px;
+      }
+    }
+
+    /* الشريط العلوي */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(253, 248, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--margin);
+      padding: 12px 48px 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-badge {
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(33, 140, 90, 0.1);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .cloud-btn {
+      border: 1px solid rgba(179, 57, 57, 0.35);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* المحتوى الرئيسي */
+    .content {
+      padding: 16px 48px 16px 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* العناوين والبطاقات */
+    .section-title {
+      margin: 0 0 12px 0;
+      font-size: 1.2rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #e2d6c4;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(44, 36, 30, 0.04);
+    }
+
+    /* التقويم */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-nav-btn {
+      background: var(--paper-dark);
+      border: 1px solid #d8cab6;
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cal-month-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .today-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-weekdays div {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid transparent;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-day.is-today {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cal-day.is-selected {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 3px;
+      position: absolute;
+      bottom: 4px;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .dot.note { background: #b33939; }
+    .dot.recurring { background: #218c5a; }
+    .cal-day.is-selected .dot { background: #fff; }
+
+    /* المهام المكررة */
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e5dac9;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .add-row input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #d5c7b2;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e6dac8;
+      margin-bottom: 8px;
+    }
+
+    .list-item.done {
+      background: rgba(33, 140, 90, 0.08);
+      border-color: rgba(33, 140, 90, 0.3);
+    }
+
+    .item-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: #fff;
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .list-item.done .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .item-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .list-item.done .item-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-stamp {
+      font-size: 0.76rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: #b56565;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* صفحة اليوم */
+    .mood-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .mood-btn {
+      border: 1px solid #dccfbe;
+      background: #fff;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .mood-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .note-area {
+      width: 100%;
+      min-height: 224px;
+      border: none;
+      background: transparent;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 1.05rem;
+      line-height: 32px;
+      color: var(--ink);
+      outline: none;
+      padding: 0;
+    }
+
+    /* شريط الأيقونات السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: 70px;
+      background: rgba(253, 248, 240, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid #dfd2be;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 50;
+      box-shadow: 0 -4px 18px rgba(44, 36, 30, 0.08);
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 6px 0;
+    }
+
+    .nav-icon-wrap {
+      width: 52px;
+      height: 30px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-btn.active .nav-icon-wrap {
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="notebook">
+    <!-- الرأس العلوي -->
+    <header class="header">
+      <div class="brand">📓 يومي</div>
+      <div class="header-actions">
+        <span id="saveStatus" class="save-badge">تم الحفظ ✓</span>
+        <button class="cloud-btn" id="cloudBackupBtn" title="نسخ احتياطي للسحابة">☁️ حفظ</button>
+        <button class="cloud-btn" id="cloudRestoreBtn" title="استرجاع من السحابة">⬇️ استرجاع</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 1. تبويبة التقويم -->
+      <section id="tab-calendar" class="tab-panel active">
+        <div class="section-title">
+          <span>التقويم</span>
+          <button class="today-btn" id="goTodayBtn">اليوم</button>
+        </div>
+        <div class="card">
+          <div class="cal-header">
+            <button class="cal-nav-btn" id="prevMonth">‹</button>
+            <div class="cal-month-label" id="calMonthLabel"></div>
+            <button class="cal-nav-btn" id="nextMonth">›</button>
+          </div>
+          <div class="cal-weekdays">
+            <div>سبت</div><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div style="font-size:0.84rem; color:var(--muted); display:flex; gap:14px; align-items:center;">
+          <span><span class="dot note" style="display:inline-block;"></span> مذكرة / مهمة يومية</span>
+          <span><span class="dot recurring" style="display:inline-block;"></span> إنجاز مهام مكررة</span>
+        </div>
+      </section>
+
+      <!-- 2. تبويبة مهام الشغل المكررة -->
+      <section id="tab-recurring" class="tab-panel">
+        <div class="section-title">
+          <span>أشياء مكررة (الشغل)</span>
+          <span id="recDateBadge" style="font-size:0.85rem; color:var(--muted);"></span>
+        </div>
+
+        <div class="card progress-wrap">
+          <div class="progress-label">
+            <span>إنجاز اليوم</span>
+            <span id="recProgressText">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="recProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="add-row">
+          <input type="text" id="newRecurringInput" placeholder="أضف مهمة شغل يومية جديدة..." />
+          <button class="btn-primary" id="addRecurringBtn">إضافة</button>
+        </div>
+
+        <div id="recurringList"></div>
+      </section>
+
+      <!-- 3. تبويبة تاريخ اليوم -->
+      <section id="tab-day" class="tab-panel">
+        <div class="section-title">
+          <span id="dayTitleLabel">صفحة اليوم</span>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:700; font-size:0.9rem; margin-bottom:8px;">مزاج اليوم</div>
+          <div class="mood-row" id="moodRow">
+            <button class="mood-btn" data-mood="مبسوط">😊 مبسوط</button>
+            <button class="mood-btn" data-mood="تمام">🙂 تمام</button>
+            <button class="mood-btn" data-mood="مضغوط">😅 مضغوط</button>
+            <button class="mood-btn" data-mood="تعبان">😴 تعبان</button>
+          </div>
+        </div>
+
+        <div class="card" style="background:transparent; border:1px dashed #d5c7b2; box-shadow:none;">
+          <textarea id="dayNoteInput" class="note-area" placeholder="اكتب مذكرتك أو ملاحظات الشيفت هنا..."></textarea>
+        </div>
+
+        <div class="section-title" style="font-size:1.05rem;">مهام اليوم</div>
+        <div class="add-row">
+          <input type="text" id="newTaskInput" placeholder="أضف مهمة لهذا اليوم..." />
+          <button class="btn-primary" id="addTaskBtn">إضافة</button>
+        </div>
+        <div id="dayTasksList"></div>
+      </section>
+    </main>
+
+    <!-- شريط الأيقونات السفلي -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="calendar">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </span>
+        <span>التقويم</span>
+      </button>
+
+      <button class="nav-btn" data-tab="recurring">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </span>
+        <span>مكررة</span>
+      </button>
+
+      <button class="nav-btn" data-tab="day">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </span>
+        <span id="navDayLabel">اليوم</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- منطق التطبيق -->
+  <script>
+    const STORAGE_KEY = "yawmi_app_data_v1";
+
+    const DEFAULT_RECURRING = [
+      { id: "r1", title: "مراجعة التارجت اليومي" },
+      { id: "r2", title: "جرد المخزن والاحتياجات" },
+      { id: "r3", title: "فحص الصلاحيات والتوالف" },
+      { id: "r4", title: "تسليم وتقفيل حساب الطيارين" },
+      { id: "r5", title: "إرسال تقارير الواتساب" }
+    ];
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    const today = new Date();
+    const todayKey = formatDateKey(today);
+
+    let state = {
+      selectedDate: todayKey,
+      calYear: today.getFullYear(),
+      calMonth: today.getMonth(),
+      recurringItems: DEFAULT_RECURRING,
+      days: {} // { "YYYY-MM-DD": { note: "", mood: "", tasks: [], recurringDone: { id: "HH:MM - DD/MM" } } }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            recurringItems: parsed.recurringItems?.length ? parsed.recurringItems : DEFAULT_RECURRING,
+            days: parsed.days || {}
+          };
+        }
+      } catch (e) {}
+    }
+
+    function showSavedBadge(text = "تم الحفظ ✓") {
+      const el = document.getElementById("saveStatus");
+      el.textContent = text;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      showSavedBadge("تم الحفظ ✓");
+      if (typeof window.backupYawmiToCloud === "function") {
+        window.backupYawmiToCloud().catch(() => {});
+      }
+    }
+
+    function getDayData(key) {
+      if (!state.days[key]) {
+        state.days[key] = { note: "", mood: "", tasks: [], recurringDone: {} };
+      }
+      return state.days[key];
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add("active");
+      if (tabName === "calendar") renderCalendar();
+      if (tabName === "recurring") renderRecurring();
+      if (tabName === "day") renderDay();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function updateNavDayLabel() {
+      const labelEl = document.getElementById("navDayLabel");
+      if (state.selectedDate === todayKey) {
+        labelEl.textContent = "اليوم";
+      } else {
+        const [, m, d] = state.selectedDate.split("-");
+        labelEl.textContent = `${Number(d)}/${Number(m)}`;
+      }
+    }
+
+    // التقويم
+    const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+    function renderCalendar() {
+      document.getElementById("calMonthLabel").textContent = `${MONTHS_AR[state.calMonth]} ${state.calYear}`;
+      const grid = document.getElementById("calGrid");
+      grid.innerHTML = "";
+
+      const firstDay = new Date(state.calYear, state.calMonth, 1);
+      // تحويل الأحد (0) إلى بداية الأسبوع من السبت (0)
+      const startOffset = (firstDay.getDay() + 1) % 7;
+      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day empty";
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateObj = new Date(state.calYear, state.calMonth, d);
+        const key = formatDateKey(dateObj);
+        const cell = document.createElement("div");
+        cell.className = "cal-day";
+        if (key === todayKey) cell.classList.add("is-today");
+        if (key === state.selectedDate) cell.classList.add("is-selected");
+        cell.textContent = d;
+
+        const dayData = state.days[key];
+        if (dayData) {
+          const dots = document.createElement("div");
+          dots.className = "cal-dots";
+          if ((dayData.note && dayData.note.trim()) || (dayData.tasks && dayData.tasks.length)) {
+            const dn = document.createElement("span");
+            dn.className = "dot note";
+            dots.appendChild(dn);
+          }
+          if (dayData.recurringDone && Object.keys(dayData.recurringDone).length > 0) {
+            const dr = document.createElement("span");
+            dr.className = "dot recurring";
+            dots.appendChild(dr);
+          }
+          cell.appendChild(dots);
+        }
+
+        cell.addEventListener("click", () => {
+          state.selectedDate = key;
+          saveState();
+          updateNavDayLabel();
+          switchTab("day");
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    document.getElementById("prevMonth").addEventListener("click", () => {
+      state.calMonth--;
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      renderCalendar();
+    });
+
+    document.getElementById("nextMonth").addEventListener("click", () => {
+      state.calMonth++;
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      renderCalendar();
+    });
+
+    document.getElementById("goTodayBtn").addEventListener("click", () => {
+      state.calYear = today.getFullYear();
+      state.calMonth = today.getMonth();
+      state.selectedDate = todayKey;
+      updateNavDayLabel();
+      renderCalendar();
+    });
+
+    // مهام الشغل المكررة
+    function renderRecurring() {
+      const dayData = getDayData(state.selectedDate);
+      document.getElementById("recDateBadge").textContent = state.selectedDate;
+      const list = document.getElementById("recurringList");
+      list.innerHTML = "";
+
+      const total = state.recurringItems.length;
+      let doneCount = 0;
+
+      state.recurringItems.forEach(item => {
+        const stamp = dayData.recurringDone?.[item.id];
+        const isDone = Boolean(stamp);
+        if (isDone) doneCount++;
+
+        const row = document.createElement("div");
+        row.className = `list-item ${isDone ? "done" : ""}`;
+
+        row.innerHTML = `
+          <div class="item-main">
+            <button class="check-btn" title="تم">${isDone ? "✓" : ""}</button>
+            <div class="item-text">
+              <span class="item-title"></span>
+              ${isDone ? `<span class="item-stamp">تم الإنجاز: ${stamp}</span>` : ""}
+            </div>
+          </div>
+          <button class="del-btn" title="حذف">×</button>
+        `;
+
+        row.querySelector(".item-title").textContent = item.title;
+
+        row.querySelector(".check-btn").addEventListener("click", () => {
+          if (!dayData.recurringDone) dayData.recurringDone = {};
+          if (dayData.recurringDone[item.id]) {
+            delete dayData.recurringDone[item.id];
+          } else {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+            dayData.recurringDone[item.id] = `${state.selectedDate} • ${timeStr}`;
+          }
+          saveState();
+          renderRecurring();
+        });
+
+        row.querySelector(".del-btn").addEventListener("click", () => {
+          state.recurringItems = state.recurringItems.filter(r => r.id !== item.id);
+          saveState();
+          renderRecurring();
+        });
+
+        list.appendChild(row);
+      });
+
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById("recProgressText").textContent = `${doneCount}/${total} (${pct}%)`;
+      document.getElementById("recProgressFill").style.width = `${pct}%`;
+    }
+
+    document.getElementById("addRecurringBtn").addEventListener("click", () => {
+      const input = document.getElementById("newRecurringInput");
+      const title = input.value.trim();
+      if (!title) return;
+      state.recurringItems.push({ id: "r_" + Date.now(), title });
+      input.value = "";
+      saveState();
+      renderRecurring();
+    });
+
+    // صفحة اليوم
+    function renderDay() {
+      const dayData = getDayData(state.selectedDate);
+      document.getElementById("dayTitleLabel").textContent =
+        state.selectedDate === todayKey ? `اليوم (${state.selectedDate})` : `يوم ${state.selectedDate}`;
+
+      document.querySelectorAll(".mood-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mood === dayData.mood);
+      });
+
+      const noteInput = document.getElementById("dayNoteInput");
+      noteInput.value = dayData.note || "";
+
+      const list = document.getElementById("dayTasksList");
+      list.innerHTML = "";
+      (dayData.tasks || []).forEach(task => {
+        const row = document.createElement("div");
+        row.className = `list-item ${task.done ? "done" : ""}`;
+        row.innerHTML = `
+          <div class="item-main">
+            <button class="check-btn">${task.done ? "✓" : ""}</button>
+            <div class="item-text"><span class="item-title"></span></div>
+          </div>
+          <button class="del-btn">×</button>
+        `;
+        row.querySelector(".item-title").textContent = task.title;
+        row.querySelector(".check-btn").addEventListener("click", () => {
+          task.done = !task.done;
+          saveState();
+          renderDay();
+        });
+        row.querySelector(".del-btn").addEventListener("click", () => {
+          dayData.tasks = dayData.tasks.filter(t => t.id !== task.id);
+          saveState();
+          renderDay();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll(".mood-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const dayData = getDayData(state.selectedDate);
+        dayData.mood = btn.dataset.mood;
+        saveState();
+        renderDay();
+      });
+    });
+
+    let noteTimer = null;
+    document.getElementById("dayNoteInput").addEventListener("input", (e) => {
+      const dayData = getDayData(state.selectedDate);
+      dayData.note = e.target.value;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(saveState, 400);
+    });
+
+    document.getElementById("addTaskBtn").addEventListener("click", () => {
+      const input = document.getElementById("newTaskInput");
+      const title = input.value.trim();
+      if (!title) return;
+      const dayData = getDayData(state.selectedDate);
+      dayData.tasks.push({ id: "t_" + Date.now(), title, done: false });
+      input.value = "";
+      saveState();
+      renderDay();
+    });
+
+    // تهيئة أولية
+    loadState();
+    updateNavDayLabel();
+    renderCalendar();
+
+    // إتاحة إعادة العرض بعد الاسترجاع من السحابة
+    window.reloadYawmiUI = () => {
+      loadState();
+      updateNavDayLabel();
+      renderCalendar();
+      renderRecurring();
+      renderDay();
+    };
+  </script>
+
+  <!-- ربط النسخ الاحتياطي السحابي Firebase (eslam-eef20) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "eslam-eef20.firebaseapp.com",
+      projectId: "eslam-eef20",
+      storageBucket: "eslam-eef20.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.backupYawmiToCloud = async function () {
+      const payload = {
+        updatedAt: new Date().toISOString(),
+        raw: localStorage.getItem("yawmi_app_data_v1") || "{}"
+      };
+      await setDoc(doc(db, "yawmi_backups", "main"), payload, { merge: true });
+    };
+
+    window.restoreYawmiFromCloud = async function () {
+      const snap = await getDoc(doc(db, "yawmi_backups", "main"));
+      if (!snap.exists()) return false;
+      const raw = snap.data().raw;
+      if (raw) {
+        localStorage.setItem("yawmi_app_data_v1", raw);
+        window.reloadYawmiUI();
+        return true;
+      }
+      return false;
+    };
+
+    document.getElementById("cloudBackupBtn").addEventListener("click", async () => {
+      try {
+        await window.backupYawmiToCloud();
+        alert("تم حفظ النسخة الاحتياطية على Firebase بنجاح ☁️");
+      } catch (e) {
+        alert("تعذر الحفظ السحابي — تأكد من بيانات firebaseConfig وقواعد Firestore.");
+      }
+    });
+
+    document.getElementById("cloudRestoreBtn").addEventListener("click", async () => {
+      try {
+        const ok = await window.restoreYawmiFromCloud();
+        alert(ok ? "تم استرجاع أحدث نسخة احتياطية بنجاح ✓" : "لا توجد نسخة احتياطية محفوظة بعد.");
+      } catch (e) {
+        alert("تعذر الاسترجاع — تأكد من بيانات firebaseConfig وقواعد Firestore.");
+      }
+    });
+  </script>
+
+  <!-- تسجيل Service Worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
