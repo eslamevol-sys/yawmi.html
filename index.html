@@ -23,7 +23,6 @@
 
     :root {
       --fb-blue: #1877f2;
-      --fb-blue-dark: #145dbf;
       --fb-bg: #f0f2f5;
       --fb-card: #ffffff;
       --fb-border: #dadde1;
@@ -163,10 +162,7 @@
       z-index: 30;
       background: var(--fb-card);
       border-bottom: 1px solid var(--fb-border);
-      padding: 10px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      padding: 10px 12px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
@@ -174,6 +170,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .fb-header-right {
+      display: flex;
+      align-items: center;
       gap: 6px;
       min-width: 0;
     }
@@ -183,10 +186,11 @@
       font-weight: 700;
       color: var(--fb-blue);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .fb-status {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       background: var(--fb-bg);
       color: var(--fb-muted);
       padding: 3px 8px;
@@ -194,37 +198,62 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 68%;
+      max-width: 210px;
     }
 
-    .fb-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      width: 100%;
-    }
-
-    .fb-action-btn {
+    .fb-menu-wrap { position: relative; flex-shrink: 0; }
+    .fb-menu-btn {
       border: 1px solid var(--fb-border);
       background: var(--fb-bg);
       color: var(--fb-text);
-      border-radius: 8px;
-      padding: 5px 3px;
-      font-family: inherit;
-      font-size: 0.7rem;
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 1.15rem;
       font-weight: 700;
+      line-height: 1;
       cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-align: center;
     }
-    .fb-action-btn:active { background: #e4e6eb; }
+    .fb-menu-btn:active { background: #e4e6eb; }
+
+    .fb-menu-dropdown {
+      display: none;
+      position: fixed;
+      top: 64px;
+      right: 12px;
+      width: 230px;
+      background: var(--fb-card);
+      border: 1px solid var(--fb-border);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      padding: 6px;
+      z-index: 90;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .fb-menu-dropdown.open { display: flex; }
+
+    .fb-menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--fb-text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fb-menu-item:active,
+    .fb-menu-item:hover { background: var(--fb-bg); }
 
     .tab-panel { display: none; flex: 1; }
     .tab-panel.active { display: flex; flex-direction: column; }
 
-    /* صندوق النشر السريع وبحث الخط الزمني */
     .composer-card {
       background: var(--fb-card);
       padding: 10px 12px;
@@ -268,12 +297,7 @@
       margin-bottom: 8px;
     }
 
-    .post-author {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .post-author { display: flex; align-items: center; gap: 10px; }
     .post-avatar {
       width: 40px;
       height: 40px;
@@ -319,7 +343,6 @@
     }
     .post-action.primary { color: var(--fb-blue); background: var(--fb-done-bg); }
 
-    /* تفاصيل اليوم */
     .pane-pad { padding: 12px; flex: 1; }
     .card {
       background: var(--fb-card);
@@ -436,16 +459,22 @@
     <header class="fb-header">
       <div class="fb-header-top">
         <div class="fb-brand">يومي</div>
-        <span id="saveStatus" class="fb-status">نسخ احتياطي: جاهز</span>
+        <div class="fb-header-right">
+          <span id="saveStatus" class="fb-status">نسخ احتياطي: جاهز</span>
+          <div class="fb-menu-wrap">
+            <button id="fbMenuBtn" class="fb-menu-btn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+          </div>
+        </div>
       </div>
-      <div class="fb-actions">
-        <button class="fb-action-btn" id="exportJsonBtn">💾 JSON</button>
-        <button class="fb-action-btn" id="importJsonBtn">📂 استرجاع</button>
-        <button class="fb-action-btn" id="cloudBackupBtn">☁️ سحابة</button>
-        <button class="fb-action-btn" id="cloudRestoreBtn">⬇️ تنزيل</button>
-        <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
-      </div>
+      <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
     </header>
+
+    <div id="fbMenuDropdown" class="fb-menu-dropdown" role="menu">
+      <button class="fb-menu-item" id="exportJsonBtn" role="menuitem">💾 نسخ احتياطي JSON</button>
+      <button class="fb-menu-item" id="importJsonBtn" role="menuitem">📂 استرجاع ملف JSON</button>
+      <button class="fb-menu-item" id="cloudBackupBtn" role="menuitem">☁️ حفظ سحابي (Firebase)</button>
+      <button class="fb-menu-item" id="cloudRestoreBtn" role="menuitem">⬇️ استرجاع سحابي</button>
+    </div>
 
     <section id="tab-feed" class="tab-panel active">
       <div class="composer-card">
@@ -618,6 +647,32 @@
       scheduleCloudBackup();
     }
 
+    // قائمة الـ 3 شرط المنسدلة
+    const fbMenuBtn = document.getElementById("fbMenuBtn");
+    const fbMenuDropdown = document.getElementById("fbMenuDropdown");
+
+    function closeFbMenu() {
+      fbMenuDropdown.classList.remove("open");
+      fbMenuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    fbMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rect = fbMenuBtn.getBoundingClientRect();
+      fbMenuDropdown.style.top = `${Math.round(rect.bottom + 8)}px`;
+      const isOpen = fbMenuDropdown.classList.toggle("open");
+      fbMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!fbMenuDropdown.contains(e.target) && e.target !== fbMenuBtn) closeFbMenu();
+    });
+
+    ["exportJsonBtn", "importJsonBtn", "cloudBackupBtn", "cloudRestoreBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", closeFbMenu);
+    });
+
     function triggerJsonBackupDownload() {
       const stamp = formatBackupStamp(new Date());
       state.lastBackupAt = new Date().toISOString();
@@ -672,6 +727,7 @@
     }
 
     function switchTab(name) {
+      closeFbMenu();
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(`tab-${name}`).classList.add("active");
