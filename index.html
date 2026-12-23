@@ -10,19 +10,12 @@
   <meta name="theme-color" content="#2481cc" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
-  <!-- خط الرقعة -->
+  <!-- خط نسخ أيفون / عربي -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    @font-face {
-      font-family: "YawmiRuqaa";
-      src: url("./ruqaa.woff2") format("woff2");
-      font-weight: 400 700;
-      font-display: swap;
-    }
-
     :root {
       --tg-blue: #2481cc;
       --tg-blue-dark: #1d6aa8;
@@ -46,7 +39,7 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: "YawmiRuqaa", "Aref Ruqaa", serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Naskh Arabic", "Geeza Pro", sans-serif;
       background: #dce3ea;
       color: var(--tg-text);
       min-height: 100vh;
@@ -91,7 +84,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 700;
     }
 
@@ -115,7 +108,7 @@
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
       border-radius: 10px;
-      padding: 3px 8px;
+      padding: 4px 8px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
@@ -146,7 +139,7 @@
       border-radius: 18px;
       background: #fff;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.95rem;
       outline: none;
     }
 
@@ -175,7 +168,7 @@
       background: linear-gradient(135deg, #2481cc, #50a8eb);
       color: #fff;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -198,18 +191,18 @@
     }
 
     .chat-title {
-      font-size: 1.1rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--tg-text);
     }
 
     .chat-date {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--tg-muted);
     }
 
     .chat-preview {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--tg-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -219,7 +212,7 @@
     .chat-badge {
       background: var(--tg-blue);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       min-width: 22px;
       height: 22px;
@@ -250,7 +243,7 @@
       background: #fff;
       border-radius: 12px;
       padding: 8px 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     }
 
     .mood-pills {
@@ -265,7 +258,7 @@
       border-radius: 99px;
       padding: 3px 9px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
     .mood-pill.active {
@@ -278,7 +271,7 @@
       max-width: 92%;
       padding: 10px 12px;
       border-radius: 14px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
       position: relative;
     }
 
@@ -297,7 +290,7 @@
     }
 
     .bubble-label {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--tg-blue);
       margin-bottom: 4px;
@@ -310,8 +303,8 @@
       background: transparent;
       resize: vertical;
       font-family: inherit;
-      font-size: 1.1rem;
-      line-height: 1.7;
+      font-size: 1.02rem;
+      line-height: 1.75;
       outline: none;
       color: var(--tg-text);
     }
@@ -322,7 +315,7 @@
       background: #fff;
       padding: 8px;
       border-radius: 22px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       margin-top: auto;
     }
 
@@ -331,7 +324,7 @@
       border: none;
       outline: none;
       font-family: inherit;
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       padding: 4px 8px;
     }
 
@@ -363,7 +356,7 @@
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     }
 
     .cal-header {
@@ -391,7 +384,7 @@
     }
 
     .cal-weekdays div {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--tg-muted);
       font-weight: 700;
     }
@@ -458,9 +451,9 @@
     }
 
     .item-main { display: flex; align-items: center; gap: 10px; flex: 1; }
-    .item-title { font-weight: 700; font-size: 1.05rem; }
+    .item-title { font-weight: 700; font-size: 0.98rem; }
     .list-item.done .item-title { text-decoration: line-through; color: var(--tg-muted); }
-    .item-stamp { display: block; font-size: 0.78rem; color: var(--tg-green); }
+    .item-stamp { display: block; font-size: 0.76rem; color: var(--tg-green); }
     .del-btn { border: none; background: transparent; color: var(--tg-red); font-size: 1.2rem; cursor: pointer; }
 
     .progress-bar { width: 100%; height: 9px; background: #e3e9ef; border-radius: 99px; overflow: hidden; margin-top: 6px; }
@@ -489,7 +482,7 @@
       background: transparent;
       color: var(--tg-muted);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
@@ -551,7 +544,7 @@
           </div>
           <div class="cal-grid" id="calGrid"></div>
         </div>
-        <button id="goTodayBtn" style="width:100%; padding:10px; border:none; border-radius:12px; background:var(--tg-blue); color:#fff; font-family:inherit; font-size:1rem; font-weight:700; cursor:pointer;">الذهاب إلى اليوم</button>
+        <button id="goTodayBtn" style="width:100%; padding:10px; border:none; border-radius:12px; background:var(--tg-blue); color:#fff; font-family:inherit; font-size:0.98rem; font-weight:700; cursor:pointer;">الذهاب إلى اليوم</button>
       </div>
     </section>
 
@@ -779,7 +772,6 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // قائمة المحادثات (الأيام)
     function renderChats() {
       const q = (document.getElementById("chatSearchInput").value || "").trim().toLowerCase();
       const list = document.getElementById("chatList");
@@ -822,7 +814,6 @@
 
     document.getElementById("chatSearchInput").addEventListener("input", renderChats);
 
-    // التقويم
     const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
     function renderCalendar() {
@@ -887,7 +878,6 @@
       switchTab("day");
     });
 
-    // المكررة
     function renderRecurring() {
       const dayData = getDayData(state.selectedDate);
       document.getElementById("recDateBadge").textContent = state.selectedDate;
@@ -948,7 +938,6 @@
       renderRecurring();
     });
 
-    // اليوم (شات)
     function renderDay() {
       const dayData = getDayData(state.selectedDate);
       document.getElementById("dayTitleLabel").textContent =
@@ -1097,10 +1086,21 @@
     });
   </script>
 
+  <!-- تسجيل Service Worker مع إعادة تحميل تلقائية لمرة واحدة عند التحديث -->
   <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+
+      window.addEventListener("load", async () => {
+        try {
+          const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+          reg.update();
+        } catch (e) {}
       });
     }
   </script>
