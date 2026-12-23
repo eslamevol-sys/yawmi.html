@@ -120,7 +120,7 @@
     }
 
     .save-badge {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--green);
       background: rgba(33, 140, 90, 0.1);
       padding: 2px 8px;
@@ -135,7 +135,7 @@
       color: var(--accent);
       border-radius: 10px;
       padding: 3px 7px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-family: inherit;
       font-weight: 700;
       cursor: pointer;
@@ -509,11 +509,11 @@
     <header class="header">
       <div class="brand">📓 يومي</div>
       <div class="header-actions">
-        <span id="saveStatus" class="save-badge">محلي ✓</span>
-        <button class="cloud-btn" id="exportJsonBtn" title="تصدير نسخة للجهاز">💾 JSON</button>
-        <button class="cloud-btn" id="importJsonBtn" title="استيراد ملف من الجهاز">📂 استيراد</button>
-        <button class="cloud-btn" id="cloudBackupBtn" title="نسخ احتياطي للسحابة">☁️ حفظ</button>
-        <button class="cloud-btn" id="cloudRestoreBtn" title="استرجاع من السحابة">⬇️ استرجاع</button>
+        <span id="saveStatus" class="save-badge">نسخ احتياطي: جاهز</span>
+        <button class="cloud-btn" id="exportJsonBtn" title="تنزيل نسخة احتياطية على الجهاز">💾 نسخ احتياطي</button>
+        <button class="cloud-btn" id="importJsonBtn" title="استيراد ملف من الجهاز">📂 استرجاع</button>
+        <button class="cloud-btn" id="cloudBackupBtn" title="نسخ احتياطي للسحابة">☁️ حفظ سحابي</button>
+        <button class="cloud-btn" id="cloudRestoreBtn" title="استرجاع من السحابة">⬇️ استرجاع سحابي</button>
         <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
       </div>
     </header>
@@ -640,6 +640,18 @@
       return `${y}-${m}-${d}`;
     }
 
+    function formatBackupStamp(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      const hh = String(date.getHours()).padStart(2, "0");
+      const mm = String(date.getMinutes()).padStart(2, "0");
+      return {
+        fileStamp: `${y}-${m}-${d}-${hh}-${mm}`,
+        uiStamp: `${y}-${m}-${d} • ${hh}:${mm}`
+      };
+    }
+
     const today = new Date();
     const todayKey = formatDateKey(today);
 
@@ -648,7 +660,9 @@
       calYear: today.getFullYear(),
       calMonth: today.getMonth(),
       recurringItems: DEFAULT_RECURRING,
-      days: {}
+      days: {},
+      lastBackupAt: "",
+      lastBackupLabel: ""
     };
 
     function loadState() {
@@ -670,6 +684,14 @@
       document.getElementById("saveStatus").textContent = text;
     }
 
+    function refreshStatusFromState(prefix = "نسخ احتياطي") {
+      if (state.lastBackupLabel) {
+        setStatusBadge(`${prefix}: ${state.lastBackupLabel}`);
+      } else {
+        setStatusBadge(`${prefix}: جاهز`);
+      }
+    }
+
     let cloudSyncTimer = null;
     function scheduleCloudBackup() {
       clearTimeout(cloudSyncTimer);
@@ -677,29 +699,39 @@
         if (typeof window.backupYawmiToCloud !== "function") return;
         try {
           await window.backupYawmiToCloud();
-          setStatusBadge("محلي + سحابة ✓");
+          refreshStatusFromState("سحابة");
         } catch (e) {
-          setStatusBadge("محلي ✓");
+          refreshStatusFromState("محلي");
         }
       }, 1200);
     }
 
     function saveState() {
+      const stamp = formatBackupStamp(new Date());
+      state.lastBackupAt = new Date().toISOString();
+      state.lastBackupLabel = stamp.uiStamp;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      setStatusBadge("محلي ✓");
+      refreshStatusFromState("محلي");
       scheduleCloudBackup();
     }
 
-    // نسخ احتياطي واسترجاع كملف JSON على الجهاز
+    // نسخ احتياطي كملف JSON باسم: يومي-YYYY-MM-DD-HH-MM.json
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const stamp = formatBackupStamp(new Date());
+      state.lastBackupAt = new Date().toISOString();
+      state.lastBackupLabel = stamp.uiStamp;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      refreshStatusFromState("ملف");
+
       const raw = localStorage.getItem(STORAGE_KEY) || JSON.stringify(state);
       const blob = new Blob([raw], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `yawmi-backup-${todayKey}.json`;
+      a.download = `يومي-${stamp.fileStamp}.json`;
       a.click();
       URL.revokeObjectURL(url);
+      scheduleCloudBackup();
     });
 
     const jsonFileInput = document.getElementById("jsonFileInput");
@@ -713,7 +745,7 @@
         localStorage.setItem(STORAGE_KEY, text);
         window.reloadYawmiUI();
         scheduleCloudBackup();
-        alert("تم استيراد النسخة من الجهاز بنجاح ✓");
+        alert("تم استرجاع النسخة الاحتياطية بنجاح ✓");
       } catch (err) {
         alert("ملف JSON غير صالح.");
       }
@@ -959,11 +991,13 @@
     });
 
     loadState();
+    refreshStatusFromState("نسخ احتياطي");
     updateNavDayLabel();
     renderCalendar();
 
     window.reloadYawmiUI = () => {
       loadState();
+      refreshStatusFromState("نسخ احتياطي");
       updateNavDayLabel();
       renderCalendar();
       renderRecurring();
@@ -993,8 +1027,19 @@
     const db = getFirestore(app);
 
     window.backupYawmiToCloud = async function () {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const label = `${y}-${m}-${d} • ${hh}:${mm}`;
+      const fileName = `يومي-${y}-${m}-${d}-${hh}-${mm}.json`;
+
       const payload = {
-        updatedAt: new Date().toISOString(),
+        fileName,
+        updatedAt: now.toISOString(),
+        updatedLabel: label,
         raw: localStorage.getItem("yawmi_app_data_v1") || "{}"
       };
       await setDoc(doc(db, "yawmi_backups", "main"), payload, { merge: true });
@@ -1015,8 +1060,8 @@
     document.getElementById("cloudBackupBtn").addEventListener("click", async () => {
       try {
         await window.backupYawmiToCloud();
-        setStatusBadge("محلي + سحابة ✓");
-        alert("تم حفظ النسخة الاحتياطية على Firebase بنجاح ☁️");
+        window.reloadYawmiUI();
+        alert("تم إنشاء نسخ احتياطي على Firebase بنجاح ☁️");
       } catch (e) {
         alert("تعذر الحفظ السحابي — تأكد من تفعيل Firestore Database وقواعدها.");
       }
@@ -1025,7 +1070,6 @@
     document.getElementById("cloudRestoreBtn").addEventListener("click", async () => {
       try {
         const ok = await window.restoreYawmiFromCloud();
-        if (ok) setStatusBadge("محلي + سحابة ✓");
         alert(ok ? "تم استرجاع أحدث نسخة احتياطية بنجاح ✓" : "لا توجد نسخة احتياطية محفوظة بعد.");
       } catch (e) {
         alert("تعذر الاسترجاع — تأكد من تفعيل Firestore Database وقواعدها.");
