@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yawmi-v8';
+const CACHE_NAME = 'yawmi-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
