@@ -7,7 +7,7 @@
 
   <!-- ربط PWA -->
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#2481cc" />
+  <meta name="theme-color" content="#075e54" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
   <!-- الخط المغربي (محلي أولاً + بديل ويب) -->
@@ -24,18 +24,18 @@
     }
 
     :root {
-      --tg-blue: #2481cc;
-      --tg-blue-dark: #1d6aa8;
-      --tg-bg: #ffffff;
-      --tg-chat-bg: #e4eef7;
-      --tg-panel: #f4f6f8;
-      --tg-border: #e6eaee;
-      --tg-text: #1c242b;
-      --tg-muted: #707579;
-      --tg-bubble-out: #eeffde;
-      --tg-bubble-in: #ffffff;
-      --tg-green: #2ca05a;
-      --tg-red: #d64545;
+      --wa-teal: #075e54;
+      --wa-green: #128c7e;
+      --wa-light: #25d366;
+      --wa-bg: #ffffff;
+      --wa-chat-bg: #efeae2;
+      --wa-panel: #f0f2f5;
+      --wa-border: #e5e7eb;
+      --wa-text: #111b21;
+      --wa-muted: #667781;
+      --wa-bubble-out: #d9fdd3;
+      --wa-bubble-in: #ffffff;
+      --wa-danger: #d64545;
     }
 
     * {
@@ -47,8 +47,8 @@
       margin: 0;
       padding: 0;
       font-family: "YawmiMaghribi", "Scheherazade New", -apple-system, BlinkMacSystemFont, "Noto Naskh Arabic", serif;
-      background: #dce3ea;
-      color: var(--tg-text);
+      background: #d1d7db;
+      color: var(--wa-text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -58,61 +58,92 @@
       width: 100%;
       max-width: 520px;
       min-height: 100vh;
-      background: var(--tg-bg);
+      background: var(--wa-bg);
       position: relative;
       display: flex;
       flex-direction: column;
       padding-bottom: 68px;
-      box-shadow: 0 0 26px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 0 26px rgba(0, 0, 0, 0.14);
     }
 
-    /* الهيدر العلوي بأسلوب تليجرام */
-    .tg-header {
+    /* إشعار التحديث العلوي */
+    .update-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #1f2937;
+      color: #fff;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 2px solid var(--wa-light);
+    }
+    .update-banner.show {
+      display: flex;
+    }
+    .update-btn {
+      border: none;
+      background: var(--wa-light);
+      color: #0b2e26;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* الهيدر العلوي بأسلوب واتساب */
+    .wa-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--tg-blue);
+      background: var(--wa-teal);
       color: #fff;
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
 
-    .tg-header-top {
+    .wa-header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .tg-brand {
+    .wa-brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 700;
     }
 
-    .tg-status {
+    .wa-status {
       font-size: 0.78rem;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       padding: 2px 8px;
       border-radius: 12px;
       white-space: nowrap;
     }
 
-    .tg-actions {
+    .wa-actions {
       display: flex;
       align-items: center;
       gap: 5px;
       flex-wrap: wrap;
     }
 
-    .tg-action-btn {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
+    .wa-action-btn {
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.12);
       color: #fff;
       border-radius: 10px;
       padding: 4px 8px;
@@ -135,15 +166,15 @@
     /* 1. قائمة المحادثات (الأيام) */
     .search-box {
       padding: 8px 12px;
-      background: var(--tg-panel);
-      border-bottom: 1px solid var(--tg-border);
+      background: var(--wa-panel);
+      border-bottom: 1px solid var(--wa-border);
     }
 
     .search-box input {
       width: 100%;
-      padding: 8px 12px;
-      border: 1px solid var(--tg-border);
-      border-radius: 18px;
+      padding: 8px 14px;
+      border: 1px solid var(--wa-border);
+      border-radius: 20px;
       background: #fff;
       font-family: inherit;
       font-size: 1rem;
@@ -160,19 +191,19 @@
       align-items: center;
       gap: 12px;
       padding: 10px 14px;
-      border-bottom: 1px solid var(--tg-border);
+      border-bottom: 1px solid var(--wa-border);
       cursor: pointer;
       background: #fff;
     }
     .chat-row:active {
-      background: #f1f6fb;
+      background: #f0f4f3;
     }
 
     .chat-avatar {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2481cc, #50a8eb);
+      background: linear-gradient(135deg, #075e54, #128c7e);
       color: #fff;
       font-weight: 700;
       font-size: 1rem;
@@ -182,7 +213,8 @@
       flex-shrink: 0;
     }
     .chat-avatar.today {
-      background: linear-gradient(135deg, #2ca05a, #4cc378);
+      background: linear-gradient(135deg, #128c7e, #25d366);
+      color: #062821;
     }
 
     .chat-meta {
@@ -200,25 +232,25 @@
     .chat-title {
       font-size: 1.08rem;
       font-weight: 700;
-      color: var(--tg-text);
+      color: var(--wa-text);
     }
 
     .chat-date {
       font-size: 0.8rem;
-      color: var(--tg-muted);
+      color: var(--wa-muted);
     }
 
     .chat-preview {
       font-size: 0.94rem;
-      color: var(--tg-muted);
+      color: var(--wa-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .chat-badge {
-      background: var(--tg-blue);
-      color: #fff;
+      background: var(--wa-light);
+      color: #062821;
       font-size: 0.78rem;
       font-weight: 700;
       min-width: 22px;
@@ -230,13 +262,14 @@
       padding: 0 6px;
     }
     .chat-badge.done {
-      background: var(--tg-green);
+      background: var(--wa-green);
+      color: #fff;
     }
 
     /* 2. شاشة الشات (اليوم) */
     .chat-screen {
-      background: var(--tg-chat-bg);
-      background-image: radial-gradient(rgba(36, 129, 204, 0.08) 1px, transparent 1px);
+      background: var(--wa-chat-bg);
+      background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
       background-size: 18px 18px;
       padding: 12px;
       gap: 10px;
@@ -250,7 +283,7 @@
       background: #fff;
       border-radius: 12px;
       padding: 8px 12px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .mood-pills {
@@ -260,7 +293,7 @@
     }
 
     .mood-pill {
-      border: 1px solid var(--tg-border);
+      border: 1px solid var(--wa-border);
       background: #f8fafc;
       border-radius: 99px;
       padding: 3px 9px;
@@ -269,37 +302,32 @@
       cursor: pointer;
     }
     .mood-pill.active {
-      background: var(--tg-blue);
-      border-color: var(--tg-blue);
+      background: var(--wa-green);
+      border-color: var(--wa-green);
       color: #fff;
     }
 
     .bubble {
-      max-width: 92%;
       padding: 10px 12px;
-      border-radius: 14px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-      position: relative;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      width: 100%;
     }
 
     .bubble.out {
-      background: var(--tg-bubble-out);
-      align-self: flex-start;
+      background: var(--wa-bubble-out);
       border-top-right-radius: 4px;
-      width: 100%;
     }
 
     .bubble.in {
-      background: var(--tg-bubble-in);
-      align-self: flex-end;
+      background: var(--wa-bubble-in);
       border-top-left-radius: 4px;
-      width: 100%;
     }
 
     .bubble-label {
       font-size: 0.86rem;
       font-weight: 700;
-      color: var(--tg-blue);
+      color: var(--wa-teal);
       margin-bottom: 4px;
     }
 
@@ -313,7 +341,7 @@
       font-size: 1.12rem;
       line-height: 1.85;
       outline: none;
-      color: var(--tg-text);
+      color: var(--wa-text);
     }
 
     .composer-row {
@@ -321,8 +349,8 @@
       gap: 8px;
       background: #fff;
       padding: 8px;
-      border-radius: 22px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      border-radius: 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
       margin-top: auto;
     }
 
@@ -336,7 +364,7 @@
     }
 
     .send-btn {
-      background: var(--tg-blue);
+      background: var(--wa-green);
       color: #fff;
       border: none;
       border-radius: 50%;
@@ -353,13 +381,13 @@
     /* 3. التقويم & المكررة */
     .pane-pad {
       padding: 12px;
-      background: var(--tg-panel);
+      background: var(--wa-panel);
       flex: 1;
     }
 
     .card {
       background: #fff;
-      border: 1px solid var(--tg-border);
+      border: 1px solid var(--wa-border);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 12px;
@@ -374,8 +402,8 @@
     }
 
     .cal-nav {
-      border: 1px solid var(--tg-border);
-      background: var(--tg-panel);
+      border: 1px solid var(--wa-border);
+      background: var(--wa-panel);
       border-radius: 10px;
       width: 34px;
       height: 34px;
@@ -392,7 +420,7 @@
 
     .cal-weekdays div {
       font-size: 0.86rem;
-      color: var(--tg-muted);
+      color: var(--wa-muted);
       font-weight: 700;
     }
 
@@ -409,8 +437,8 @@
       background: #f8fafc;
     }
     .cal-day.empty { background: transparent; cursor: default; }
-    .cal-day.is-today { border: 2px solid var(--tg-blue); color: var(--tg-blue); }
-    .cal-day.is-selected { background: var(--tg-blue); color: #fff; }
+    .cal-day.is-today { border: 2px solid var(--wa-green); color: var(--wa-teal); }
+    .cal-day.is-selected { background: var(--wa-green); color: #fff; }
 
     .cal-dots {
       display: flex;
@@ -419,8 +447,8 @@
       bottom: 4px;
     }
     .dot { width: 5px; height: 5px; border-radius: 50%; }
-    .dot.note { background: var(--tg-blue); }
-    .dot.rec { background: var(--tg-green); }
+    .dot.note { background: var(--wa-teal); }
+    .dot.rec { background: var(--wa-light); }
     .cal-day.is-selected .dot { background: #fff; }
 
     .list-item {
@@ -431,11 +459,11 @@
       padding: 10px;
       border-radius: 12px;
       background: #fff;
-      border: 1px solid var(--tg-border);
+      border: 1px solid var(--wa-border);
       margin-bottom: 8px;
     }
     .list-item.done {
-      background: #f1fbf4;
+      background: #eefbf3;
       border-color: #b7e4c7;
     }
 
@@ -443,7 +471,7 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      border: 2px solid var(--tg-blue);
+      border: 2px solid var(--wa-green);
       background: #fff;
       color: #fff;
       cursor: pointer;
@@ -453,18 +481,18 @@
       flex-shrink: 0;
     }
     .list-item.done .check-btn {
-      background: var(--tg-green);
-      border-color: var(--tg-green);
+      background: var(--wa-green);
+      border-color: var(--wa-green);
     }
 
     .item-main { display: flex; align-items: center; gap: 10px; flex: 1; }
     .item-title { font-weight: 700; font-size: 1.04rem; }
-    .list-item.done .item-title { text-decoration: line-through; color: var(--tg-muted); }
-    .item-stamp { display: block; font-size: 0.78rem; color: var(--tg-green); }
-    .del-btn { border: none; background: transparent; color: var(--tg-red); font-size: 1.2rem; cursor: pointer; }
+    .list-item.done .item-title { text-decoration: line-through; color: var(--wa-muted); }
+    .item-stamp { display: block; font-size: 0.78rem; color: var(--wa-green); }
+    .del-btn { border: none; background: transparent; color: var(--wa-danger); font-size: 1.2rem; cursor: pointer; }
 
     .progress-bar { width: 100%; height: 9px; background: #e3e9ef; border-radius: 99px; overflow: hidden; margin-top: 6px; }
-    .progress-fill { height: 100%; width: 0%; background: var(--tg-green); transition: width 0.25s ease; }
+    .progress-fill { height: 100%; width: 0%; background: var(--wa-green); transition: width 0.25s ease; }
 
     /* شريط الأيقونات السفلي */
     .bottom-nav {
@@ -476,7 +504,7 @@
       max-width: 520px;
       height: 64px;
       background: #fff;
-      border-top: 1px solid var(--tg-border);
+      border-top: 1px solid var(--wa-border);
       display: flex;
       align-items: center;
       justify-content: space-around;
@@ -487,7 +515,7 @@
       flex: 1;
       border: none;
       background: transparent;
-      color: var(--tg-muted);
+      color: var(--wa-muted);
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 700;
@@ -509,22 +537,28 @@
     }
 
     .nav-btn.active {
-      color: var(--tg-blue);
+      color: var(--wa-teal);
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="tg-header">
-      <div class="tg-header-top">
-        <div class="tg-brand">✈️ يومي</div>
-        <span id="saveStatus" class="tg-status">نسخ احتياطي: جاهز</span>
+    <!-- إشعار التحديث من فوق -->
+    <div id="updateBanner" class="update-banner" role="status" aria-live="polite">
+      <span>🔔 يوجد تحديث جديد لـ «يومي»</span>
+      <button id="applyUpdateBtn" class="update-btn">تحديث الآن</button>
+    </div>
+
+    <header class="wa-header">
+      <div class="wa-header-top">
+        <div class="wa-brand">💬 يومي</div>
+        <span id="saveStatus" class="wa-status">نسخ احتياطي: جاهز</span>
       </div>
-      <div class="tg-actions">
-        <button class="tg-action-btn" id="exportJsonBtn">💾 نسخ احتياطي</button>
-        <button class="tg-action-btn" id="importJsonBtn">📂 استرجاع</button>
-        <button class="tg-action-btn" id="cloudBackupBtn">☁️ حفظ سحابي</button>
-        <button class="tg-action-btn" id="cloudRestoreBtn">⬇️ استرجاع سحابي</button>
+      <div class="wa-actions">
+        <button class="wa-action-btn" id="exportJsonBtn">💾 نسخ احتياطي</button>
+        <button class="wa-action-btn" id="importJsonBtn">📂 استرجاع</button>
+        <button class="wa-action-btn" id="cloudBackupBtn">☁️ حفظ سحابي</button>
+        <button class="wa-action-btn" id="cloudRestoreBtn">⬇️ استرجاع سحابي</button>
         <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
       </div>
     </header>
@@ -551,7 +585,7 @@
           </div>
           <div class="cal-grid" id="calGrid"></div>
         </div>
-        <button id="goTodayBtn" style="width:100%; padding:10px; border:none; border-radius:12px; background:var(--tg-blue); color:#fff; font-family:inherit; font-size:1.02rem; font-weight:700; cursor:pointer;">الذهاب إلى اليوم</button>
+        <button id="goTodayBtn" style="width:100%; padding:10px; border:none; border-radius:12px; background:var(--wa-green); color:#fff; font-family:inherit; font-size:1.02rem; font-weight:700; cursor:pointer;">الذهاب إلى اليوم</button>
       </div>
     </section>
 
@@ -579,7 +613,7 @@
     <section id="tab-day" class="tab-panel">
       <div class="chat-screen" style="display:flex; flex-direction:column; flex:1;">
         <div class="chat-day-bar">
-          <strong id="dayTitleLabel" style="color:var(--tg-blue);">اليوم</strong>
+          <strong id="dayTitleLabel" style="color:var(--wa-teal);">اليوم</strong>
           <div class="mood-pills" id="moodRow">
             <button class="mood-pill" data-mood="مبسوط">😊</button>
             <button class="mood-pill" data-mood="تمام">🙂</button>
@@ -1093,10 +1127,27 @@
     });
   </script>
 
-  <!-- تسجيل Service Worker مع إعادة تحميل تلقائية لمرة واحدة عند التحديث -->
+  <!-- إشعار التحديث من فوق + تفعيل Service Worker الجديد عند الضغط -->
   <script>
     if ("serviceWorker" in navigator) {
+      let waitingWorker = null;
       let refreshing = false;
+      const banner = document.getElementById("updateBanner");
+      const updateBtn = document.getElementById("applyUpdateBtn");
+
+      function showUpdateBanner(worker) {
+        waitingWorker = worker;
+        banner.classList.add("show");
+      }
+
+      updateBtn.addEventListener("click", () => {
+        if (waitingWorker) {
+          waitingWorker.postMessage({ type: "SKIP_WAITING" });
+        } else {
+          window.location.reload();
+        }
+      });
+
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (refreshing) return;
         refreshing = true;
@@ -1106,6 +1157,16 @@
       window.addEventListener("load", async () => {
         try {
           const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+          if (reg.waiting) showUpdateBanner(reg.waiting);
+          reg.addEventListener("updatefound", () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener("statechange", () => {
+              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                showUpdateBanner(newWorker);
+              }
+            });
+          });
           reg.update();
         } catch (e) {}
       });
