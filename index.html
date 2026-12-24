@@ -65,7 +65,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      padding-bottom: 70px;
+      padding-bottom: 74px;
       box-shadow: 0 0 28px rgba(0, 0, 0, 0.12);
     }
 
@@ -520,6 +520,95 @@
     .progress-bar { width: 100%; height: 9px; background: var(--j-line); border-radius: 99px; overflow: hidden; margin-top: 6px; }
     .progress-fill { height: 100%; width: 0%; background: var(--j-ok); transition: width 0.25s ease; }
 
+    /* تنسيق خانة تقفيل اليوم */
+    .closing-summary-card { display: flex; flex-direction: column; gap: 8px; }
+    .closing-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .closing-sec-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    .closing-sec-btn.primary { background: var(--j-accent); color: #fff; }
+    .closing-sec-btn.soft { background: var(--j-accent-soft); color: var(--j-accent); }
+
+    .close-item {
+      background: var(--j-card);
+      border: 1px solid var(--j-line);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+    .close-item.done { border-color: #9dd4b8; background: #f5fbf8; }
+    .close-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+    .close-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .close-num {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--j-accent-soft);
+      color: var(--j-accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .close-title { font-weight: 700; font-size: 1.02rem; }
+    .close-body {
+      display: none;
+      padding: 0 12px 12px;
+      border-top: 1px dashed var(--j-line);
+      flex-direction: column;
+      gap: 8px;
+    }
+    .close-item.open .close-body { display: flex; }
+    .close-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .close-field {
+      width: 100%;
+      border: 1px solid var(--j-line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #fcfbf8;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+    }
+    .close-field-ta { min-height: 76px; resize: vertical; line-height: 1.7; }
+    .receipt-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .receipt-thumb-box {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--j-line);
+      aspect-ratio: 4 / 3;
+      background: #eee;
+    }
+    .receipt-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .receipt-del {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      border: none;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -539,9 +628,10 @@
       background: transparent;
       color: var(--j-muted);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      padding: 0 2px;
     }
     .nav-btn.active {
       color: var(--j-accent);
@@ -581,7 +671,6 @@
 
     <!-- قائمة ⋮ الشاملة المقسّمة بأقسام منسدلة وألوان مختلفة -->
     <div id="dotsMenu" class="dots-menu" role="menu">
-      <!-- 1. النسخ الاحتياطي -->
       <div class="menu-section open" data-sec="backup">
         <button class="menu-section-btn" type="button">
           <span>💾 النسخ الاحتياطي</span>
@@ -607,7 +696,6 @@
         </div>
       </div>
 
-      <!-- 2. التنقل والعرض -->
       <div class="menu-section" data-sec="nav">
         <button class="menu-section-btn" type="button">
           <span>🧭 أقسام التطبيق</span>
@@ -617,6 +705,10 @@
           <button class="menu-sub-item" data-go-tab="today" style="--item-color:#1e3a34;">
             <span>دفتر اليوم</span>
             <span class="sub-pill">رئيسي</span>
+          </button>
+          <button class="menu-sub-item" data-go-tab="closing" style="--item-color:#0f766e;">
+            <span>تقفيل اليوم</span>
+            <span class="sub-pill">14 بند</span>
           </button>
           <button class="menu-sub-item" data-go-tab="logs" style="--item-color:#2563eb;">
             <span>سجل الأيام</span>
@@ -633,7 +725,6 @@
         </div>
       </div>
 
-      <!-- 3. المزامنة والتحديث -->
       <div class="menu-section" data-sec="sync">
         <button class="menu-section-btn" type="button">
           <span>🔄 المزامنة والتحديث</span>
@@ -655,7 +746,6 @@
         </div>
       </div>
 
-      <!-- 4. الأدوات والحالة -->
       <div class="menu-section" data-sec="tools">
         <button class="menu-section-btn" type="button">
           <span>⚙️ الأدوات والحالة</span>
@@ -728,7 +818,27 @@
       </div>
     </section>
 
-    <!-- 2. سجل الأيام -->
+    <!-- 2. تقفيل اليوم -->
+    <section id="tab-closing" class="tab-panel">
+      <div class="pane">
+        <div class="card closing-summary-card">
+          <div style="display:flex; justify-content:space-between; font-weight:700;">
+            <span>تقفيل اليوم (<span id="closingDateBadge"></span>)</span>
+            <span id="closingProgressText">0/14 (0%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="closingProgressFill"></div></div>
+          <div class="closing-actions-row">
+            <button type="button" class="closing-sec-btn primary" id="copyClosingReportBtn">📋 نسخ تقرير التقفيل</button>
+            <button type="button" class="closing-sec-btn soft" id="resetClosingDayBtn">↺ تصفير تقفيل اليوم</button>
+          </div>
+        </div>
+
+        <input type="file" id="visaReceiptsInput" accept="image/*" capture="environment" multiple hidden />
+        <div id="closingItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- 3. سجل الأيام -->
     <section id="tab-logs" class="tab-panel">
       <div class="pane">
         <input type="text" id="logSearchInput" class="search-input" placeholder="ابحث بالتاريخ أو بنص المذكرة..." />
@@ -736,7 +846,7 @@
       </div>
     </section>
 
-    <!-- 3. التقويم -->
+    <!-- 4. التقويم -->
     <section id="tab-calendar" class="tab-panel">
       <div class="pane">
         <div class="card">
@@ -754,7 +864,7 @@
       </div>
     </section>
 
-    <!-- 4. مهام مكررة -->
+    <!-- 5. مهام مكررة -->
     <section id="tab-recurring" class="tab-panel">
       <div class="pane">
         <div class="card">
@@ -776,6 +886,7 @@
 
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="today"><span id="navDayLabel">اليوم</span></button>
+      <button class="nav-btn" data-tab="closing">تقفيل اليوم</button>
       <button class="nav-btn" data-tab="logs">السجل</button>
       <button class="nav-btn" data-tab="calendar">التقويم</button>
       <button class="nav-btn" data-tab="recurring">مكررة</button>
@@ -790,6 +901,23 @@
       { id: "r3", title: "فحص الصلاحيات والتوالف" },
       { id: "r4", title: "تسليم وتقفيل حساب الطيارين" },
       { id: "r5", title: "إرسال تقارير الواتساب" }
+    ];
+
+    const CLOSING_STEPS = [
+      { id: "visa", title: "إغلاق الفيزا وتصوير ريسيتات الفيزا", type: "visa" },
+      { id: "sales", title: "مبيعات اليوم", type: "sales" },
+      { id: "daily_cash", title: "اليومية والسلف والمصروفات", type: "fields", labels: ["اليومية", "السلف", "المصروفات"] },
+      { id: "talabat_sales", title: "مبيعات طلبات", type: "fields", labels: ["إجمالي طلبات", "عدد الطلبات"] },
+      { id: "talabat_compare", title: "مقارنة طلبات", type: "fields", labels: ["اليوم", "الأسبوع الماضي"] },
+      { id: "instapay", title: "تحويلات إنستا", type: "fields", labels: ["إجمالي التحويلات", "عدد العمليات"] },
+      { id: "apps_credit", title: "مبيعات الأبلكيشن والآجل", type: "fields", labels: ["الأبلكيشن", "الآجل"] },
+      { id: "meals", title: "الوجبات", type: "fields", labels: ["عدد الوجبات", "ملاحظات الوجبات"] },
+      { id: "discount", title: "تقرير الخصم اليومي", type: "fields", labels: ["إجمالي الخصومات", "السبب / الملاحظات"] },
+      { id: "dough_waste", title: "إهلاك العجين", type: "fields", labels: ["الكمية المهدرة", "ملاحظات العجين"] },
+      { id: "voids_returns", title: "تقرير اللواغي والمرتجع", type: "fields", labels: ["اللواغي", "المرتجع"] },
+      { id: "hourly_sales", title: "مبيعات بالساعة", type: "note", placeholder: "اكتب ملخص المبيعات حسب الساعات أو الذروة..." },
+      { id: "expenses_post", title: "إنزال المصاريف", type: "fields", labels: ["المبلغ المنزل", "رقم الإذن / البيان"] },
+      { id: "close_report", title: "تقرير الغلق", type: "fields", labels: ["صافي الغلق", "ملاحظات التسليم"] }
     ];
 
     function formatDateKey(date) {
@@ -884,7 +1012,6 @@
       scheduleCloudBackup();
     }
 
-    // إدارة قائمة ⋮ الشاملة والأقسام المنسدلة
     const dotsBtn = document.getElementById("dotsBtn");
     const dotsMenu = document.getElementById("dotsMenu");
     const menuBackdrop = document.getElementById("menuBackdrop");
@@ -908,9 +1035,7 @@
     menuBackdrop.addEventListener("click", closeDotsMenu);
 
     document.querySelectorAll(".menu-section-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        btn.parentElement.classList.toggle("open");
-      });
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
     });
 
     document.querySelectorAll("[data-go-tab]").forEach(btn => {
@@ -982,10 +1107,7 @@
       }
     });
 
-    document.getElementById("menuDismissAlertBtn").addEventListener("click", () => {
-      clearBackupAlert();
-      closeDotsMenu();
-    });
+    document.getElementById("menuDismissAlertBtn").addEventListener("click", () => { clearBackupAlert(); closeDotsMenu(); });
 
     document.getElementById("menuJumpTodayBtn").addEventListener("click", () => {
       state.selectedDate = todayKey;
@@ -1003,7 +1125,7 @@
     });
 
     function getDayData(key) {
-      if (!state.days[key]) state.days[key] = { note: "", mood: "", tasks: [], recurringDone: {} };
+      if (!state.days[key]) state.days[key] = { note: "", mood: "", tasks: [], recurringDone: {}, closing: { items: {} } };
       return state.days[key];
     }
 
@@ -1023,6 +1145,7 @@
       document.getElementById(`tab-${name}`).classList.add("active");
       document.querySelector(`.nav-btn[data-tab="${name}"]`).classList.add("active");
       if (name === "today") renderToday();
+      if (name === "closing") renderClosing();
       if (name === "logs") renderLogs();
       if (name === "calendar") renderCalendar();
       if (name === "recurring") renderRecurring();
@@ -1067,16 +1190,8 @@
           <button class="del-btn">×</button>
         `;
         row.querySelector(".item-title").textContent = task.title;
-        row.querySelector(".check-btn").addEventListener("click", () => {
-          task.done = !task.done;
-          saveState();
-          renderToday();
-        });
-        row.querySelector(".del-btn").addEventListener("click", () => {
-          d.tasks = d.tasks.filter(t => t.id !== task.id);
-          saveState();
-          renderToday();
-        });
+        row.querySelector(".check-btn").addEventListener("click", () => { task.done = !task.done; saveState(); renderToday(); });
+        row.querySelector(".del-btn").addEventListener("click", () => { d.tasks = d.tasks.filter(t => t.id !== task.id); saveState(); renderToday(); });
         tasksList.appendChild(row);
       });
 
@@ -1086,47 +1201,198 @@
         const isDone = Boolean(d.recurringDone?.[item.id]);
         const row = document.createElement("div");
         row.className = `list-item ${isDone ? "done" : ""}`;
-        row.innerHTML = `
-          <div class="item-main">
-            <button class="check-btn">${isDone ? "✓" : ""}</button>
-            <span class="item-title"></span>
-          </div>
-        `;
+        row.innerHTML = `<div class="item-main"><button class="check-btn">${isDone ? "✓" : ""}</button><span class="item-title"></span></div>`;
         row.querySelector(".item-title").textContent = item.title;
         row.querySelector(".check-btn").addEventListener("click", () => {
           if (!d.recurringDone) d.recurringDone = {};
           if (d.recurringDone[item.id]) delete d.recurringDone[item.id];
           else d.recurringDone[item.id] = state.selectedDate;
-          saveState();
-          renderToday();
+          saveState(); renderToday();
         });
         recPreview.appendChild(row);
       });
     }
 
-    document.querySelectorAll(".mood-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        getDayData(state.selectedDate).mood = btn.dataset.mood;
-        saveState();
-        renderToday();
-      });
-    });
-
+    document.querySelectorAll(".mood-pill").forEach(btn => btn.addEventListener("click", () => { getDayData(state.selectedDate).mood = btn.dataset.mood; saveState(); renderToday(); }));
     let noteTimer = null;
-    document.getElementById("dayNoteInput").addEventListener("input", e => {
-      getDayData(state.selectedDate).note = e.target.value;
-      clearTimeout(noteTimer);
-      noteTimer = setTimeout(saveState, 400);
-    });
-
+    document.getElementById("dayNoteInput").addEventListener("input", e => { getDayData(state.selectedDate).note = e.target.value; clearTimeout(noteTimer); noteTimer = setTimeout(saveState, 400); });
     document.getElementById("addTaskBtn").addEventListener("click", () => {
       const input = document.getElementById("newTaskInput");
       const title = input.value.trim();
       if (!title) return;
       getDayData(state.selectedDate).tasks.push({ id: "t_" + Date.now(), title, done: false });
       input.value = "";
+      saveState(); renderToday();
+    });
+
+    function getClosingData(key) {
+      const day = getDayData(key);
+      if (!day.closing) day.closing = { items: {} };
+      if (!day.closing.items) day.closing.items = {};
+      return day.closing;
+    }
+
+    function getClosingStepState(closing, id) {
+      if (!closing.items[id]) closing.items[id] = { done: false, open: id === "visa", values: {}, receipts: [] };
+      return closing.items[id];
+    }
+
+    let activeVisaStepId = "visa";
+    const visaInput = document.getElementById("visaReceiptsInput");
+
+    visaInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const closing = getClosingData(state.selectedDate);
+      const stepState = getClosingStepState(closing, activeVisaStepId);
+
+      for (const file of files) {
+        const dataUrl = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        });
+        if (typeof dataUrl === "string") stepState.receipts.push(dataUrl);
+      }
       saveState();
-      renderToday();
+      renderClosing();
+      e.target.value = "";
+    });
+
+    function renderClosing() {
+      const closing = getClosingData(state.selectedDate);
+      document.getElementById("closingDateBadge").textContent = state.selectedDate;
+      const list = document.getElementById("closingItemsList");
+      list.innerHTML = "";
+      let doneCount = 0;
+
+      CLOSING_STEPS.forEach((step, idx) => {
+        const st = getClosingStepState(closing, step.id);
+        if (st.done) doneCount++;
+
+        const card = document.createElement("div");
+        card.className = `close-item ${st.done ? "done" : ""} ${st.open ? "open" : ""}`;
+
+        const head = document.createElement("div");
+        head.className = "close-head";
+        head.innerHTML = `
+          <div class="close-title-wrap">
+            <span class="close-num">${idx + 1}</span>
+            <span class="close-title">${step.title}</span>
+          </div>
+          <button type="button" class="check-btn">${st.done ? "✓" : ""}</button>
+        `;
+
+        head.querySelector(".check-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          st.done = !st.done;
+          saveState();
+          renderClosing();
+        });
+
+        head.addEventListener("click", () => {
+          st.open = !st.open;
+          card.classList.toggle("open", st.open);
+        });
+
+        const body = document.createElement("div");
+        body.className = "close-body";
+
+        if (step.type === "visa") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "closing-sec-btn primary";
+          btn.textContent = "📷 تصوير / إضافة ريسيتات الفيزا";
+          btn.addEventListener("click", () => { activeVisaStepId = step.id; visaInput.click(); });
+          body.appendChild(btn);
+
+          const grid = document.createElement("div");
+          grid.className = "receipt-thumbs";
+          (st.receipts || []).forEach((src, rIdx) => {
+            const box = document.createElement("div");
+            box.className = "receipt-thumb-box";
+            box.innerHTML = `<img src="${src}" alt="ريسيت فيزا" /><button type="button" class="receipt-del">×</button>`;
+            box.querySelector(".receipt-del").addEventListener("click", () => { st.receipts.splice(rIdx, 1); saveState(); renderClosing(); });
+            grid.appendChild(box);
+          });
+          body.appendChild(grid);
+
+          const note = document.createElement("textarea");
+          note.className = "close-field close-field-ta";
+          note.placeholder = "إجمالي الفيزا / ملاحظات الإغلاق...";
+          note.value = st.values.note || "";
+          note.addEventListener("input", (e) => { st.values.note = e.target.value; saveState(); });
+          body.appendChild(note);
+        } else if (step.type === "sales") {
+          const fields = [
+            ["cobra_total", "مبيعات كوبرا إجمالي"],
+            ["cobra_detail", "مبيعات كوبرا تفصيلي"],
+            ["delivery_field", "الدليفيلد"],
+            ["week_compare", "مقارنة اليوم بالأسبوع الماضي"]
+          ];
+          const g = document.createElement("div");
+          g.className = "close-grid-2";
+          fields.forEach(([k, ph]) => {
+            const inp = document.createElement("input");
+            inp.className = "close-field";
+            inp.placeholder = ph;
+            inp.value = st.values[k] || "";
+            inp.addEventListener("input", (e) => { st.values[k] = e.target.value; saveState(); });
+            g.appendChild(inp);
+          });
+          body.appendChild(g);
+        } else if (step.type === "fields") {
+          const g = document.createElement("div");
+          g.className = "close-grid-2";
+          (step.labels || []).forEach((lbl, i) => {
+            const k = `f_${i}`;
+            const inp = document.createElement("input");
+            inp.className = "close-field";
+            inp.placeholder = lbl;
+            inp.value = st.values[k] || "";
+            inp.addEventListener("input", (e) => { st.values[k] = e.target.value; saveState(); });
+            g.appendChild(inp);
+          });
+          body.appendChild(g);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.className = "close-field close-field-ta";
+          ta.placeholder = step.placeholder || "ملاحظات...";
+          ta.value = st.values.note || "";
+          ta.addEventListener("input", (e) => { st.values[k] = e.target.value; saveState(); });
+          body.appendChild(ta);
+        }
+
+        card.appendChild(head);
+        card.appendChild(body);
+        list.appendChild(card);
+      });
+
+      const total = CLOSING_STEPS.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById("closingProgressText").textContent = `${doneCount}/${total} (${pct}%)`;
+      document.getElementById("closingProgressFill").style.width = `${pct}%`;
+    }
+
+    document.getElementById("copyClosingReportBtn").addEventListener("click", async () => {
+      const closing = getClosingData(state.selectedDate);
+      const lines = [`تقفيل يوم ${state.selectedDate}:`];
+      CLOSING_STEPS.forEach((step, idx) => {
+        const st = getClosingStepState(closing, step.id);
+        const vals = Object.values(st.values || {}).filter(Boolean).join(" | ");
+        const imgs = (st.receipts || []).length ? ` [صور: ${st.receipts.length}]` : "";
+        lines.push(`${idx + 1}- ${step.title} (${st.done ? "تم" : "لم يتم"})${imgs}${vals ? " : " + vals : ""}`);
+      });
+      const text = lines.join("\n");
+      try { await navigator.clipboard.writeText(text); alert("تم نسخ تقرير التقفيل ✓"); }
+      catch (e) { alert(text); }
+    });
+
+    document.getElementById("resetClosingDayBtn").addEventListener("click", () => {
+      if (!confirm("تصفير بنود تقفيل هذا اليوم؟")) return;
+      getDayData(state.selectedDate).closing = { items: {} };
+      saveState();
+      renderClosing();
     });
 
     function renderLogs() {
@@ -1137,9 +1403,7 @@
 
       keys.forEach(key => {
         const d = state.days[key] || { note: "", mood: "", tasks: [], recurringDone: {} };
-        const snippet = (d.note && d.note.trim())
-          ? d.note.trim().split("\n")[0]
-          : (d.tasks?.length ? `مهام: ${d.tasks.length}` : "بدون مذكرة");
+        const snippet = (d.note && d.note.trim()) ? d.note.trim().split("\n")[0] : (d.tasks?.length ? `مهام: ${d.tasks.length}` : "بدون مذكرة");
         if (q && !key.includes(q) && !snippet.toLowerCase().includes(q)) return;
 
         const recDone = Object.keys(d.recurringDone || {}).length;
@@ -1153,11 +1417,7 @@
           <span class="log-pill ${recDone ? "done" : ""}">${recDone}/${state.recurringItems.length} ✓</span>
         `;
         row.querySelector(".log-snippet").textContent = snippet;
-        row.addEventListener("click", () => {
-          state.selectedDate = key;
-          updateNavDayLabel();
-          switchTab("today");
-        });
+        row.addEventListener("click", () => { state.selectedDate = key; updateNavDayLabel(); switchTab("today"); });
         list.appendChild(row);
       });
     }
@@ -1246,7 +1506,7 @@
     });
 
     loadState(); refreshStatus("نسخ احتياطي"); updateNavDayLabel(); renderToday();
-    window.reloadYawmiUI = () => { loadState(); refreshStatus("نسخ احتياطي"); updateNavDayLabel(); renderToday(); renderLogs(); renderCalendar(); renderRecurring(); };
+    window.reloadYawmiUI = () => { loadState(); refreshStatus("نسخ احتياطي"); updateNavDayLabel(); renderToday(); renderClosing(); renderLogs(); renderCalendar(); renderRecurring(); };
   </script>
 
   <script type="module">
