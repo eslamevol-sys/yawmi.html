@@ -34,7 +34,6 @@
       --j-glow: #25d366;
       --j-danger: #c63d3d;
 
-      /* ألوان أقسام قائمة ⋮ */
       --sec-backup: #0f766e;
       --sec-nav: #1d4ed8;
       --sec-sync: #7c3aed;
@@ -69,7 +68,6 @@
       box-shadow: 0 0 28px rgba(0, 0, 0, 0.12);
     }
 
-    /* بانر التحديث العلوي */
     .update-banner {
       display: none;
       align-items: center;
@@ -98,7 +96,6 @@
       white-space: nowrap;
     }
 
-    /* إشعار النسخ الاحتياطي بعد دقيقة بوميض هادئ */
     @keyframes journalPulse {
       0%, 100% {
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22), 0 0 0 0 rgba(37, 211, 102, 0.7);
@@ -163,7 +160,6 @@
       cursor: pointer;
     }
 
-    /* الهيدر العملي الثابت */
     .journal-header {
       position: sticky;
       top: 0;
@@ -219,7 +215,6 @@
     }
     .dots-btn:active { background: var(--j-accent-soft); }
 
-    /* قائمة ⋮ الشاملة المقسّمة بألوان */
     .backdrop {
       display: none;
       position: fixed;
@@ -278,10 +273,7 @@
     .menu-section[data-sec="sync"]   { --sec-color: var(--sec-sync); }
     .menu-section[data-sec="tools"]  { --sec-color: var(--sec-tools); }
 
-    .menu-chevron {
-      font-size: 0.9rem;
-      transition: transform 0.2s ease;
-    }
+    .menu-chevron { font-size: 0.9rem; transition: transform 0.2s ease; }
     .menu-section.open .menu-chevron { transform: rotate(90deg); }
 
     .menu-sublist {
@@ -324,7 +316,6 @@
 
     .tab-panel { display: none; flex: 1; }
     .tab-panel.active { display: flex; flex-direction: column; }
-
     .pane { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
 
     .card {
@@ -397,8 +388,8 @@
     .list-item.done { background: var(--j-ok-bg); border-color: #b8dfc9; }
     .item-main { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
     .check-btn {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 7px;
       border: 2px solid var(--j-accent);
       background: #fff;
@@ -410,7 +401,7 @@
     .list-item.done .check-btn { background: var(--j-ok); border-color: var(--j-ok); }
     .item-title { font-weight: 700; font-size: 1.02rem; }
     .list-item.done .item-title { text-decoration: line-through; color: var(--j-muted); }
-    .item-stamp { display: block; font-size: 0.76rem; color: var(--j-ok); }
+    .item-stamp { display: block; font-size: 0.78rem; color: var(--j-ok); font-weight: 700; }
     .del-btn { border: none; background: transparent; color: var(--j-danger); font-size: 1.25rem; cursor: pointer; }
 
     .composer-row {
@@ -520,7 +511,6 @@
     .progress-bar { width: 100%; height: 9px; background: var(--j-line); border-radius: 99px; overflow: hidden; margin-top: 6px; }
     .progress-fill { height: 100%; width: 0%; background: var(--j-ok); transition: width 0.25s ease; }
 
-    /* تنسيق خانة تقفيل اليوم */
     .closing-summary-card { display: flex; flex-direction: column; gap: 8px; }
     .closing-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .closing-sec-btn {
@@ -565,6 +555,7 @@
       flex-shrink: 0;
     }
     .close-title { font-weight: 700; font-size: 1.02rem; }
+    .close-stamp { font-size: 0.78rem; color: var(--j-ok); font-weight: 700; margin-top: 2px; }
     .close-body {
       display: none;
       padding: 0 12px 12px;
@@ -628,10 +619,9 @@
       background: transparent;
       color: var(--j-muted);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 0 2px;
     }
     .nav-btn.active {
       color: var(--j-accent);
@@ -669,7 +659,6 @@
 
     <div id="menuBackdrop" class="backdrop"></div>
 
-    <!-- قائمة ⋮ الشاملة المقسّمة بأقسام منسدلة وألوان مختلفة -->
     <div id="dotsMenu" class="dots-menu" role="menu">
       <div class="menu-section open" data-sec="backup">
         <button class="menu-section-btn" type="button">
@@ -707,7 +696,7 @@
             <span class="sub-pill">رئيسي</span>
           </button>
           <button class="menu-sub-item" data-go-tab="closing" style="--item-color:#0f766e;">
-            <span>تقفيل اليوم</span>
+            <span>تقفيل اليوم (المكرر)</span>
             <span class="sub-pill">14 بند</span>
           </button>
           <button class="menu-sub-item" data-go-tab="logs" style="--item-color:#2563eb;">
@@ -717,10 +706,6 @@
           <button class="menu-sub-item" data-go-tab="calendar" style="--item-color:#0891b2;">
             <span>التقويم الشهري</span>
             <span class="sub-pill">أيام</span>
-          </button>
-          <button class="menu-sub-item" data-go-tab="recurring" style="--item-color:#16a34a;">
-            <span>مهام الشغل المكررة</span>
-            <span class="sub-pill">يومي</span>
           </button>
         </div>
       </div>
@@ -764,7 +749,7 @@
       </div>
     </div>
 
-    <!-- 1. مركز القيادة: اليوم -->
+    <!-- 1. اليوم -->
     <section id="tab-today" class="tab-panel active">
       <div class="pane">
         <div class="card">
@@ -784,8 +769,8 @@
               <div class="kpi-lbl">مهام اليوم</div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-val" id="kpiRec">0/0</div>
-              <div class="kpi-lbl">مكررة الشغل</div>
+              <div class="kpi-val" id="kpiRec">0/14</div>
+              <div class="kpi-lbl">تقفيل الشغل</div>
             </div>
             <div class="kpi-box">
               <div class="kpi-val" id="kpiPct">0%</div>
@@ -810,15 +795,15 @@
 
         <div class="card">
           <div class="card-head">
-            <strong class="card-title">مكررة الشغل السريعة</strong>
-            <button id="openRecTabBtn" class="add-btn" style="padding:4px 10px; font-size:0.84rem;">إدارة</button>
+            <strong class="card-title">إنجاز التقفيل اليومي المسجّل</strong>
+            <button id="openClosingBtn" class="add-btn" style="padding:4px 10px; font-size:0.84rem;">فتح التقفيل</button>
           </div>
-          <div id="todayRecPreview"></div>
+          <div id="todayClosingDoneList"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. تقفيل اليوم -->
+    <!-- 2. تقفيل اليوم (المكرر اليومي للشغل) -->
     <section id="tab-closing" class="tab-panel">
       <div class="pane">
         <div class="card closing-summary-card">
@@ -864,44 +849,16 @@
       </div>
     </section>
 
-    <!-- 5. مهام مكررة -->
-    <section id="tab-recurring" class="tab-panel">
-      <div class="pane">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; font-weight:700;">
-            <span>إنجاز (<span id="recDateBadge"></span>)</span>
-            <span id="recProgressText">0%</span>
-          </div>
-          <div class="progress-bar"><div class="progress-fill" id="recProgressFill"></div></div>
-        </div>
-
-        <div class="composer-row">
-          <input type="text" id="newRecurringInput" placeholder="أضف مهمة مكررة جديدة..." />
-          <button class="add-btn" id="addRecurringBtn">إضافة</button>
-        </div>
-
-        <div id="recurringList"></div>
-      </div>
-    </section>
-
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="today"><span id="navDayLabel">اليوم</span></button>
       <button class="nav-btn" data-tab="closing">تقفيل اليوم</button>
       <button class="nav-btn" data-tab="logs">السجل</button>
       <button class="nav-btn" data-tab="calendar">التقويم</button>
-      <button class="nav-btn" data-tab="recurring">مكررة</button>
     </nav>
   </div>
 
   <script>
     const STORAGE_KEY = "yawmi_app_data_v1";
-    const DEFAULT_RECURRING = [
-      { id: "r1", title: "مراجعة التارجت اليومي" },
-      { id: "r2", title: "جرد المخزن والاحتياجات" },
-      { id: "r3", title: "فحص الصلاحيات والتوالف" },
-      { id: "r4", title: "تسليم وتقفيل حساب الطيارين" },
-      { id: "r5", title: "إرسال تقارير الواتساب" }
-    ];
 
     const CLOSING_STEPS = [
       { id: "visa", title: "إغلاق الفيزا وتصوير ريسيتات الفيزا", type: "visa" },
@@ -927,7 +884,7 @@
       return `${y}-${m}-${d}`;
     }
 
-    function formatBackupStamp(date = new Date()) {
+    function formatTimeStamp(date = new Date()) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, "0");
       const d = String(date.getDate()).padStart(2, "0");
@@ -943,7 +900,6 @@
       selectedDate: todayKey,
       calYear: today.getFullYear(),
       calMonth: today.getMonth(),
-      recurringItems: DEFAULT_RECURRING,
       days: {},
       lastBackupAt: "",
       lastBackupLabel: ""
@@ -954,20 +910,14 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            recurringItems: parsed.recurringItems?.length ? parsed.recurringItems : DEFAULT_RECURRING,
-            days: parsed.days || {}
-          };
+          state = { ...state, ...parsed, days: parsed.days || {} };
         }
       } catch (e) {}
     }
 
     function refreshMenuMeta() {
       document.getElementById("menuTodayKeyPill").textContent = todayKey;
-      const count = Object.keys(state.days || {}).length;
-      document.getElementById("menuDaysCountPill").textContent = `${count} يوم`;
+      document.getElementById("menuDaysCountPill").textContent = `${Object.keys(state.days || {}).length} يوم`;
     }
 
     function refreshStatus(prefix = "نسخ احتياطي") {
@@ -1003,7 +953,7 @@
     }
 
     function saveState() {
-      const stamp = formatBackupStamp(new Date());
+      const stamp = formatTimeStamp(new Date());
       state.lastBackupAt = new Date().toISOString();
       state.lastBackupLabel = stamp.uiStamp;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1039,14 +989,11 @@
     });
 
     document.querySelectorAll("[data-go-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        switchTab(btn.dataset.goTab);
-        closeDotsMenu();
-      });
+      btn.addEventListener("click", () => { switchTab(btn.dataset.goTab); closeDotsMenu(); });
     });
 
     function triggerJsonBackupDownload() {
-      const stamp = formatBackupStamp(new Date());
+      const stamp = formatTimeStamp(new Date());
       state.lastBackupAt = new Date().toISOString();
       state.lastBackupLabel = stamp.uiStamp;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1099,11 +1046,8 @@
     document.getElementById("menuForceAutoBackupBtn").addEventListener("click", async () => {
       closeDotsMenu();
       if (typeof window.backupYawmiToCloud === "function") {
-        try {
-          await window.backupYawmiToCloud();
-          saveState();
-          alert("تم تشغيل النسخ السحابي بنجاح ☁️");
-        } catch (e) { alert("تعذر النسخ السحابي."); }
+        try { await window.backupYawmiToCloud(); saveState(); alert("تم تشغيل النسخ السحابي بنجاح ☁️"); }
+        catch (e) { alert("تعذر النسخ السحابي."); }
       }
     });
 
@@ -1119,13 +1063,15 @@
     });
 
     document.getElementById("menuStatsInfoBtn").addEventListener("click", () => {
-      const keys = Object.keys(state.days || {});
-      alert(`عدد الأيام المسجلة: ${keys.length}\nآخر حفظ: ${state.lastBackupLabel || "غير مسجل"}`);
+      alert(`عدد الأيام المسجلة: ${Object.keys(state.days || {}).length}\nآخر حفظ: ${state.lastBackupLabel || "غير مسجل"}`);
       closeDotsMenu();
     });
 
     function getDayData(key) {
       if (!state.days[key]) state.days[key] = { note: "", mood: "", tasks: [], recurringDone: {}, closing: { items: {} } };
+      if (!state.days[key].recurringDone) state.days[key].recurringDone = {};
+      if (!state.days[key].closing) state.days[key].closing = { items: {} };
+      if (!state.days[key].closing.items) state.days[key].closing.items = {};
       return state.days[key];
     }
 
@@ -1148,25 +1094,46 @@
       if (name === "closing") renderClosing();
       if (name === "logs") renderLogs();
       if (name === "calendar") renderCalendar();
-      if (name === "recurring") renderRecurring();
     }
 
     document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-    document.getElementById("openRecTabBtn").addEventListener("click", () => switchTab("recurring"));
+    document.getElementById("openClosingBtn").addEventListener("click", () => switchTab("closing"));
+
+    function getClosingStepState(day, id) {
+      if (!day.closing.items[id]) {
+        day.closing.items[id] = { done: false, doneAt: "", open: id === "visa", values: {}, receipts: [] };
+      }
+      return day.closing.items[id];
+    }
+
+    function toggleClosingDone(dateKey, stepId, forceValue = null) {
+      const day = getDayData(dateKey);
+      const st = getClosingStepState(day, stepId);
+      const nextDone = forceValue === null ? !st.done : Boolean(forceValue);
+      st.done = nextDone;
+
+      if (nextDone) {
+        const stamp = formatTimeStamp(new Date()).uiStamp;
+        st.doneAt = stamp;
+        day.recurringDone[stepId] = stamp;
+      } else {
+        st.doneAt = "";
+        delete day.recurringDone[stepId];
+      }
+      saveState();
+    }
 
     function renderToday() {
       const d = getDayData(state.selectedDate);
       document.getElementById("dayTitleLabel").textContent =
         state.selectedDate === todayKey ? `اليوم (${todayKey})` : `يوم ${state.selectedDate}`;
 
-      document.querySelectorAll(".mood-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.mood === d.mood);
-      });
+      document.querySelectorAll(".mood-pill").forEach(btn => btn.classList.toggle("active", btn.dataset.mood === d.mood));
 
       const tasks = d.tasks || [];
       const doneTasks = tasks.filter(t => t.done).length;
-      const recDone = Object.keys(d.recurringDone || {}).length;
-      const recTotal = state.recurringItems.length;
+      const recDone = CLOSING_STEPS.filter(s => getClosingStepState(d, s.id).done).length;
+      const recTotal = CLOSING_STEPS.length;
       const totalItems = tasks.length + recTotal;
       const doneItems = doneTasks + recDone;
       const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
@@ -1195,22 +1162,28 @@
         tasksList.appendChild(row);
       });
 
-      const recPreview = document.getElementById("todayRecPreview");
-      recPreview.innerHTML = "";
-      state.recurringItems.slice(0, 3).forEach(item => {
-        const isDone = Boolean(d.recurringDone?.[item.id]);
-        const row = document.createElement("div");
-        row.className = `list-item ${isDone ? "done" : ""}`;
-        row.innerHTML = `<div class="item-main"><button class="check-btn">${isDone ? "✓" : ""}</button><span class="item-title"></span></div>`;
-        row.querySelector(".item-title").textContent = item.title;
-        row.querySelector(".check-btn").addEventListener("click", () => {
-          if (!d.recurringDone) d.recurringDone = {};
-          if (d.recurringDone[item.id]) delete d.recurringDone[item.id];
-          else d.recurringDone[item.id] = state.selectedDate;
-          saveState(); renderToday();
+      const doneWrap = document.getElementById("todayClosingDoneList");
+      doneWrap.innerHTML = "";
+      const completedSteps = CLOSING_STEPS.filter(s => getClosingStepState(d, s.id).done);
+      if (!completedSteps.length) {
+        doneWrap.innerHTML = '<div style="color:var(--j-muted); font-size:0.95rem;">لم يتم إنهاء بنود تقفيل في هذا التاريخ بعد.</div>';
+      } else {
+        completedSteps.forEach((step, i) => {
+          const st = getClosingStepState(d, step.id);
+          const row = document.createElement("div");
+          row.className = "list-item done";
+          row.innerHTML = `
+            <div class="item-main">
+              <span class="check-btn">✓</span>
+              <div>
+                <span class="item-title">${i + 1}- ${step.title}</span>
+                <span class="item-stamp">تم: ${st.doneAt || d.recurringDone[step.id] || state.selectedDate}</span>
+              </div>
+            </div>
+          `;
+          doneWrap.appendChild(row);
         });
-        recPreview.appendChild(row);
-      });
+      }
     }
 
     document.querySelectorAll(".mood-pill").forEach(btn => btn.addEventListener("click", () => { getDayData(state.selectedDate).mood = btn.dataset.mood; saveState(); renderToday(); }));
@@ -1225,26 +1198,14 @@
       saveState(); renderToday();
     });
 
-    function getClosingData(key) {
-      const day = getDayData(key);
-      if (!day.closing) day.closing = { items: {} };
-      if (!day.closing.items) day.closing.items = {};
-      return day.closing;
-    }
-
-    function getClosingStepState(closing, id) {
-      if (!closing.items[id]) closing.items[id] = { done: false, open: id === "visa", values: {}, receipts: [] };
-      return closing.items[id];
-    }
-
     let activeVisaStepId = "visa";
     const visaInput = document.getElementById("visaReceiptsInput");
 
     visaInput.addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      const closing = getClosingData(state.selectedDate);
-      const stepState = getClosingStepState(closing, activeVisaStepId);
+      const day = getDayData(state.selectedDate);
+      const stepState = getClosingStepState(day, activeVisaStepId);
 
       for (const file of files) {
         const dataUrl = await new Promise((resolve) => {
@@ -1260,14 +1221,14 @@
     });
 
     function renderClosing() {
-      const closing = getClosingData(state.selectedDate);
+      const day = getDayData(state.selectedDate);
       document.getElementById("closingDateBadge").textContent = state.selectedDate;
       const list = document.getElementById("closingItemsList");
       list.innerHTML = "";
       let doneCount = 0;
 
       CLOSING_STEPS.forEach((step, idx) => {
-        const st = getClosingStepState(closing, step.id);
+        const st = getClosingStepState(day, step.id);
         if (st.done) doneCount++;
 
         const card = document.createElement("div");
@@ -1278,15 +1239,17 @@
         head.innerHTML = `
           <div class="close-title-wrap">
             <span class="close-num">${idx + 1}</span>
-            <span class="close-title">${step.title}</span>
+            <div style="min-width:0;">
+              <div class="close-title">${step.title}</div>
+              ${st.done ? `<div class="close-stamp">✓ تم: ${st.doneAt || day.recurringDone[step.id] || state.selectedDate}</div>` : ""}
+            </div>
           </div>
           <button type="button" class="check-btn">${st.done ? "✓" : ""}</button>
         `;
 
         head.querySelector(".check-btn").addEventListener("click", (e) => {
           e.stopPropagation();
-          st.done = !st.done;
-          saveState();
+          toggleClosingDone(state.selectedDate, step.id);
           renderClosing();
         });
 
@@ -1359,7 +1322,7 @@
           ta.className = "close-field close-field-ta";
           ta.placeholder = step.placeholder || "ملاحظات...";
           ta.value = st.values.note || "";
-          ta.addEventListener("input", (e) => { st.values[k] = e.target.value; saveState(); });
+          ta.addEventListener("input", (e) => { st.values.note = e.target.value; saveState(); });
           body.appendChild(ta);
         }
 
@@ -1375,13 +1338,14 @@
     }
 
     document.getElementById("copyClosingReportBtn").addEventListener("click", async () => {
-      const closing = getClosingData(state.selectedDate);
+      const day = getDayData(state.selectedDate);
       const lines = [`تقفيل يوم ${state.selectedDate}:`];
       CLOSING_STEPS.forEach((step, idx) => {
-        const st = getClosingStepState(closing, step.id);
+        const st = getClosingStepState(day, step.id);
         const vals = Object.values(st.values || {}).filter(Boolean).join(" | ");
         const imgs = (st.receipts || []).length ? ` [صور: ${st.receipts.length}]` : "";
-        lines.push(`${idx + 1}- ${step.title} (${st.done ? "تم" : "لم يتم"})${imgs}${vals ? " : " + vals : ""}`);
+        const timeTag = st.done ? `تم (${st.doneAt || state.selectedDate})` : "لم يتم";
+        lines.push(`${idx + 1}- ${step.title} — ${timeTag}${imgs}${vals ? " : " + vals : ""}`);
       });
       const text = lines.join("\n");
       try { await navigator.clipboard.writeText(text); alert("تم نسخ تقرير التقفيل ✓"); }
@@ -1390,7 +1354,9 @@
 
     document.getElementById("resetClosingDayBtn").addEventListener("click", () => {
       if (!confirm("تصفير بنود تقفيل هذا اليوم؟")) return;
-      getDayData(state.selectedDate).closing = { items: {} };
+      const day = getDayData(state.selectedDate);
+      day.closing = { items: {} };
+      day.recurringDone = {};
       saveState();
       renderClosing();
     });
@@ -1402,11 +1368,11 @@
       const keys = Array.from(new Set([todayKey, ...Object.keys(state.days)])).sort((a, b) => b.localeCompare(a));
 
       keys.forEach(key => {
-        const d = state.days[key] || { note: "", mood: "", tasks: [], recurringDone: {} };
+        const d = getDayData(key);
         const snippet = (d.note && d.note.trim()) ? d.note.trim().split("\n")[0] : (d.tasks?.length ? `مهام: ${d.tasks.length}` : "بدون مذكرة");
         if (q && !key.includes(q) && !snippet.toLowerCase().includes(q)) return;
 
-        const recDone = Object.keys(d.recurringDone || {}).length;
+        const recDone = CLOSING_STEPS.filter(s => getClosingStepState(d, s.id).done).length;
         const row = document.createElement("div");
         row.className = "log-row";
         row.innerHTML = `
@@ -1414,7 +1380,7 @@
             <div class="log-date">${key === todayKey ? "اليوم • " + key : key} ${d.mood ? "• " + d.mood : ""}</div>
             <div class="log-snippet"></div>
           </div>
-          <span class="log-pill ${recDone ? "done" : ""}">${recDone}/${state.recurringItems.length} ✓</span>
+          <span class="log-pill ${recDone ? "done" : ""}">${recDone}/${CLOSING_STEPS.length} ✓</span>
         `;
         row.querySelector(".log-snippet").textContent = snippet;
         row.addEventListener("click", () => { state.selectedDate = key; updateNavDayLabel(); switchTab("today"); });
@@ -1441,7 +1407,8 @@
         cell.textContent = d;
 
         const data = state.days[key];
-        if (data && ((data.note && data.note.trim()) || Object.keys(data.recurringDone || {}).length)) {
+        const hasDone = data && CLOSING_STEPS.some(s => getClosingStepState(data, s.id).done);
+        if (data && ((data.note && data.note.trim()) || hasDone)) {
           cell.innerHTML += '<div class="cal-dots"><span class="dot"></span></div>';
         }
         cell.addEventListener("click", () => { state.selectedDate = key; updateNavDayLabel(); switchTab("today"); });
@@ -1453,60 +1420,8 @@
     document.getElementById("nextMonth").addEventListener("click", () => { state.calMonth++; if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; } renderCalendar(); });
     document.getElementById("goTodayBtn").addEventListener("click", () => { state.selectedDate = todayKey; state.calYear = today.getFullYear(); state.calMonth = today.getMonth(); updateNavDayLabel(); switchTab("today"); });
 
-    function renderRecurring() {
-      const dayData = getDayData(state.selectedDate);
-      document.getElementById("recDateBadge").textContent = state.selectedDate;
-      const list = document.getElementById("recurringList");
-      list.innerHTML = "";
-      let doneCount = 0;
-
-      state.recurringItems.forEach(item => {
-        const stamp = dayData.recurringDone?.[item.id];
-        const isDone = Boolean(stamp);
-        if (isDone) doneCount++;
-        const row = document.createElement("div");
-        row.className = `list-item ${isDone ? "done" : ""}`;
-        row.innerHTML = `
-          <div class="item-main">
-            <button class="check-btn">${isDone ? "✓" : ""}</button>
-            <div>
-              <span class="item-title"></span>
-              ${isDone ? `<span class="item-stamp">تم: ${stamp}</span>` : ""}
-            </div>
-          </div>
-          <button class="del-btn">×</button>
-        `;
-        row.querySelector(".item-title").textContent = item.title;
-        row.querySelector(".check-btn").addEventListener("click", () => {
-          if (!dayData.recurringDone) dayData.recurringDone = {};
-          if (dayData.recurringDone[item.id]) delete dayData.recurringDone[item.id];
-          else dayData.recurringDone[item.id] = state.selectedDate;
-          saveState(); renderRecurring();
-        });
-        row.querySelector(".del-btn").addEventListener("click", () => {
-          state.recurringItems = state.recurringItems.filter(r => r.id !== item.id);
-          saveState(); renderRecurring();
-        });
-        list.appendChild(row);
-      });
-
-      const total = state.recurringItems.length;
-      const pct = total ? Math.round((doneCount / total) * 100) : 0;
-      document.getElementById("recProgressText").textContent = `${doneCount}/${total} (${pct}%)`;
-      document.getElementById("recProgressFill").style.width = `${pct}%`;
-    }
-
-    document.getElementById("addRecurringBtn").addEventListener("click", () => {
-      const input = document.getElementById("newRecurringInput");
-      const title = input.value.trim();
-      if (!title) return;
-      state.recurringItems.push({ id: "r_" + Date.now(), title });
-      input.value = "";
-      saveState(); renderRecurring();
-    });
-
     loadState(); refreshStatus("نسخ احتياطي"); updateNavDayLabel(); renderToday();
-    window.reloadYawmiUI = () => { loadState(); refreshStatus("نسخ احتياطي"); updateNavDayLabel(); renderToday(); renderClosing(); renderLogs(); renderCalendar(); renderRecurring(); };
+    window.reloadYawmiUI = () => { loadState(); refreshStatus("نسخ احتياطي"); updateNavDayLabel(); renderToday(); renderClosing(); renderLogs(); renderCalendar(); };
   </script>
 
   <script type="module">
