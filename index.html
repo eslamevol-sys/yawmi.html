@@ -335,6 +335,19 @@
 
     .card-title { font-size: 1.05rem; font-weight: 700; color: var(--j-accent); }
 
+    .date-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--j-ok-bg);
+      color: var(--j-ok);
+    }
+    .date-tag.archive {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
     .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .kpi-box {
       background: var(--j-paper);
@@ -738,7 +751,7 @@
         </button>
         <div class="menu-sublist">
           <button class="menu-sub-item" id="menuJumpTodayBtn" style="--item-color:#b45309;">
-            <span>العودة لتاريخ اليوم</span>
+            <span>العودة لتاريخ اليوم الفعلي</span>
             <span class="sub-pill" id="menuTodayKeyPill">--</span>
           </button>
           <button class="menu-sub-item" id="menuStatsInfoBtn" style="--item-color:#d97706;">
@@ -749,12 +762,14 @@
       </div>
     </div>
 
-    <!-- 1. اليوم -->
     <section id="tab-today" class="tab-panel active">
       <div class="pane">
         <div class="card">
           <div class="card-head">
-            <strong id="dayTitleLabel" class="card-title">اليوم</strong>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong id="dayTitleLabel" class="card-title">اليوم</strong>
+              <span id="dateModeTag" class="date-tag">اليوم الفعلي</span>
+            </div>
             <div class="mood-pills" id="moodRow">
               <button class="mood-pill" data-mood="مبسوط">😊</button>
               <button class="mood-pill" data-mood="تمام">🙂</button>
@@ -803,7 +818,6 @@
       </div>
     </section>
 
-    <!-- 2. تقفيل اليوم (المكرر اليومي للشغل) -->
     <section id="tab-closing" class="tab-panel">
       <div class="pane">
         <div class="card closing-summary-card">
@@ -823,7 +837,6 @@
       </div>
     </section>
 
-    <!-- 3. سجل الأيام -->
     <section id="tab-logs" class="tab-panel">
       <div class="pane">
         <input type="text" id="logSearchInput" class="search-input" placeholder="ابحث بالتاريخ أو بنص المذكرة..." />
@@ -831,7 +844,6 @@
       </div>
     </section>
 
-    <!-- 4. التقويم -->
     <section id="tab-calendar" class="tab-panel">
       <div class="pane">
         <div class="card">
@@ -845,7 +857,7 @@
           </div>
           <div class="cal-grid" id="calGrid"></div>
         </div>
-        <button id="goTodayBtn" class="add-btn" style="width:100%; padding:11px; border-radius:12px;">الذهاب إلى اليوم</button>
+        <button id="goTodayBtn" class="add-btn" style="width:100%; padding:11px; border-radius:12px;">الذهاب إلى اليوم الفعلي</button>
       </div>
     </section>
 
@@ -884,6 +896,11 @@
       return `${y}-${m}-${d}`;
     }
 
+    // التاريخ الحي الفعلي بالتوقيت المحلي (مع مراعاة الساعات 00:00-05:59 كامتداد للشيفت السابق إن أردت التبديل)
+    function getLiveTodayKey(date = new Date()) {
+      return formatDateKey(date);
+    }
+
     function formatTimeStamp(date = new Date()) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -893,17 +910,31 @@
       return { fileStamp: `${y}-${m}-${d}-${hh}-${mm}`, uiStamp: `${y}-${m}-${d} • ${hh}:${mm}` };
     }
 
-    const today = new Date();
-    const todayKey = formatDateKey(today);
+    let liveTodayKey = getLiveTodayKey();
+    let lastObservedDayKey = liveTodayKey;
 
     let state = {
-      selectedDate: todayKey,
-      calYear: today.getFullYear(),
-      calMonth: today.getMonth(),
+      selectedDate: liveTodayKey,
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
       days: {},
       lastBackupAt: "",
       lastBackupLabel: ""
     };
+
+    function syncSelectedDateToLiveToday(force = false) {
+      liveTodayKey = getLiveTodayKey();
+      if (force || !state.selectedDate) {
+        state.selectedDate = liveTodayKey;
+      }
+      const refDate = new Date(`${state.selectedDate}T12:00:00`);
+      if (!Number.isNaN(refDate.getTime())) {
+        state.calYear = refDate.getFullYear();
+        state.calMonth = refDate.getMonth();
+      }
+      updateNavDayLabel();
+      refreshMenuMeta();
+    }
 
     function loadState() {
       try {
@@ -916,7 +947,7 @@
     }
 
     function refreshMenuMeta() {
-      document.getElementById("menuTodayKeyPill").textContent = todayKey;
+      document.getElementById("menuTodayKeyPill").textContent = getLiveTodayKey();
       document.getElementById("menuDaysCountPill").textContent = `${Object.keys(state.days || {}).length} يوم`;
     }
 
@@ -1024,7 +1055,7 @@
         const text = await file.text();
         JSON.parse(text);
         localStorage.setItem(STORAGE_KEY, text);
-        window.reloadYawmiUI();
+        window.reloadYawmiUI(true);
         clearBackupAlert();
         alert("تم استرجاع النسخة الاحتياطية بنجاح ✓");
       } catch (err) { alert("ملف JSON غير صالح."); }
@@ -1053,17 +1084,16 @@
 
     document.getElementById("menuDismissAlertBtn").addEventListener("click", () => { clearBackupAlert(); closeDotsMenu(); });
 
-    document.getElementById("menuJumpTodayBtn").addEventListener("click", () => {
-      state.selectedDate = todayKey;
-      state.calYear = today.getFullYear();
-      state.calMonth = today.getMonth();
-      updateNavDayLabel();
+    function jumpToActualToday() {
+      syncSelectedDateToLiveToday(true);
       switchTab("today");
       closeDotsMenu();
-    });
+    }
+
+    document.getElementById("menuJumpTodayBtn").addEventListener("click", jumpToActualToday);
 
     document.getElementById("menuStatsInfoBtn").addEventListener("click", () => {
-      alert(`عدد الأيام المسجلة: ${Object.keys(state.days || {}).length}\nآخر حفظ: ${state.lastBackupLabel || "غير مسجل"}`);
+      alert(`التاريخ الفعلي اليوم: ${getLiveTodayKey()}\nعدد الأيام المسجلة: ${Object.keys(state.days || {}).length}\nآخر حفظ: ${state.lastBackupLabel || "غير مسجل"}`);
       closeDotsMenu();
     });
 
@@ -1076,8 +1106,9 @@
     }
 
     function updateNavDayLabel() {
+      const todayNow = getLiveTodayKey();
       const el = document.getElementById("navDayLabel");
-      if (state.selectedDate === todayKey) el.textContent = "اليوم";
+      if (state.selectedDate === todayNow) el.textContent = "اليوم";
       else {
         const [, m, d] = state.selectedDate.split("-");
         el.textContent = `${Number(d)}/${Number(m)}`;
@@ -1124,9 +1155,16 @@
     }
 
     function renderToday() {
+      const todayNow = getLiveTodayKey();
+      const isActualToday = state.selectedDate === todayNow;
       const d = getDayData(state.selectedDate);
+
       document.getElementById("dayTitleLabel").textContent =
-        state.selectedDate === todayKey ? `اليوم (${todayKey})` : `يوم ${state.selectedDate}`;
+        isActualToday ? `اليوم (${todayNow})` : `يوم ${state.selectedDate}`;
+
+      const modeTag = document.getElementById("dateModeTag");
+      modeTag.textContent = isActualToday ? "اليوم الفعلي" : "أرشيف / تاريخ سابق";
+      modeTag.classList.toggle("archive", !isActualToday);
 
       document.querySelectorAll(".mood-pill").forEach(btn => btn.classList.toggle("active", btn.dataset.mood === d.mood));
 
@@ -1362,10 +1400,11 @@
     });
 
     function renderLogs() {
+      const todayNow = getLiveTodayKey();
       const q = (document.getElementById("logSearchInput").value || "").trim().toLowerCase();
       const list = document.getElementById("logsList");
       list.innerHTML = "";
-      const keys = Array.from(new Set([todayKey, ...Object.keys(state.days)])).sort((a, b) => b.localeCompare(a));
+      const keys = Array.from(new Set([todayNow, ...Object.keys(state.days)])).sort((a, b) => b.localeCompare(a));
 
       keys.forEach(key => {
         const d = getDayData(key);
@@ -1377,7 +1416,7 @@
         row.className = "log-row";
         row.innerHTML = `
           <div class="log-main">
-            <div class="log-date">${key === todayKey ? "اليوم • " + key : key} ${d.mood ? "• " + d.mood : ""}</div>
+            <div class="log-date">${key === todayNow ? "اليوم • " + key : key} ${d.mood ? "• " + d.mood : ""}</div>
             <div class="log-snippet"></div>
           </div>
           <span class="log-pill ${recDone ? "done" : ""}">${recDone}/${CLOSING_STEPS.length} ✓</span>
@@ -1392,6 +1431,7 @@
 
     const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
     function renderCalendar() {
+      const todayNow = getLiveTodayKey();
       document.getElementById("calMonthLabel").textContent = `${MONTHS_AR[state.calMonth]} ${state.calYear}`;
       const grid = document.getElementById("calGrid");
       grid.innerHTML = "";
@@ -1402,7 +1442,7 @@
         const key = formatDateKey(new Date(state.calYear, state.calMonth, d));
         const cell = document.createElement("div");
         cell.className = "cal-day";
-        if (key === todayKey) cell.classList.add("is-today");
+        if (key === todayNow) cell.classList.add("is-today");
         if (key === state.selectedDate) cell.classList.add("is-selected");
         cell.textContent = d;
 
@@ -1418,10 +1458,56 @@
 
     document.getElementById("prevMonth").addEventListener("click", () => { state.calMonth--; if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; } renderCalendar(); });
     document.getElementById("nextMonth").addEventListener("click", () => { state.calMonth++; if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; } renderCalendar(); });
-    document.getElementById("goTodayBtn").addEventListener("click", () => { state.selectedDate = todayKey; state.calYear = today.getFullYear(); state.calMonth = today.getMonth(); updateNavDayLabel(); switchTab("today"); });
+    document.getElementById("goTodayBtn").addEventListener("click", jumpToActualToday);
 
-    loadState(); refreshStatus("نسخ احتياطي"); updateNavDayLabel(); renderToday();
-    window.reloadYawmiUI = () => { loadState(); refreshStatus("نسخ احتياطي"); updateNavDayLabel(); renderToday(); renderClosing(); renderLogs(); renderCalendar(); };
+    function refreshActiveTabIfNeeded() {
+      const active = document.querySelector(".tab-panel.active")?.id;
+      if (active === "tab-today") renderToday();
+      else if (active === "tab-closing") renderClosing();
+      else if (active === "tab-logs") renderLogs();
+      else if (active === "tab-calendar") renderCalendar();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        const nowKey = getLiveTodayKey();
+        if (nowKey !== lastObservedDayKey) {
+          lastObservedDayKey = nowKey;
+          syncSelectedDateToLiveToday(true);
+          refreshActiveTabIfNeeded();
+        } else {
+          refreshMenuMeta();
+          updateNavDayLabel();
+        }
+        if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.getRegistration().then(r => r && r.update());
+        }
+      }
+    });
+
+    setInterval(() => {
+      const nowKey = getLiveTodayKey();
+      if (nowKey !== lastObservedDayKey) {
+        lastObservedDayKey = nowKey;
+        syncSelectedDateToLiveToday(true);
+        refreshActiveTabIfNeeded();
+      }
+    }, 60 * 1000);
+
+    loadState();
+    syncSelectedDateToLiveToday(true);
+    refreshStatus("نسخ احتياطي");
+    renderToday();
+
+    window.reloadYawmiUI = (forceToday = false) => {
+      loadState();
+      syncSelectedDateToLiveToday(forceToday);
+      refreshStatus("نسخ احتياطي");
+      renderToday();
+      renderClosing();
+      renderLogs();
+      renderCalendar();
+    };
   </script>
 
   <script type="module">
@@ -1454,13 +1540,13 @@
       const snap = await getDoc(doc(db, "yawmi_backups", "main"));
       if (!snap.exists() || !snap.data().raw) return false;
       localStorage.setItem("yawmi_app_data_v1", snap.data().raw);
-      window.reloadYawmiUI();
+      window.reloadYawmiUI(true);
       return true;
     };
 
     document.getElementById("cloudBackupBtn").addEventListener("click", async () => {
       closeDotsMenu();
-      try { await window.backupYawmiToCloud(); window.reloadYawmiUI(); clearBackupAlert(); alert("تم الحفظ السحابي بنجاح ☁️"); }
+      try { await window.backupYawmiToCloud(); window.reloadYawmiUI(false); clearBackupAlert(); alert("تم الحفظ السحابي بنجاح ☁️"); }
       catch (e) { alert("تعذر الحفظ السحابي."); }
     });
 
