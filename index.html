@@ -6,29 +6,23 @@
   <title>يومي</title>
 
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#1e3a34" />
+  <meta name="theme-color" content="#26463f" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    @font-face {
-      font-family: "YawmiMaghribi";
-      src: url("./maghribi.woff2") format("woff2");
-      font-weight: 400 700;
-      font-display: swap;
-    }
-
     :root {
-      --j-ink: #172320;
-      --j-muted: #5d6b66;
-      --j-paper: #f4f2ec;
+      --j-ink: #1b2421;
+      --j-muted: #6c7370;
+      --j-paper: #fbfaf7;
       --j-card: #ffffff;
-      --j-line: #e0ddd4;
-      --j-accent: #1e3a34;
-      --j-accent-soft: #e8f0ed;
+      --j-tile-bg: #f3efe6;
+      --j-line: #e6e2d8;
+      --j-accent: #26463f;
+      --j-accent-soft: #e7efec;
       --j-ok: #1f7a53;
       --j-ok-bg: #edf7f2;
       --j-glow: #25d366;
@@ -40,8 +34,8 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: "YawmiMaghribi", "Scheherazade New", -apple-system, BlinkMacSystemFont, "Noto Naskh Arabic", serif;
-      background: #e3e0d8;
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #ece9e2;
       color: var(--j-ink);
       min-height: 100vh;
       display: flex;
@@ -55,8 +49,8 @@
       background: var(--j-paper);
       display: flex;
       flex-direction: column;
-      padding-bottom: 24px;
-      box-shadow: 0 0 28px rgba(0, 0, 0, 0.12);
+      padding-bottom: 28px;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.1);
     }
 
     .update-banner {
@@ -67,7 +61,7 @@
       background: var(--j-ink);
       color: #fff;
       padding: 8px 12px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       position: sticky;
       top: 0;
       z-index: 60;
@@ -110,8 +104,8 @@
     .backup-alert.show { display: flex; }
     .alert-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--j-glow); color: #07261c; display: flex; align-items: center; justify-content: center; font-weight: 700; }
     .alert-body { flex: 1; }
-    .alert-title { font-size: 0.82rem; color: #9cefb8; font-weight: 700; }
-    .alert-msg { font-size: 0.98rem; font-weight: 700; }
+    .alert-title { font-size: 0.78rem; color: #9cefb8; font-weight: 700; }
+    .alert-msg { font-size: 0.94rem; font-weight: 700; }
     .alert-btn { border: none; background: var(--j-glow); color: #07261c; font-family: inherit; font-weight: 700; padding: 6px 12px; border-radius: 99px; cursor: pointer; }
     .alert-close { border: none; background: transparent; color: #cbd5e1; font-size: 1.25rem; cursor: pointer; }
 
@@ -119,179 +113,186 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--j-card);
+      background: var(--j-paper);
       border-bottom: 1px solid var(--j-line);
-      padding: 10px 12px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .brand { font-size: 1.42rem; font-weight: 700; color: var(--j-accent); }
+    .brand { font-size: 1.25rem; font-weight: 700; color: var(--j-ink); }
     .top-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .save-badge {
       font-size: 0.72rem;
       color: var(--j-muted);
-      background: var(--j-paper);
-      border: 1px solid var(--j-line);
-      padding: 3px 8px;
+      background: var(--j-tile-bg);
+      padding: 4px 9px;
       border-radius: 99px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 170px;
+      max-width: 175px;
     }
     .back-btn {
       display: none;
       border: 1px solid var(--j-line);
-      background: var(--j-accent-soft);
-      color: var(--j-accent);
-      border-radius: 10px;
-      padding: 5px 10px;
+      background: var(--j-card);
+      color: var(--j-ink);
+      border-radius: 12px;
+      padding: 5px 11px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
     .back-btn.show { display: inline-flex; align-items: center; gap: 4px; }
 
-    /* شبكة المربعات (Launcher) */
-    .launcher { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+    /* شبكة المربعات بأسلوب البطاقات الناعمة */
+    .launcher { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
     .launcher.hidden { display: none; }
+
+    .hero-head { text-align: center; padding: 4px 6px 2px; }
+    .hero-title { margin: 0; font-size: 1.45rem; font-weight: 700; color: var(--j-ink); }
+    .hero-sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--j-muted); }
 
     .date-strip {
       background: var(--j-card);
       border: 1px solid var(--j-line);
-      border-radius: 14px;
-      padding: 10px 12px;
+      border-radius: 16px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
     .date-pill {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 99px;
       background: var(--j-ok-bg);
       color: var(--j-ok);
+      margin-right: 6px;
     }
     .date-pill.archive { background: #fef3c7; color: #92400e; }
 
     .app-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 14px 10px;
     }
 
     .tile {
-      background: var(--j-card);
-      border: 1px solid var(--j-line);
-      border-top: 4px solid var(--t-color, var(--j-accent));
-      border-radius: 16px;
-      padding: 12px 8px;
+      background: transparent;
+      border: none;
+      padding: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
       text-align: center;
-      min-height: 112px;
-      transition: transform 0.12s ease;
+      cursor: pointer;
+      font-family: inherit;
     }
-    .tile:active { transform: scale(0.97); }
-    .tile-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: var(--t-bg, var(--j-accent-soft));
-      color: var(--t-color, var(--j-accent));
+    .tile-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      background: var(--j-tile-bg);
+      border: 1px solid var(--j-line);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
-      font-weight: 700;
+      font-size: 2.1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .tile-name { font-size: 0.98rem; font-weight: 700; color: var(--j-ink); }
-    .tile-sub { font-size: 0.76rem; color: var(--j-muted); font-weight: 700; }
+    .tile:active .tile-box { transform: scale(0.95); }
+    .tile-name {
+      margin-top: 7px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--j-ink);
+      line-height: 1.25;
+    }
+    .tile-sub {
+      margin-top: 2px;
+      font-size: 0.74rem;
+      color: var(--j-muted);
+      line-height: 1.25;
+    }
 
-    /* شاشة التطبيق الفرعي */
     .view-panel { display: none; padding: 12px; flex-direction: column; gap: 12px; }
     .view-panel.active { display: flex; }
 
-    .card { background: var(--j-card); border: 1px solid var(--j-line); border-radius: 14px; padding: 12px; }
+    .card { background: var(--j-card); border: 1px solid var(--j-line); border-radius: 18px; padding: 12px; }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .card-title { font-size: 1.06rem; font-weight: 700; color: var(--j-accent); }
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--j-accent); }
 
     .mood-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .mood-pill { border: 1px solid var(--j-line); background: var(--j-paper); border-radius: 99px; padding: 3px 10px; font-family: inherit; cursor: pointer; }
+    .mood-pill { border: 1px solid var(--j-line); background: var(--j-tile-bg); border-radius: 99px; padding: 3px 10px; font-family: inherit; cursor: pointer; }
     .mood-pill.active { background: var(--j-accent); border-color: var(--j-accent); color: #fff; }
 
-    .note-area { width: 100%; min-height: 140px; border: 1px solid var(--j-line); border-radius: 12px; padding: 10px; background: #fcfbf8; font-family: inherit; font-size: 1.1rem; line-height: 1.8; resize: vertical; outline: none; }
+    .note-area { width: 100%; min-height: 145px; border: 1px solid var(--j-line); border-radius: 14px; padding: 10px; background: var(--j-paper); font-family: inherit; font-size: 0.98rem; line-height: 1.7; resize: vertical; outline: none; }
 
-    .list-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-radius: 11px; background: var(--j-paper); border: 1px solid var(--j-line); margin-bottom: 8px; }
+    .list-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-radius: 13px; background: var(--j-paper); border: 1px solid var(--j-line); margin-bottom: 8px; }
     .list-item.done { background: var(--j-ok-bg); border-color: #b8dfc9; }
     .item-main { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
-    .check-btn { width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--j-accent); background: #fff; color: #fff; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .check-btn { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--j-accent); background: #fff; color: #fff; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .list-item.done .check-btn { background: var(--j-ok); border-color: var(--j-ok); }
-    .item-title { font-weight: 700; }
+    .item-title { font-weight: 700; font-size: 0.94rem; }
     .list-item.done .item-title { text-decoration: line-through; color: var(--j-muted); }
     .del-btn { border: none; background: transparent; color: var(--j-danger); font-size: 1.25rem; cursor: pointer; }
 
-    .composer-row { display: flex; gap: 8px; background: var(--j-paper); border: 1px solid var(--j-line); border-radius: 12px; padding: 6px; }
-    .composer-row input { flex: 1; border: none; background: transparent; font-family: inherit; font-size: 1rem; padding: 4px 8px; outline: none; }
-    .add-btn { border: none; background: var(--j-accent); color: #fff; border-radius: 9px; padding: 0 14px; font-family: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .composer-row { display: flex; gap: 8px; background: var(--j-paper); border: 1px solid var(--j-line); border-radius: 14px; padding: 6px; }
+    .composer-row input { flex: 1; border: none; background: transparent; font-family: inherit; font-size: 0.94rem; padding: 4px 8px; outline: none; }
+    .add-btn { border: none; background: var(--j-accent); color: #fff; border-radius: 11px; padding: 0 13px; font-family: inherit; font-weight: 700; font-size: 0.86rem; cursor: pointer; white-space: nowrap; }
 
-    /* جدول المصاريف */
     .exp-form-grid { display: grid; grid-template-columns: 1.4fr 0.8fr 0.9fr auto; gap: 6px; }
-    .exp-input, .exp-select { border: 1px solid var(--j-line); border-radius: 10px; padding: 7px 8px; background: #fcfbf8; font-family: inherit; font-size: 0.92rem; min-width: 0; outline: none; }
-    .exp-summary-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.84rem; font-weight: 700; }
-    .exp-chip { background: var(--j-paper); border: 1px solid var(--j-line); border-radius: 99px; padding: 3px 9px; color: var(--j-accent); }
+    .exp-input, .exp-select { border: 1px solid var(--j-line); border-radius: 11px; padding: 7px 8px; background: var(--j-paper); font-family: inherit; font-size: 0.88rem; min-width: 0; outline: none; }
+    .exp-summary-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.8rem; font-weight: 700; }
+    .exp-chip { background: var(--j-tile-bg); border-radius: 99px; padding: 3px 9px; color: var(--j-accent); }
     .exp-chip.warn { background: #fef3c7; color: #92400e; }
-    .exp-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--j-line); border-radius: 12px; background: #fff; margin-top: 8px; }
-    .exp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 390px; }
+    .exp-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--j-line); border-radius: 13px; background: #fff; margin-top: 8px; }
+    .exp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 390px; }
     .exp-table th, .exp-table td { border-bottom: 1px solid var(--j-line); padding: 8px 6px; text-align: center; }
-    .exp-table th { background: var(--j-paper); color: var(--j-accent); font-weight: 700; }
+    .exp-table th { background: var(--j-tile-bg); color: var(--j-accent); font-weight: 700; }
     .exp-table tr.posted td { background: var(--j-ok-bg); }
     .exp-mini-btn { border: 1px solid var(--j-line); background: #fff; border-radius: 7px; padding: 2px 7px; font-family: inherit; font-weight: 700; cursor: pointer; }
 
-    /* تقفيل اليوم */
     .progress-bar { width: 100%; height: 9px; background: var(--j-line); border-radius: 99px; overflow: hidden; margin-top: 6px; }
     .progress-fill { height: 100%; width: 0%; background: var(--j-ok); transition: width 0.25s ease; }
     .closing-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .closing-sec-btn { border: none; border-radius: 10px; padding: 9px 10px; font-family: inherit; font-weight: 700; cursor: pointer; }
+    .closing-sec-btn { border: none; border-radius: 12px; padding: 9px 10px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
     .closing-sec-btn.primary { background: var(--j-accent); color: #fff; }
-    .closing-sec-btn.soft { background: var(--j-accent-soft); color: var(--j-accent); }
-    .close-item { background: var(--j-card); border: 1px solid var(--j-line); border-radius: 13px; overflow: hidden; }
+    .closing-sec-btn.soft { background: var(--j-tile-bg); color: var(--j-ink); }
+    .close-item { background: var(--j-card); border: 1px solid var(--j-line); border-radius: 15px; overflow: hidden; }
     .close-item.done { border-color: #9dd4b8; background: #f5fbf8; }
     .close-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; cursor: pointer; }
     .close-title-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
-    .close-num { min-width: 26px; height: 26px; border-radius: 8px; background: var(--j-accent-soft); color: var(--j-accent); font-weight: 700; display: flex; align-items: center; justify-content: center; }
-    .close-stamp { font-size: 0.78rem; color: var(--j-ok); font-weight: 700; }
+    .close-num { min-width: 26px; height: 26px; border-radius: 9px; background: var(--j-tile-bg); color: var(--j-accent); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .close-stamp { font-size: 0.75rem; color: var(--j-ok); font-weight: 700; }
     .close-body { display: none; padding: 0 12px 12px; border-top: 1px dashed var(--j-line); flex-direction: column; gap: 8px; }
     .close-item.open .close-body { display: flex; }
     .close-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .close-field { width: 100%; border: 1px solid var(--j-line); border-radius: 10px; padding: 8px 10px; background: #fcfbf8; font-family: inherit; outline: none; }
+    .close-field { width: 100%; border: 1px solid var(--j-line); border-radius: 11px; padding: 8px 10px; background: var(--j-paper); font-family: inherit; font-size: 0.9rem; outline: none; }
     .close-field-ta { min-height: 76px; resize: vertical; }
     .receipt-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .receipt-thumb-box { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--j-line); }
+    .receipt-thumb-box { position: relative; border-radius: 11px; overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--j-line); }
     .receipt-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .receipt-del { position: absolute; top: 4px; left: 4px; border: none; background: rgba(0,0,0,0.65); color: #fff; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; }
 
-    /* سجل وتقويم */
-    .search-input { width: 100%; border: 1px solid var(--j-line); border-radius: 12px; padding: 9px 12px; background: var(--j-card); font-family: inherit; font-size: 1rem; outline: none; }
-    .log-row { background: var(--j-card); border: 1px solid var(--j-line); border-radius: 13px; padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
-    .log-date { font-weight: 700; color: var(--j-accent); }
-    .log-snippet { font-size: 0.9rem; color: var(--j-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .log-pill { background: var(--j-accent-soft); color: var(--j-accent); font-size: 0.8rem; font-weight: 700; padding: 4px 9px; border-radius: 99px; }
+    .search-input { width: 100%; border: 1px solid var(--j-line); border-radius: 14px; padding: 9px 12px; background: var(--j-card); font-family: inherit; font-size: 0.95rem; outline: none; }
+    .log-row { background: var(--j-card); border: 1px solid var(--j-line); border-radius: 15px; padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+    .log-date { font-weight: 700; color: var(--j-accent); font-size: 0.94rem; }
+    .log-snippet { font-size: 0.84rem; color: var(--j-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .log-pill { background: var(--j-tile-bg); color: var(--j-accent); font-size: 0.78rem; font-weight: 700; padding: 4px 9px; border-radius: 99px; }
     .log-pill.done { background: var(--j-ok-bg); color: var(--j-ok); }
     .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .cal-nav { border: 1px solid var(--j-line); background: var(--j-paper); border-radius: 9px; width: 34px; height: 34px; cursor: pointer; }
+    .cal-nav { border: 1px solid var(--j-line); background: var(--j-tile-bg); border-radius: 10px; width: 34px; height: 34px; cursor: pointer; }
     .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
-    .cal-weekdays div { font-size: 0.84rem; color: var(--j-muted); font-weight: 700; }
-    .cal-day { height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; background: var(--j-paper); position: relative; cursor: pointer; }
+    .cal-weekdays div { font-size: 0.8rem; color: var(--j-muted); font-weight: 700; }
+    .cal-day { height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; background: var(--j-tile-bg); position: relative; cursor: pointer; }
     .cal-day.empty { background: transparent; cursor: default; }
     .cal-day.is-today { border: 2px solid var(--j-accent); }
     .cal-day.is-selected { background: var(--j-accent); color: #fff; }
@@ -320,61 +321,64 @@
       <div class="brand" id="topTitle">يومي</div>
       <div class="top-right">
         <span id="saveStatus" class="save-badge">نسخ احتياطي: جاهز</span>
-        <button id="backToGridBtn" class="back-btn" type="button">→ المربعات</button>
+        <button id="backToGridBtn" class="back-btn" type="button">→ الرئيسية</button>
       </div>
       <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
     </header>
 
-    <!-- شاشة المربعات (مجموعة تطبيقات مصغرة) -->
     <main id="launcherView" class="launcher">
+      <div class="hero-head">
+        <h1 class="hero-title">أقسام يومي</h1>
+        <p class="hero-sub">افتح القسم اللي محتاجه، وكل حاجة محفوظة بتاريخ اليوم</p>
+      </div>
+
       <div class="date-strip">
         <div>
           <strong id="gridDateLabel" style="color:var(--j-accent);">اليوم</strong>
           <span id="gridDatePill" class="date-pill">اليوم الفعلي</span>
         </div>
-        <button id="gridJumpTodayBtn" class="add-btn" style="padding:5px 10px; font-size:0.84rem;">اليوم الفعلي</button>
+        <button id="gridJumpTodayBtn" class="add-btn" style="padding:5px 10px; font-size:0.8rem;">اليوم الفعلي</button>
       </div>
 
       <div class="app-grid">
-        <button class="tile" data-open="today" style="--t-color:#1e3a34; --t-bg:#e8f0ed;">
-          <div class="tile-icon">📓</div>
+        <button class="tile" data-open="today">
+          <div class="tile-box">📓</div>
           <div class="tile-name">دفتر اليوم</div>
-          <div class="tile-sub" id="tileTasksSub">0 مهام</div>
+          <div class="tile-sub" id="tileTasksSub">مهامك ومزاجك</div>
         </button>
 
-        <button class="tile" data-open="closing" style="--t-color:#0f766e; --t-bg:#ccfbf1;">
-          <div class="tile-icon">✅</div>
+        <button class="tile" data-open="closing">
+          <div class="tile-box">💼</div>
           <div class="tile-name">تقفيل اليوم</div>
-          <div class="tile-sub" id="tileClosingSub">0/14</div>
+          <div class="tile-sub" id="tileClosingSub">0/14 بند</div>
         </button>
 
-        <button class="tile" data-open="expenses" style="--t-color:#b45309; --t-bg:#fef3c7;">
-          <div class="tile-icon">🧾</div>
-          <div class="tile-name">المصاريف</div>
-          <div class="tile-sub" id="tileExpSub">0 ج</div>
+        <button class="tile" data-open="expenses">
+          <div class="tile-box">👛</div>
+          <div class="tile-name">مصاريفك</div>
+          <div class="tile-sub" id="tileExpSub">صرف وجدول</div>
         </button>
 
-        <button class="tile" data-open="logs" style="--t-color:#2563eb; --t-bg:#dbeafe;">
-          <div class="tile-icon">🗂️</div>
-          <div class="tile-name">السجل</div>
-          <div class="tile-sub" id="tileLogsSub">0 أيام</div>
+        <button class="tile" data-open="logs">
+          <div class="tile-box">🗂️</div>
+          <div class="tile-name">سجلاتك</div>
+          <div class="tile-sub" id="tileLogsSub">أيام ومذكرات</div>
         </button>
 
-        <button class="tile" data-open="calendar" style="--t-color:#0891b2; --t-bg:#cffafe;">
-          <div class="tile-icon">📅</div>
+        <button class="tile" data-open="calendar">
+          <div class="tile-box">🎯</div>
           <div class="tile-name">التقويم</div>
-          <div class="tile-sub">الأيام</div>
+          <div class="tile-sub">شهر وأيام</div>
         </button>
 
-        <button class="tile" data-open="backup" style="--t-color:#7c3aed; --t-bg:#ede9fe;">
-          <div class="tile-icon">☁️</div>
+        <button class="tile" data-open="backup">
+          <div class="tile-box">☁️</div>
           <div class="tile-name">النسخ والسحابة</div>
-          <div class="tile-sub">JSON / Cloud</div>
+          <div class="tile-sub">JSON وFirebase</div>
         </button>
       </div>
     </main>
 
-    <!-- 1. دفتر اليوم -->
     <section id="view-today" class="view-panel">
       <div class="card">
         <div class="card-head">
@@ -399,7 +403,6 @@
       </div>
     </section>
 
-    <!-- 2. تقفيل اليوم -->
     <section id="view-closing" class="view-panel">
       <div class="card">
         <div style="display:flex; justify-content:space-between; font-weight:700;">
@@ -416,12 +419,11 @@
       <div id="closingItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </section>
 
-    <!-- 3. المصاريف -->
     <section id="view-expenses" class="view-panel">
       <div class="card">
         <div class="card-head">
           <strong class="card-title">مصاريف اليوم</strong>
-          <button type="button" id="pushExpensesToClosingBtn" class="add-btn" style="padding:4px 10px; font-size:0.84rem;">ترحيل لبند 13</button>
+          <button type="button" id="pushExpensesToClosingBtn" class="add-btn" style="padding:4px 10px; font-size:0.8rem;">ترحيل لبند 13</button>
         </div>
         <div class="exp-form-grid">
           <input type="text" id="expTitleInput" class="exp-input" placeholder="البيان" />
@@ -449,13 +451,11 @@
       </div>
     </section>
 
-    <!-- 4. السجل -->
     <section id="view-logs" class="view-panel">
       <input type="text" id="logSearchInput" class="search-input" placeholder="ابحث بالتاريخ أو بنص المذكرة..." />
       <div id="logsList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </section>
 
-    <!-- 5. التقويم -->
     <section id="view-calendar" class="view-panel">
       <div class="card">
         <div class="cal-header">
@@ -468,7 +468,6 @@
       </div>
     </section>
 
-    <!-- 6. النسخ والسحابة -->
     <section id="view-backup" class="view-panel">
       <div class="card backup-stack">
         <strong class="card-title">النسخ الاحتياطي والمزامنة</strong>
@@ -568,15 +567,7 @@
       }, 1200);
     }
 
-    const VIEW_TITLES = {
-      grid: "يومي",
-      today: "دفتر اليوم",
-      closing: "تقفيل اليوم",
-      expenses: "المصاريف",
-      logs: "السجل",
-      calendar: "التقويم",
-      backup: "النسخ والسحابة"
-    };
+    const VIEW_TITLES = { grid: "يومي", today: "دفتر اليوم", closing: "تقفيل اليوم", expenses: "مصاريفك", logs: "سجلاتك", calendar: "التقويم", backup: "النسخ والسحابة" };
 
     function openView(name) {
       currentView = name;
@@ -612,7 +603,7 @@
       const expTotal = (d.expenses || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
 
       document.getElementById("tileTasksSub").textContent = `${tasksDone}/${(d.tasks || []).length} مهام`;
-      document.getElementById("tileClosingSub").textContent = `${closingDone}/14`;
+      document.getElementById("tileClosingSub").textContent = `${closingDone}/14 بند`;
       document.getElementById("tileExpSub").textContent = `${expTotal} ج`;
       document.getElementById("tileLogsSub").textContent = `${Object.keys(state.days || {}).length} أيام`;
     }
