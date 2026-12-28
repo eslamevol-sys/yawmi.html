@@ -148,7 +148,6 @@
     }
     .back-btn.show { display: inline-flex; align-items: center; gap: 4px; }
 
-    /* شبكة المربعات بأسلوب البطاقات الناعمة */
     .launcher { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
     .launcher.hidden { display: none; }
 
@@ -208,19 +207,8 @@
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
     .tile:active .tile-box { transform: scale(0.95); }
-    .tile-name {
-      margin-top: 7px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--j-ink);
-      line-height: 1.25;
-    }
-    .tile-sub {
-      margin-top: 2px;
-      font-size: 0.74rem;
-      color: var(--j-muted);
-      line-height: 1.25;
-    }
+    .tile-name { margin-top: 7px; font-size: 0.94rem; font-weight: 700; color: var(--j-ink); line-height: 1.25; }
+    .tile-sub { margin-top: 2px; font-size: 0.74rem; color: var(--j-muted); line-height: 1.25; }
 
     .view-panel { display: none; padding: 12px; flex-direction: column; gap: 12px; }
     .view-panel.active { display: flex; }
@@ -247,6 +235,28 @@
     .composer-row { display: flex; gap: 8px; background: var(--j-paper); border: 1px solid var(--j-line); border-radius: 14px; padding: 6px; }
     .composer-row input { flex: 1; border: none; background: transparent; font-family: inherit; font-size: 0.94rem; padding: 4px 8px; outline: none; }
     .add-btn { border: none; background: var(--j-accent); color: #fff; border-radius: 11px; padding: 0 13px; font-family: inherit; font-weight: 700; font-size: 0.86rem; cursor: pointer; white-space: nowrap; }
+
+    .exp-date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--j-paper);
+      border: 1px solid var(--j-line);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+    }
+    .exp-date-input {
+      border: 1px solid var(--j-line);
+      border-radius: 9px;
+      padding: 5px 8px;
+      background: #fff;
+      color: var(--j-ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
 
     .exp-form-grid { display: grid; grid-template-columns: 1.4fr 0.8fr 0.9fr auto; gap: 6px; }
     .exp-input, .exp-select { border: 1px solid var(--j-line); border-radius: 11px; padding: 7px 8px; background: var(--j-paper); font-family: inherit; font-size: 0.88rem; min-width: 0; outline: none; }
@@ -424,6 +434,13 @@
         <div class="card-head">
           <strong class="card-title">مصاريف اليوم</strong>
           <button type="button" id="pushExpensesToClosingBtn" class="add-btn" style="padding:4px 10px; font-size:0.8rem;">ترحيل لبند 13</button>
+        </div>
+        <div class="exp-date-bar">
+          <label for="expDatePicker" style="font-size:0.88rem; font-weight:700; color:var(--j-accent);">تاريخ المصروف:</label>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="date" id="expDatePicker" class="exp-date-input" />
+            <button type="button" id="expTodayBtn" class="exp-mini-btn">اليوم</button>
+          </div>
         </div>
         <div class="exp-form-grid">
           <input type="text" id="expTitleInput" class="exp-input" placeholder="البيان" />
@@ -636,14 +653,30 @@
       inp.value = ""; saveState(); renderToday();
     });
 
+    const expDatePicker = document.getElementById("expDatePicker");
+    expDatePicker.addEventListener("change", (e) => {
+      if (!e.target.value) return;
+      state.selectedDate = e.target.value;
+      const d = new Date(`${state.selectedDate}T12:00:00`);
+      if (!Number.isNaN(d.getTime())) { state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); }
+      renderExpenses();
+      renderGrid();
+    });
+    document.getElementById("expTodayBtn").addEventListener("click", () => {
+      syncToLiveToday(true);
+      renderExpenses();
+      renderGrid();
+    });
+
     function renderExpenses() {
+      expDatePicker.value = state.selectedDate;
       const day = getDayData(state.selectedDate);
       const list = day.expenses || [];
       const tbody = document.getElementById("expensesTableBody");
       tbody.innerHTML = "";
       let total = 0, pending = 0;
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--j-muted); padding:12px;">لا توجد مصاريف مسجلة.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--j-muted); padding:12px;">لا توجد مصاريف مسجلة في هذا التاريخ.</td></tr>';
       } else {
         list.forEach((item, idx) => {
           const amt = Number(item.amount) || 0;
@@ -678,7 +711,7 @@
       const st = getClosingStepState(day, "expenses_post");
       st.values.f_0 = String(total);
       st.values.f_1 = `متبقي: ${pending}`;
-      saveState(); alert("تم ترحيل المصاريف للبند 13 ✓");
+      saveState(); alert(`تم ترحيل مصاريف ${state.selectedDate} للبند 13 ✓`);
     });
 
     let activeVisaStepId = "visa";
