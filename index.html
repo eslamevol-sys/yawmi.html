@@ -776,7 +776,6 @@
       saveState(); alert(`تم ترحيل مصاريف ${state.selectedDate} للبند 13 ✓`);
     });
 
-    // منطق الخوارج + استخراج الصور OCR
     document.querySelectorAll(".kh-filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".kh-filter-btn").forEach(b => b.classList.remove("active"));
