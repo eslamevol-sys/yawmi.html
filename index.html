@@ -3,937 +3,436 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>يومي</title>
-
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#26463f" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-
+  <title>الخوارج</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
-
   <style>
     :root {
-      --j-ink: #1b2421;
-      --j-muted: #6c7370;
-      --j-paper: #fbfaf7;
-      --j-card: #ffffff;
-      --j-tile-bg: #f3efe6;
-      --j-line: #e6e2d8;
-      --j-accent: #26463f;
-      --j-accent-soft: #e7efec;
-      --j-ok: #1f7a53;
-      --j-ok-bg: #edf7f2;
-      --j-glow: #25d366;
-      --j-danger: #c63d3d;
+      --bg: #f4f2ec;
+      --card: #ffffff;
+      --line: #dcd8ce;
+      --ink: #1b2421;
+      --muted: #6c7370;
+      --accent: #26463f;
+      --accent-soft: #e7efec;
+      --ok: #1f7a53;
+      --danger: #c63d3d;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      padding: 0;
-      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: #ece9e2;
-      color: var(--j-ink);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
+      padding: 12px;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
     }
 
-    .app {
-      width: 100%;
-      max-width: 520px;
-      min-height: 100vh;
-      background: var(--j-paper);
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      padding-bottom: 28px;
-      box-shadow: 0 0 28px rgba(0, 0, 0, 0.1);
+      gap: 12px;
     }
 
-    .update-banner {
-      display: none;
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      background: var(--j-ink);
-      color: #fff;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      border-bottom: 2px solid var(--j-glow);
-    }
-    .update-banner.show { display: flex; }
-    .update-btn {
-      border: none;
-      background: var(--j-glow);
-      color: #07261c;
-      font-family: inherit;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 99px;
-      cursor: pointer;
-    }
-
-    @keyframes journalPulse {
-      0%, 100% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22), 0 0 0 0 rgba(37, 211, 102, 0.7); }
-      50% { box-shadow: 0 10px 28px rgba(31, 122, 83, 0.35), 0 0 0 6px rgba(37, 211, 102, 0.16); }
-    }
-    .backup-alert {
-      display: none;
-      position: fixed;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 20px);
-      max-width: 500px;
-      background: var(--j-ink);
-      color: #fff;
-      border: 1.5px solid var(--j-glow);
-      border-radius: 16px;
-      padding: 10px 12px;
-      z-index: 80;
-      align-items: center;
       gap: 10px;
-      animation: journalPulse 1.4s ease-in-out infinite;
     }
-    .backup-alert.show { display: flex; }
-    .alert-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--j-glow); color: #07261c; display: flex; align-items: center; justify-content: center; font-weight: 700; }
-    .alert-body { flex: 1; }
-    .alert-title { font-size: 0.78rem; color: #9cefb8; font-weight: 700; }
-    .alert-msg { font-size: 0.94rem; font-weight: 700; }
-    .alert-btn { border: none; background: var(--j-glow); color: #07261c; font-family: inherit; font-weight: 700; padding: 6px 12px; border-radius: 99px; cursor: pointer; }
-    .alert-close { border: none; background: transparent; color: #cbd5e1; font-size: 1.25rem; cursor: pointer; }
 
-    .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--j-paper);
-      border-bottom: 1px solid var(--j-line);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .brand { font-size: 1.25rem; font-weight: 700; color: var(--j-ink); }
-    .top-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .save-badge {
-      font-size: 0.72rem;
-      color: var(--j-muted);
-      background: var(--j-tile-bg);
-      padding: 4px 9px;
-      border-radius: 99px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 175px;
-    }
-    .back-btn {
-      display: none;
-      border: 1px solid var(--j-line);
-      background: var(--j-card);
-      color: var(--j-ink);
-      border-radius: 12px;
-      padding: 5px 11px;
-      font-family: inherit;
+    .title {
+      margin: 0;
+      font-size: 1.35rem;
       font-weight: 700;
+      color: var(--accent);
+    }
+
+    .sub {
       font-size: 0.85rem;
-      cursor: pointer;
+      color: var(--muted);
     }
-    .back-btn.show { display: inline-flex; align-items: center; gap: 4px; }
 
-    .launcher { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
-    .launcher.hidden { display: none; }
-
-    .hero-head { text-align: center; padding: 4px 6px 2px; }
-    .hero-title { margin: 0; font-size: 1.45rem; font-weight: 700; color: var(--j-ink); }
-    .hero-sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--j-muted); }
-
-    .date-strip {
-      background: var(--j-card);
-      border: 1px solid var(--j-line);
-      border-radius: 16px;
-      padding: 9px 12px;
+    .actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .date-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: var(--j-ok-bg);
-      color: var(--j-ok);
-      margin-right: 6px;
-    }
-    .date-pill.archive { background: #fef3c7; color: #92400e; }
-
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px 10px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .tile {
-      background: transparent;
+    .btn {
       border: none;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      cursor: pointer;
+      border-radius: 10px;
+      padding: 8px 12px;
       font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .tile-box {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 22px;
-      background: var(--j-tile-bg);
-      border: 1px solid var(--j-line);
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+
+    .date-bar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.1rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-    .tile:active .tile-box { transform: scale(0.95); }
-    .tile-name { margin-top: 7px; font-size: 0.94rem; font-weight: 700; color: var(--j-ink); line-height: 1.25; }
-    .tile-sub { margin-top: 2px; font-size: 0.74rem; color: var(--j-muted); line-height: 1.25; }
-
-    .view-panel { display: none; padding: 12px; flex-direction: column; gap: 12px; }
-    .view-panel.active { display: flex; }
-
-    .card { background: var(--j-card); border: 1px solid var(--j-line); border-radius: 18px; padding: 12px; }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .card-title { font-size: 1rem; font-weight: 700; color: var(--j-accent); }
-
-    .mood-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .mood-pill { border: 1px solid var(--j-line); background: var(--j-tile-bg); border-radius: 99px; padding: 3px 10px; font-family: inherit; cursor: pointer; }
-    .mood-pill.active { background: var(--j-accent); border-color: var(--j-accent); color: #fff; }
-
-    .note-area { width: 100%; min-height: 145px; border: 1px solid var(--j-line); border-radius: 14px; padding: 10px; background: var(--j-paper); font-family: inherit; font-size: 0.98rem; line-height: 1.7; resize: vertical; outline: none; }
-
-    .list-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-radius: 13px; background: var(--j-paper); border: 1px solid var(--j-line); margin-bottom: 8px; }
-    .list-item.done { background: var(--j-ok-bg); border-color: #b8dfc9; }
-    .item-main { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
-    .check-btn { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--j-accent); background: #fff; color: #fff; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-    .list-item.done .check-btn { background: var(--j-ok); border-color: var(--j-ok); }
-    .item-title { font-weight: 700; font-size: 0.94rem; }
-    .list-item.done .item-title { text-decoration: line-through; color: var(--j-muted); }
-    .del-btn { border: none; background: transparent; color: var(--j-danger); font-size: 1.25rem; cursor: pointer; }
-
-    .composer-row { display: flex; gap: 8px; background: var(--j-paper); border: 1px solid var(--j-line); border-radius: 14px; padding: 6px; }
-    .composer-row input { flex: 1; border: none; background: transparent; font-family: inherit; font-size: 0.94rem; padding: 4px 8px; outline: none; }
-    .add-btn { border: none; background: var(--j-accent); color: #fff; border-radius: 11px; padding: 0 13px; font-family: inherit; font-weight: 700; font-size: 0.86rem; cursor: pointer; white-space: nowrap; }
-
-    .exp-date-bar {
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: var(--j-paper);
-      border: 1px solid var(--j-line);
-      border-radius: 12px;
-      padding: 7px 10px;
-      margin-bottom: 8px;
     }
-    .exp-date-input {
-      border: 1px solid var(--j-line);
+
+    .date-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .date-input {
+      border: 1px solid var(--line);
       border-radius: 9px;
-      padding: 5px 8px;
-      background: #fff;
-      color: var(--j-ink);
+      padding: 6px 10px;
+      background: #fcfbf8;
+      color: var(--ink);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
-    .exp-form-grid { display: grid; grid-template-columns: 1.4fr 0.8fr 0.9fr auto; gap: 6px; }
-    .exp-input, .exp-select { border: 1px solid var(--j-line); border-radius: 11px; padding: 7px 8px; background: var(--j-paper); font-family: inherit; font-size: 0.88rem; min-width: 0; outline: none; }
-    .exp-summary-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.8rem; font-weight: 700; }
-    .exp-chip { background: var(--j-tile-bg); border-radius: 99px; padding: 3px 9px; color: var(--j-accent); }
-    .exp-chip.warn { background: #fef3c7; color: #92400e; }
-    .exp-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--j-line); border-radius: 13px; background: #fff; margin-top: 8px; }
-    .exp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 390px; }
-    .exp-table th, .exp-table td { border-bottom: 1px solid var(--j-line); padding: 8px 6px; text-align: center; }
-    .exp-table th { background: var(--j-tile-bg); color: var(--j-accent); font-weight: 700; }
-    .exp-table tr.posted td { background: var(--j-ok-bg); }
-    .exp-mini-btn { border: 1px solid var(--j-line); background: #fff; border-radius: 7px; padding: 2px 7px; font-family: inherit; font-weight: 700; cursor: pointer; }
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); }
 
-    .progress-bar { width: 100%; height: 9px; background: var(--j-line); border-radius: 99px; overflow: hidden; margin-top: 6px; }
-    .progress-fill { height: 100%; width: 0%; background: var(--j-ok); transition: width 0.25s ease; }
-    .closing-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .closing-sec-btn { border: none; border-radius: 12px; padding: 9px 10px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-    .closing-sec-btn.primary { background: var(--j-accent); color: #fff; }
-    .closing-sec-btn.soft { background: var(--j-tile-bg); color: var(--j-ink); }
-    .close-item { background: var(--j-card); border: 1px solid var(--j-line); border-radius: 15px; overflow: hidden; }
-    .close-item.done { border-color: #9dd4b8; background: #f5fbf8; }
-    .close-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; cursor: pointer; }
-    .close-title-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
-    .close-num { min-width: 26px; height: 26px; border-radius: 9px; background: var(--j-tile-bg); color: var(--j-accent); font-weight: 700; display: flex; align-items: center; justify-content: center; }
-    .close-stamp { font-size: 0.75rem; color: var(--j-ok); font-weight: 700; }
-    .close-body { display: none; padding: 0 12px 12px; border-top: 1px dashed var(--j-line); flex-direction: column; gap: 8px; }
-    .close-item.open .close-body { display: flex; }
-    .close-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .close-field { width: 100%; border: 1px solid var(--j-line); border-radius: 11px; padding: 8px 10px; background: var(--j-paper); font-family: inherit; font-size: 0.9rem; outline: none; }
-    .close-field-ta { min-height: 76px; resize: vertical; }
-    .receipt-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .receipt-thumb-box { position: relative; border-radius: 11px; overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--j-line); }
-    .receipt-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .receipt-del { position: absolute; top: 4px; left: 4px; border: none; background: rgba(0,0,0,0.65); color: #fff; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; }
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+      gap: 8px;
+    }
 
-    .search-input { width: 100%; border: 1px solid var(--j-line); border-radius: 14px; padding: 9px 12px; background: var(--j-card); font-family: inherit; font-size: 0.95rem; outline: none; }
-    .log-row { background: var(--j-card); border: 1px solid var(--j-line); border-radius: 15px; padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
-    .log-date { font-weight: 700; color: var(--j-accent); font-size: 0.94rem; }
-    .log-snippet { font-size: 0.84rem; color: var(--j-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .log-pill { background: var(--j-tile-bg); color: var(--j-accent); font-size: 0.78rem; font-weight: 700; padding: 4px 9px; border-radius: 99px; }
-    .log-pill.done { background: var(--j-ok-bg); color: var(--j-ok); }
-    .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .cal-nav { border: 1px solid var(--j-line); background: var(--j-tile-bg); border-radius: 10px; width: 34px; height: 34px; cursor: pointer; }
-    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
-    .cal-weekdays div { font-size: 0.8rem; color: var(--j-muted); font-weight: 700; }
-    .cal-day { height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; background: var(--j-tile-bg); position: relative; cursor: pointer; }
-    .cal-day.empty { background: transparent; cursor: default; }
-    .cal-day.is-today { border: 2px solid var(--j-accent); }
-    .cal-day.is-selected { background: var(--j-accent); color: #fff; }
-    .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--j-ok); position: absolute; bottom: 4px; }
-    .backup-stack { display: flex; flex-direction: column; gap: 8px; }
+    @media (max-width: 720px) {
+      .form-card {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-card .btn-add {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .inp {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #fcfbf8;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      width: 100%;
+    }
+    .inp:focus { border-color: var(--accent); background: #fff; }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      text-align: center;
+      outline: none;
+      padding: 2px;
+    }
+    td input:focus {
+      background: #f3f7f5;
+      border-radius: 6px;
+    }
+
+    tfoot td {
+      background: #f7f5f0;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <div id="backupAlert" class="backup-alert" role="alert" aria-live="assertive">
-    <div class="alert-icon">!</div>
-    <div class="alert-body">
-      <div class="alert-title">يومي • تذكير</div>
-      <div class="alert-msg">اعمل نسخ احتياطي</div>
-    </div>
-    <button id="alertBackupBtn" class="alert-btn">نسخ احتياطي</button>
-    <button id="alertDismissBtn" class="alert-close">×</button>
-  </div>
-
-  <div class="app">
-    <div id="updateBanner" class="update-banner" role="status" aria-live="polite">
-      <span>🔔 يوجد تحديث جديد لـ «يومي»</span>
-      <button id="applyUpdateBtn" class="update-btn">تحديث الآن</button>
+  <div class="wrap">
+    <div class="header-card">
+      <div>
+        <h1 class="title">الخوارج</h1>
+        <div class="sub">تسجيل يومي لبند الخوارج — تعديل مباشر وحفظ تلقائي</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="copyExcelBtn">📋 نسخ للإكسيل</button>
+        <button class="btn btn-soft" id="exportCsvBtn">📥 تصدير CSV</button>
+        <button class="btn btn-danger" id="clearDayBtn">🗑️ تفريغ اليوم</button>
+      </div>
     </div>
 
-    <header class="top-bar">
-      <div class="brand" id="topTitle">يومي</div>
-      <div class="top-right">
-        <span id="saveStatus" class="save-badge">نسخ احتياطي: جاهز</span>
-        <button id="backToGridBtn" class="back-btn" type="button">→ الرئيسية</button>
+    <div class="date-bar">
+      <strong style="color: var(--accent);">تاريخ اليومية:</strong>
+      <div class="date-controls">
+        <input type="date" id="datePicker" class="date-input" />
+        <button class="btn btn-soft" id="todayBtn">اليوم</button>
       </div>
-      <input type="file" id="jsonFileInput" accept="application/json,.json" hidden />
-    </header>
+    </div>
 
-    <main id="launcherView" class="launcher">
-      <div class="hero-head">
-        <h1 class="hero-title">أقسام يومي</h1>
-        <p class="hero-sub">افتح القسم اللي محتاجه، وكل حاجة محفوظة بتاريخ اليوم</p>
+    <div class="summary-bar">
+      <div class="stat-box">
+        <div class="stat-val" id="totalAmount">0</div>
+        <div class="stat-lbl">إجمالي قيمة المنصرف</div>
       </div>
-
-      <div class="date-strip">
-        <div>
-          <strong id="gridDateLabel" style="color:var(--j-accent);">اليوم</strong>
-          <span id="gridDatePill" class="date-pill">اليوم الفعلي</span>
-        </div>
-        <button id="gridJumpTodayBtn" class="add-btn" style="padding:5px 10px; font-size:0.8rem;">اليوم الفعلي</button>
+      <div class="stat-box">
+        <div class="stat-val" id="totalRows">0</div>
+        <div class="stat-lbl">عدد البنود</div>
       </div>
+    </div>
 
-      <div class="app-grid">
-        <button class="tile" data-open="today">
-          <div class="tile-box">📓</div>
-          <div class="tile-name">دفتر اليوم</div>
-          <div class="tile-sub" id="tileTasksSub">مهامك ومزاجك</div>
-        </button>
+    <div class="form-card">
+      <input type="text" id="inBayan" class="inp" placeholder="البيان (اسم أو أوردر)" />
+      <input type="number" id="inAmount" class="inp" placeholder="قيمة المنصرف" inputmode="decimal" />
+      <input type="text" id="inType" class="inp" placeholder="نوع الصرف" />
+      <input type="text" id="inItem" class="inp" placeholder="اسم الصنف" />
+      <input type="text" id="inNotes" class="inp" placeholder="ملاحظات / الوحدة" />
+      <button class="btn btn-primary btn-add" id="addRowBtn">+ إضافة</button>
+    </div>
 
-        <button class="tile" data-open="closing">
-          <div class="tile-box">💼</div>
-          <div class="tile-name">تقفيل اليوم</div>
-          <div class="tile-sub" id="tileClosingSub">0/14 بند</div>
-        </button>
-
-        <button class="tile" data-open="expenses">
-          <div class="tile-box">👛</div>
-          <div class="tile-name">مصاريفك</div>
-          <div class="tile-sub" id="tileExpSub">صرف وجدول</div>
-        </button>
-
-        <button class="tile" data-open="logs">
-          <div class="tile-box">🗂️</div>
-          <div class="tile-name">سجلاتك</div>
-          <div class="tile-sub" id="tileLogsSub">أيام ومذكرات</div>
-        </button>
-
-        <button class="tile" data-open="calendar">
-          <div class="tile-box">🎯</div>
-          <div class="tile-name">التقويم</div>
-          <div class="tile-sub">شهر وأيام</div>
-        </button>
-
-        <button class="tile" data-open="backup">
-          <div class="tile-box">☁️</div>
-          <div class="tile-name">النسخ والسحابة</div>
-          <div class="tile-sub">JSON وFirebase</div>
-        </button>
-      </div>
-    </main>
-
-    <section id="view-today" class="view-panel">
-      <div class="card">
-        <div class="card-head">
-          <strong class="card-title">مزاج اليوم</strong>
-          <div class="mood-pills">
-            <button class="mood-pill" data-mood="مبسوط">😊</button>
-            <button class="mood-pill" data-mood="تمام">🙂</button>
-            <button class="mood-pill" data-mood="مضغوط">😅</button>
-            <button class="mood-pill" data-mood="تعبان">😴</button>
-          </div>
-        </div>
-        <textarea id="dayNoteInput" class="note-area" placeholder="اكتب ملخص الشيفت أو ملاحظاتك اليومية..."></textarea>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><strong class="card-title">مهام اليوم</strong></div>
-        <div id="dayTasksList"></div>
-        <div class="composer-row">
-          <input type="text" id="newTaskInput" placeholder="أضف مهمة لليوم..." />
-          <button class="add-btn" id="addTaskBtn">إضافة</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-closing" class="view-panel">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; font-weight:700;">
-          <span>تقفيل (<span id="closingDateBadge"></span>)</span>
-          <span id="closingProgressText">0/14 (0%)</span>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="closingProgressFill"></div></div>
-        <div class="closing-actions-row">
-          <button type="button" class="closing-sec-btn primary" id="copyClosingReportBtn">📋 نسخ تقرير التقفيل</button>
-          <button type="button" class="closing-sec-btn soft" id="resetClosingDayBtn">↺ تصفير اليوم</button>
-        </div>
-      </div>
-      <input type="file" id="visaReceiptsInput" accept="image/*" capture="environment" multiple hidden />
-      <div id="closingItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
-    </section>
-
-    <section id="view-expenses" class="view-panel">
-      <div class="card">
-        <div class="card-head">
-          <strong class="card-title">مصاريف اليوم</strong>
-          <button type="button" id="pushExpensesToClosingBtn" class="add-btn" style="padding:4px 10px; font-size:0.8rem;">ترحيل لبند 13</button>
-        </div>
-        <div class="exp-date-bar">
-          <label for="expDatePicker" style="font-size:0.88rem; font-weight:700; color:var(--j-accent);">تاريخ المصروف:</label>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <input type="date" id="expDatePicker" class="exp-date-input" />
-            <button type="button" id="expTodayBtn" class="exp-mini-btn">اليوم</button>
-          </div>
-        </div>
-        <div class="exp-form-grid">
-          <input type="text" id="expTitleInput" class="exp-input" placeholder="البيان" />
-          <input type="number" id="expAmountInput" class="exp-input" placeholder="المبلغ" inputmode="decimal" />
-          <select id="expTypeInput" class="exp-select">
-            <option value="نقدي">نقدي</option>
-            <option value="سلفة">سلفة</option>
-            <option value="إنستا">إنستا</option>
-            <option value="فيزا">فيزا</option>
-          </select>
-          <button type="button" id="addExpenseBtn" class="add-btn">+</button>
-        </div>
-        <div class="exp-summary-bar">
-          <span class="exp-chip" id="expTotalChip">الإجمالي: 0</span>
-          <span class="exp-chip warn" id="expPendingChip">لم يُنزّل: 0</span>
-        </div>
-        <div class="exp-table-wrap">
-          <table class="exp-table">
-            <thead>
-              <tr><th>البيان</th><th>المبلغ</th><th>النوع</th><th>الوقت</th><th>نزل</th><th>حذف</th></tr>
-            </thead>
-            <tbody id="expensesTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-logs" class="view-panel">
-      <input type="text" id="logSearchInput" class="search-input" placeholder="ابحث بالتاريخ أو بنص المذكرة..." />
-      <div id="logsList" style="display:flex; flex-direction:column; gap:8px;"></div>
-    </section>
-
-    <section id="view-calendar" class="view-panel">
-      <div class="card">
-        <div class="cal-header">
-          <button class="cal-nav" id="prevMonth">‹</button>
-          <strong id="calMonthLabel"></strong>
-          <button class="cal-nav" id="nextMonth">›</button>
-        </div>
-        <div class="cal-weekdays"><div>سبت</div><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div></div>
-        <div class="cal-grid" id="calGrid"></div>
-      </div>
-    </section>
-
-    <section id="view-backup" class="view-panel">
-      <div class="card backup-stack">
-        <strong class="card-title">النسخ الاحتياطي والمزامنة</strong>
-        <button class="closing-sec-btn primary" id="exportJsonBtn">💾 تصدير نسخة JSON</button>
-        <button class="closing-sec-btn soft" id="importJsonBtn">📂 استرجاع ملف JSON</button>
-        <button class="closing-sec-btn primary" id="cloudBackupBtn">☁️ حفظ سحابي (Firebase)</button>
-        <button class="closing-sec-btn soft" id="cloudRestoreBtn">⬇️ استرجاع سحابي</button>
-        <button class="closing-sec-btn soft" id="checkUpdateBtn">🔄 فحص تحديث التطبيق</button>
-      </div>
-    </section>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>م</th>
+            <th>البيان</th>
+            <th>قيمة المنصرف</th>
+            <th>نوع الصرف</th>
+            <th>اسم الصنف</th>
+            <th>ملاحظات</th>
+            <th>الوحدة</th>
+            <th>حذف</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">الإجمالي</td>
+            <td id="footTotal">0</td>
+            <td colspan="5"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "yawmi_app_data_v1";
-    const CLOSING_STEPS = [
-      { id: "visa", title: "إغلاق الفيزا وتصوير ريسيتات الفيزا", type: "visa" },
-      { id: "sales", title: "مبيعات اليوم", type: "sales" },
-      { id: "daily_cash", title: "اليومية والسلف والمصروفات", type: "fields", labels: ["اليومية", "السلف", "المصروفات"] },
-      { id: "talabat_sales", title: "مبيعات طلبات", type: "fields", labels: ["إجمالي طلبات", "عدد الطلبات"] },
-      { id: "talabat_compare", title: "مقارنة طلبات", type: "fields", labels: ["اليوم", "الأسبوع الماضي"] },
-      { id: "instapay", title: "تحويلات إنستا", type: "fields", labels: ["إجمالي التحويلات", "عدد العمليات"] },
-      { id: "apps_credit", title: "مبيعات الأبلكيشن والآجل", type: "fields", labels: ["الأبلكيشن", "الآجل"] },
-      { id: "meals", title: "الوجبات", type: "fields", labels: ["عدد الوجبات", "ملاحظات الوجبات"] },
-      { id: "discount", title: "تقرير الخصم اليومي", type: "fields", labels: ["إجمالي الخصومات", "السبب / الملاحظات"] },
-      { id: "dough_waste", title: "إهلاك العجين", type: "fields", labels: ["الكمية المهدرة", "ملاحظات العجين"] },
-      { id: "voids_returns", title: "تقرير اللواغي والمرتجع", type: "fields", labels: ["اللواغي", "المرتجع"] },
-      { id: "hourly_sales", title: "مبيعات بالساعة", type: "note", placeholder: "ملخص المبيعات حسب الساعات..." },
-      { id: "expenses_post", title: "إنزال المصاريف", type: "fields", labels: ["المبلغ المنزل", "رقم الإذن / البيان"] },
-      { id: "close_report", title: "تقرير الغلق", type: "fields", labels: ["صافي الغلق", "ملاحظات التسليم"] }
-    ];
+    const STORAGE_KEY = "yawmi_khawareg_v1";
 
-    function formatDateKey(date) {
-      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-    }
-    function getLiveTodayKey() { return formatDateKey(new Date()); }
-    function formatTimeStamp(date = new Date()) {
-      const y = date.getFullYear(), m = String(date.getMonth()+1).padStart(2,"0"), d = String(date.getDate()).padStart(2,"0");
-      const hh = String(date.getHours()).padStart(2,"0"), mm = String(date.getMinutes()).padStart(2,"0");
-      return { fileStamp: `${y}-${m}-${d}-${hh}-${mm}`, uiStamp: `${y}-${m}-${d} • ${hh}:${mm}` };
+    function getLiveTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    let liveTodayKey = getLiveTodayKey();
-    let state = { selectedDate: liveTodayKey, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), days: {}, lastBackupAt: "", lastBackupLabel: "" };
-    let currentView = "grid";
+    let currentDate = getLiveTodayKey();
+    let allDays = {};
 
-    function loadState() {
+    function loadAll() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) { const p = JSON.parse(raw); state = { ...state, ...p, days: p.days || {} }; }
-      } catch (e) {}
+        if (raw) allDays = JSON.parse(raw) || {};
+      } catch (e) {
+        allDays = {};
+      }
     }
 
-    function syncToLiveToday(force = false) {
-      liveTodayKey = getLiveTodayKey();
-      if (force || !state.selectedDate) state.selectedDate = liveTodayKey;
-      const d = new Date(`${state.selectedDate}T12:00:00`);
-      if (!Number.isNaN(d.getTime())) { state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); }
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allDays));
     }
 
-    function getDayData(key) {
-      if (!state.days[key]) state.days[key] = { note: "", mood: "", tasks: [], expenses: [], recurringDone: {}, closing: { items: {} } };
-      if (!Array.isArray(state.days[key].expenses)) state.days[key].expenses = [];
-      if (!state.days[key].recurringDone) state.days[key].recurringDone = {};
-      if (!state.days[key].closing) state.days[key].closing = { items: {} };
-      if (!state.days[key].closing.items) state.days[key].closing.items = {};
-      return state.days[key];
+    function getRows() {
+      if (!Array.isArray(allDays[currentDate])) allDays[currentDate] = [];
+      return allDays[currentDate];
     }
 
-    function getClosingStepState(day, id) {
-      if (!day.closing.items[id]) day.closing.items[id] = { done: false, doneAt: "", open: id === "visa", values: {}, receipts: [] };
-      return day.closing.items[id];
+    function calcTotals() {
+      const rows = getRows();
+      const total = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      document.getElementById("totalAmount").textContent = total.toLocaleString("en-US");
+      document.getElementById("footTotal").textContent = total.toLocaleString("en-US");
+      document.getElementById("totalRows").textContent = rows.length;
     }
 
-    function refreshStatus(prefix = "نسخ احتياطي") {
-      document.getElementById("saveStatus").textContent = state.lastBackupLabel ? `${prefix}: ${state.lastBackupLabel}` : `${prefix}: جاهز`;
-    }
-
-    let backupAlertTimer = null, hasUnsavedReminder = false;
-    function armBackupAlert() {
-      hasUnsavedReminder = true;
-      clearTimeout(backupAlertTimer);
-      backupAlertTimer = setTimeout(() => { if (hasUnsavedReminder) document.getElementById("backupAlert").classList.add("show"); }, 60 * 1000);
-    }
-    function clearBackupAlert() { hasUnsavedReminder = false; clearTimeout(backupAlertTimer); document.getElementById("backupAlert").classList.remove("show"); }
-
-    let cloudTimer = null;
-    function saveState() {
-      const stamp = formatTimeStamp(new Date());
-      state.lastBackupAt = new Date().toISOString();
-      state.lastBackupLabel = stamp.uiStamp;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      refreshStatus("محلي");
-      armBackupAlert();
-      clearTimeout(cloudTimer);
-      cloudTimer = setTimeout(async () => {
-        if (typeof window.backupYawmiToCloud === "function") { try { await window.backupYawmiToCloud(); refreshStatus("سحابة"); } catch (e) {} }
-      }, 1200);
-    }
-
-    const VIEW_TITLES = { grid: "يومي", today: "دفتر اليوم", closing: "تقفيل اليوم", expenses: "مصاريفك", logs: "سجلاتك", calendar: "التقويم", backup: "النسخ والسحابة" };
-
-    function openView(name) {
-      currentView = name;
-      const isGrid = name === "grid";
-      document.getElementById("launcherView").classList.toggle("hidden", !isGrid);
-      document.getElementById("backToGridBtn").classList.toggle("show", !isGrid);
-      document.getElementById("topTitle").textContent = VIEW_TITLES[name] || "يومي";
-      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
-      if (!isGrid) document.getElementById(`view-${name}`).classList.add("active");
-      if (isGrid) renderGrid();
-      if (name === "today") renderToday();
-      if (name === "closing") renderClosing();
-      if (name === "expenses") renderExpenses();
-      if (name === "logs") renderLogs();
-      if (name === "calendar") renderCalendar();
-    }
-
-    document.querySelectorAll(".tile[data-open]").forEach(t => t.addEventListener("click", () => openView(t.dataset.open)));
-    document.getElementById("backToGridBtn").addEventListener("click", () => openView("grid"));
-    document.getElementById("gridJumpTodayBtn").addEventListener("click", () => { syncToLiveToday(true); renderGrid(); });
-
-    function renderGrid() {
-      const todayNow = getLiveTodayKey();
-      const isActual = state.selectedDate === todayNow;
-      document.getElementById("gridDateLabel").textContent = isActual ? `اليوم • ${todayNow}` : state.selectedDate;
-      const pill = document.getElementById("gridDatePill");
-      pill.textContent = isActual ? "اليوم الفعلي" : "أرشيف";
-      pill.classList.toggle("archive", !isActual);
-
-      const d = getDayData(state.selectedDate);
-      const tasksDone = (d.tasks || []).filter(t => t.done).length;
-      const closingDone = CLOSING_STEPS.filter(s => getClosingStepState(d, s.id).done).length;
-      const expTotal = (d.expenses || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
-
-      document.getElementById("tileTasksSub").textContent = `${tasksDone}/${(d.tasks || []).length} مهام`;
-      document.getElementById("tileClosingSub").textContent = `${closingDone}/14 بند`;
-      document.getElementById("tileExpSub").textContent = `${expTotal} ج`;
-      document.getElementById("tileLogsSub").textContent = `${Object.keys(state.days || {}).length} أيام`;
-    }
-
-    function renderToday() {
-      const d = getDayData(state.selectedDate);
-      document.querySelectorAll(".mood-pill").forEach(b => b.classList.toggle("active", b.dataset.mood === d.mood));
-      document.getElementById("dayNoteInput").value = d.note || "";
-      const list = document.getElementById("dayTasksList");
-      list.innerHTML = "";
-      (d.tasks || []).forEach(task => {
-        const row = document.createElement("div");
-        row.className = `list-item ${task.done ? "done" : ""}`;
-        row.innerHTML = `<div class="item-main"><button class="check-btn">${task.done ? "✓" : ""}</button><span class="item-title"></span></div><button class="del-btn">×</button>`;
-        row.querySelector(".item-title").textContent = task.title;
-        row.querySelector(".check-btn").addEventListener("click", () => { task.done = !task.done; saveState(); renderToday(); });
-        row.querySelector(".del-btn").addEventListener("click", () => { d.tasks = d.tasks.filter(t => t.id !== task.id); saveState(); renderToday(); });
-        list.appendChild(row);
-      });
-    }
-
-    document.querySelectorAll(".mood-pill").forEach(b => b.addEventListener("click", () => { getDayData(state.selectedDate).mood = b.dataset.mood; saveState(); renderToday(); }));
-    let noteTimer = null;
-    document.getElementById("dayNoteInput").addEventListener("input", e => { getDayData(state.selectedDate).note = e.target.value; clearTimeout(noteTimer); noteTimer = setTimeout(saveState, 400); });
-    document.getElementById("addTaskBtn").addEventListener("click", () => {
-      const inp = document.getElementById("newTaskInput");
-      const title = inp.value.trim();
-      if (!title) return;
-      getDayData(state.selectedDate).tasks.push({ id: "t_" + Date.now(), title, done: false });
-      inp.value = ""; saveState(); renderToday();
-    });
-
-    const expDatePicker = document.getElementById("expDatePicker");
-    expDatePicker.addEventListener("change", (e) => {
-      if (!e.target.value) return;
-      state.selectedDate = e.target.value;
-      const d = new Date(`${state.selectedDate}T12:00:00`);
-      if (!Number.isNaN(d.getTime())) { state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); }
-      renderExpenses();
-      renderGrid();
-    });
-    document.getElementById("expTodayBtn").addEventListener("click", () => {
-      syncToLiveToday(true);
-      renderExpenses();
-      renderGrid();
-    });
-
-    function renderExpenses() {
-      expDatePicker.value = state.selectedDate;
-      const day = getDayData(state.selectedDate);
-      const list = day.expenses || [];
-      const tbody = document.getElementById("expensesTableBody");
+    function render() {
+      document.getElementById("datePicker").value = currentDate;
+      const rows = getRows();
+      const tbody = document.getElementById("tableBody");
       tbody.innerHTML = "";
-      let total = 0, pending = 0;
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--j-muted); padding:12px;">لا توجد مصاريف مسجلة في هذا التاريخ.</td></tr>';
-      } else {
-        list.forEach((item, idx) => {
-          const amt = Number(item.amount) || 0;
-          total += amt; if (!item.posted) pending += amt;
-          const tr = document.createElement("tr");
-          if (item.posted) tr.className = "posted";
-          tr.innerHTML = `<td style="font-weight:700;"></td><td>${amt}</td><td>${item.type || "نقدي"}</td><td style="font-size:0.8rem;">${item.time || "--:--"}</td><td><button class="exp-mini-btn">${item.posted ? "✓" : "لا"}</button></td><td><button class="del-btn">×</button></td>`;
-          tr.children[0].textContent = item.title;
-          tr.querySelector(".exp-mini-btn").addEventListener("click", () => { item.posted = !item.posted; saveState(); renderExpenses(); });
-          tr.querySelector(".del-btn").addEventListener("click", () => { list.splice(idx, 1); saveState(); renderExpenses(); });
-          tbody.appendChild(tr);
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted); padding:16px;">لا توجد خوارج مسجلة ليوم ${currentDate} بعد.</td></tr>`;
+        calcTotals();
+        return;
+      }
+
+      rows.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><input type="text" data-k="bayan" /></td>
+          <td><input type="number" data-k="amount" inputmode="decimal" /></td>
+          <td><input type="text" data-k="type" /></td>
+          <td><input type="text" data-k="item" /></td>
+          <td><input type="text" data-k="notes" /></td>
+          <td><input type="text" data-k="unit" /></td>
+          <td><button class="del-btn" title="حذف">×</button></td>
+        `;
+
+        tr.querySelectorAll("input").forEach(inp => {
+          const k = inp.dataset.k;
+          inp.value = r[k] ?? "";
+          inp.addEventListener("input", () => {
+            r[k] = k === "amount" ? (parseFloat(inp.value) || 0) : inp.value;
+            saveAll();
+            calcTotals();
+          });
         });
-      }
-      document.getElementById("expTotalChip").textContent = `الإجمالي: ${total}`;
-      document.getElementById("expPendingChip").textContent = `لم يُنزّل: ${pending}`;
-    }
 
-    document.getElementById("addExpenseBtn").addEventListener("click", () => {
-      const t = document.getElementById("expTitleInput"), a = document.getElementById("expAmountInput"), ty = document.getElementById("expTypeInput");
-      const title = t.value.trim(), amount = parseFloat(a.value);
-      if (!title || Number.isNaN(amount) || amount <= 0) return;
-      const now = new Date();
-      getDayData(state.selectedDate).expenses.push({ id: "e_" + Date.now(), title, amount, type: ty.value, time: `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`, posted: false });
-      t.value = ""; a.value = ""; saveState(); renderExpenses();
-    });
-
-    document.getElementById("pushExpensesToClosingBtn").addEventListener("click", () => {
-      const day = getDayData(state.selectedDate);
-      const list = day.expenses || [];
-      const total = list.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const pending = list.filter(x => !x.posted).reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const st = getClosingStepState(day, "expenses_post");
-      st.values.f_0 = String(total);
-      st.values.f_1 = `متبقي: ${pending}`;
-      saveState(); alert(`تم ترحيل مصاريف ${state.selectedDate} للبند 13 ✓`);
-    });
-
-    let activeVisaStepId = "visa";
-    const visaInput = document.getElementById("visaReceiptsInput");
-    visaInput.addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      const st = getClosingStepState(getDayData(state.selectedDate), activeVisaStepId);
-      for (const file of files) {
-        const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
-        if (typeof url === "string") st.receipts.push(url);
-      }
-      saveState(); renderClosing(); e.target.value = "";
-    });
-
-    function renderClosing() {
-      const day = getDayData(state.selectedDate);
-      document.getElementById("closingDateBadge").textContent = state.selectedDate;
-      const list = document.getElementById("closingItemsList");
-      list.innerHTML = "";
-      let doneCount = 0;
-      CLOSING_STEPS.forEach((step, idx) => {
-        const st = getClosingStepState(day, step.id);
-        if (st.done) doneCount++;
-        const card = document.createElement("div");
-        card.className = `close-item ${st.done ? "done" : ""} ${st.open ? "open" : ""}`;
-        const head = document.createElement("div");
-        head.className = "close-head";
-        head.innerHTML = `<div class="close-title-wrap"><span class="close-num">${idx+1}</span><div style="min-width:0;"><div style="font-weight:700;">${step.title}</div>${st.done ? `<div class="close-stamp">✓ تم: ${st.doneAt || state.selectedDate}</div>` : ""}</div></div><button type="button" class="check-btn">${st.done ? "✓" : ""}</button>`;
-        head.querySelector(".check-btn").addEventListener("click", e => {
-          e.stopPropagation();
-          st.done = !st.done;
-          if (st.done) { const s = formatTimeStamp(new Date()).uiStamp; st.doneAt = s; day.recurringDone[step.id] = s; }
-          else { st.doneAt = ""; delete day.recurringDone[step.id]; }
-          saveState(); renderClosing();
+        tr.querySelector(".del-btn").addEventListener("click", () => {
+          rows.splice(idx, 1);
+          saveAll();
+          render();
         });
-        head.addEventListener("click", () => { st.open = !st.open; card.classList.toggle("open", st.open); });
 
-        const body = document.createElement("div");
-        body.className = "close-body";
-        if (step.type === "visa") {
-          const b = document.createElement("button"); b.type = "button"; b.className = "closing-sec-btn primary"; b.textContent = "📷 تصوير / إضافة ريسيتات الفيزا";
-          b.addEventListener("click", () => { activeVisaStepId = step.id; visaInput.click(); });
-          body.appendChild(b);
-          const g = document.createElement("div"); g.className = "receipt-thumbs";
-          (st.receipts || []).forEach((src, i) => {
-            const box = document.createElement("div"); box.className = "receipt-thumb-box";
-            box.innerHTML = `<img src="${src}" /><button class="receipt-del">×</button>`;
-            box.querySelector(".receipt-del").addEventListener("click", () => { st.receipts.splice(i, 1); saveState(); renderClosing(); });
-            g.appendChild(box);
-          });
-          body.appendChild(g);
-          const ta = document.createElement("textarea"); ta.className = "close-field close-field-ta"; ta.placeholder = "ملاحظات الفيزا..."; ta.value = st.values.note || "";
-          ta.addEventListener("input", e => { st.values.note = e.target.value; saveState(); });
-          body.appendChild(ta);
-        } else if (step.type === "sales") {
-          const g = document.createElement("div"); g.className = "close-grid-2";
-          [["cobra_total","كوبرا إجمالي"],["cobra_detail","كوبرا تفصيلي"],["delivery_field","الدليفيلد"],["week_compare","مقارنة الأسبوع الماضي"]].forEach(([k,ph]) => {
-            const inp = document.createElement("input"); inp.className = "close-field"; inp.placeholder = ph; inp.value = st.values[k] || "";
-            inp.addEventListener("input", e => { st.values[k] = e.target.value; saveState(); }); g.appendChild(inp);
-          });
-          body.appendChild(g);
-        } else if (step.type === "fields") {
-          const g = document.createElement("div"); g.className = "close-grid-2";
-          (step.labels || []).forEach((lbl, i) => {
-            const k = `f_${i}`, inp = document.createElement("input"); inp.className = "close-field"; inp.placeholder = lbl; inp.value = st.values[k] || "";
-            inp.addEventListener("input", e => { st.values[k] = e.target.value; saveState(); }); g.appendChild(inp);
-          });
-          body.appendChild(g);
-        } else {
-          const ta = document.createElement("textarea"); ta.className = "close-field close-field-ta"; ta.placeholder = step.placeholder || ""; ta.value = st.values.note || "";
-          ta.addEventListener("input", e => { st.values.note = e.target.value; saveState(); }); body.appendChild(ta);
-        }
-        card.appendChild(head); card.appendChild(body); list.appendChild(card);
+        tbody.appendChild(tr);
       });
-      const pct = Math.round((doneCount / CLOSING_STEPS.length) * 100);
-      document.getElementById("closingProgressText").textContent = `${doneCount}/${CLOSING_STEPS.length} (${pct}%)`;
-      document.getElementById("closingProgressFill").style.width = `${pct}%`;
+
+      calcTotals();
     }
 
-    document.getElementById("copyClosingReportBtn").addEventListener("click", async () => {
-      const day = getDayData(state.selectedDate);
-      const lines = [`تقفيل يوم ${state.selectedDate}:`];
-      CLOSING_STEPS.forEach((step, i) => {
-        const st = getClosingStepState(day, step.id);
-        const vals = Object.values(st.values || {}).filter(Boolean).join(" | ");
-        lines.push(`${i+1}- ${step.title} — ${st.done ? `تم (${st.doneAt || state.selectedDate})` : "لم يتم"}${vals ? " : " + vals : ""}`);
-      });
-      try { await navigator.clipboard.writeText(lines.join("\n")); alert("تم نسخ التقرير ✓"); } catch (e) { alert(lines.join("\n")); }
+    document.getElementById("datePicker").addEventListener("change", (e) => {
+      if (!e.target.value) return;
+      currentDate = e.target.value;
+      render();
     });
 
-    document.getElementById("resetClosingDayBtn").addEventListener("click", () => {
-      if (!confirm("تصفير تقفيل اليوم؟")) return;
-      const day = getDayData(state.selectedDate); day.closing = { items: {} }; day.recurringDone = {};
-      saveState(); renderClosing();
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      currentDate = getLiveTodayKey();
+      render();
     });
 
-    function renderLogs() {
-      const todayNow = getLiveTodayKey();
-      const q = (document.getElementById("logSearchInput").value || "").trim().toLowerCase();
-      const list = document.getElementById("logsList"); list.innerHTML = "";
-      Array.from(new Set([todayNow, ...Object.keys(state.days)])).sort((a,b) => b.localeCompare(a)).forEach(key => {
-        const d = getDayData(key);
-        const snip = (d.note && d.note.trim()) ? d.note.trim().split("\n")[0] : "بدون مذكرة";
-        if (q && !key.includes(q) && !snip.toLowerCase().includes(q)) return;
-        const done = CLOSING_STEPS.filter(s => getClosingStepState(d, s.id).done).length;
-        const row = document.createElement("div"); row.className = "log-row";
-        row.innerHTML = `<div style="min-width:0; flex:1;"><div class="log-date">${key === todayNow ? "اليوم • " + key : key}</div><div class="log-snippet"></div></div><span class="log-pill ${done ? "done" : ""}">${done}/14</span>`;
-        row.querySelector(".log-snippet").textContent = snip;
-        row.addEventListener("click", () => { state.selectedDate = key; openView("today"); });
-        list.appendChild(row);
-      });
-    }
-    document.getElementById("logSearchInput").addEventListener("input", renderLogs);
+    document.getElementById("addRowBtn").addEventListener("click", () => {
+      const bayan = document.getElementById("inBayan").value.trim();
+      const amount = parseFloat(document.getElementById("inAmount").value) || 0;
+      const type = document.getElementById("inType").value.trim();
+      const item = document.getElementById("inItem").value.trim();
+      const notes = document.getElementById("inNotes").value.trim();
+      if (!bayan && !amount) return;
 
-    const MONTHS_AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-    function renderCalendar() {
-      const todayNow = getLiveTodayKey();
-      document.getElementById("calMonthLabel").textContent = `${MONTHS_AR[state.calMonth]} ${state.calYear}`;
-      const grid = document.getElementById("calGrid"); grid.innerHTML = "";
-      const offset = (new Date(state.calYear, state.calMonth, 1).getDay() + 1) % 7;
-      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
-      for (let i=0;i<offset;i++){ const e = document.createElement("div"); e.className="cal-day empty"; grid.appendChild(e); }
-      for (let d=1;d<=daysInMonth;d++){
-        const key = formatDateKey(new Date(state.calYear, state.calMonth, d));
-        const cell = document.createElement("div"); cell.className="cal-day";
-        if (key === todayNow) cell.classList.add("is-today");
-        if (key === state.selectedDate) cell.classList.add("is-selected");
-        cell.textContent = d;
-        if (state.days[key]) cell.innerHTML += '<span class="dot"></span>';
-        cell.addEventListener("click", () => { state.selectedDate = key; openView("today"); });
-        grid.appendChild(cell);
-      }
-    }
-    document.getElementById("prevMonth").addEventListener("click", () => { state.calMonth--; if (state.calMonth<0){state.calMonth=11;state.calYear--;} renderCalendar(); });
-    document.getElementById("nextMonth").addEventListener("click", () => { state.calMonth++; if (state.calMonth>11){state.calMonth=0;state.calYear++;} renderCalendar(); });
+      getRows().push({ bayan, amount, type, item, notes, unit: "" });
+      saveAll();
+      render();
 
-    function triggerJsonBackup() {
-      const stamp = formatTimeStamp(new Date());
-      state.lastBackupAt = new Date().toISOString(); state.lastBackupLabel = stamp.uiStamp;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); refreshStatus("ملف");
-      const blob = new Blob([localStorage.getItem(STORAGE_KEY) || "{}"], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `يومي-${stamp.fileStamp}.json`; a.click(); URL.revokeObjectURL(url);
-    }
-    document.getElementById("exportJsonBtn").addEventListener("click", () => { triggerJsonBackup(); clearBackupAlert(); });
-    document.getElementById("alertBackupBtn").addEventListener("click", async () => { triggerJsonBackup(); if (typeof window.backupYawmiToCloud === "function") { try { await window.backupYawmiToCloud(); } catch (e) {} } clearBackupAlert(); });
-    document.getElementById("alertDismissBtn").addEventListener("click", () => document.getElementById("backupAlert").classList.remove("show"));
-
-    const jsonInput = document.getElementById("jsonFileInput");
-    document.getElementById("importJsonBtn").addEventListener("click", () => jsonInput.click());
-    jsonInput.addEventListener("change", async e => {
-      const file = e.target.files?.[0]; if (!file) return;
-      try { const txt = await file.text(); JSON.parse(txt); localStorage.setItem(STORAGE_KEY, txt); window.reloadYawmiUI(true); clearBackupAlert(); alert("تم الاسترجاع ✓"); }
-      catch (err) { alert("ملف غير صالح."); }
-      e.target.value = "";
+      document.getElementById("inBayan").value = "";
+      document.getElementById("inAmount").value = "";
+      document.getElementById("inType").value = "";
+      document.getElementById("inItem").value = "";
+      document.getElementById("inNotes").value = "";
     });
 
-    document.getElementById("checkUpdateBtn").addEventListener("click", async () => {
-      if ("serviceWorker" in navigator) {
-        const reg = await navigator.serviceWorker.getRegistration();
-        if (reg) { await reg.update(); if (reg.waiting) document.getElementById("updateBanner").classList.add("show"); else alert("لا يوجد تحديث منتظر."); }
+    document.getElementById("copyExcelBtn").addEventListener("click", async () => {
+      const rows = getRows();
+      const header = ["البيان", "قيمة المنصرف", "نوع الصرف", "اسم الصنف", "ملاحظات", "الوحدة"].join("\t");
+      const lines = rows.map(r => [r.bayan, r.amount, r.type, r.item, r.notes, r.unit].join("\t"));
+      const text = [header, ...lines].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("تم نسخ الجدول — الصقه مباشرة في الإكسيل ✓");
+      } catch (e) {
+        alert("تعذر النسخ التلقائي.");
       }
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
-        const nowKey = getLiveTodayKey();
-        if (nowKey !== liveTodayKey) { syncToLiveToday(true); openView(currentView); }
-      }
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = getRows();
+      const header = ["البيان", "قيمة المنصرف", "نوع الصرف", "اسم الصنف", "ملاحظات", "الوحدة"];
+      const csvRows = [header, ...rows.map(r => [r.bayan, r.amount, r.type, r.item, r.notes, r.unit])];
+      const csv = "\uFEFF" + csvRows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `الخوارج-${currentDate}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
-    loadState(); syncToLiveToday(true); refreshStatus("نسخ احتياطي"); renderGrid();
-    window.reloadYawmiUI = (forceToday = false) => { loadState(); syncToLiveToday(forceToday); refreshStatus("نسخ احتياطي"); openView(currentView); };
-  </script>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-    const app = initializeApp({
-      apiKey: "AIzaSyDB0KB4985-beEwWn_Aieg1DYBmmv1pC0Q",
-      authDomain: "eslam-eef20.firebaseapp.com",
-      databaseURL: "https://eslam-eef20.firebaseio.com",
-      projectId: "eslam-eef20",
-      storageBucket: "eslam-eef20.firebasestorage.app",
-      messagingSenderId: "852383374715",
-      appId: "1:852383374715:web:045e6c6d69d07ac04bb1de",
-      measurementId: "G-F26X3TMZVL"
+    document.getElementById("clearDayBtn").addEventListener("click", () => {
+      if (!confirm(`تفريغ جميع بنود الخوارج ليوم ${currentDate}؟`)) return;
+      allDays[currentDate] = [];
+      saveAll();
+      render();
     });
-    const db = getFirestore(app);
-    window.backupYawmiToCloud = async () => {
-      const now = new Date();
-      const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}-${String(now.getHours()).padStart(2,"0")}-${String(now.getMinutes()).padStart(2,"0")}`;
-      await setDoc(doc(db, "yawmi_backups", "main"), { fileName: `يومي-${stamp}.json`, updatedAt: now.toISOString(), raw: localStorage.getItem("yawmi_app_data_v1") || "{}" }, { merge: true });
-    };
-    window.restoreYawmiFromCloud = async () => {
-      const snap = await getDoc(doc(db, "yawmi_backups", "main"));
-      if (!snap.exists() || !snap.data().raw) return false;
-      localStorage.setItem("yawmi_app_data_v1", snap.data().raw); window.reloadYawmiUI(true); return true;
-    };
-    document.getElementById("cloudBackupBtn").addEventListener("click", async () => { try { await window.backupYawmiToCloud(); window.reloadYawmiUI(false); clearBackupAlert(); alert("تم الحفظ السحابي ☁️"); } catch (e) { alert("تعذر الحفظ."); } });
-    document.getElementById("cloudRestoreBtn").addEventListener("click", async () => { try { const ok = await window.restoreYawmiFromCloud(); if (ok) clearBackupAlert(); alert(ok ? "تم الاسترجاع ✓" : "لا توجد نسخة."); } catch (e) { alert("تعذر الاسترجاع."); } });
-  </script>
 
-  <script>
-    if ("serviceWorker" in navigator) {
-      let waitingWorker = null, refreshing = false;
-      const banner = document.getElementById("updateBanner");
-      const showBanner = w => { waitingWorker = w; banner.classList.add("show"); };
-      document.getElementById("applyUpdateBtn").addEventListener("click", () => { if (waitingWorker) waitingWorker.postMessage({ type: "SKIP_WAITING" }); else window.location.reload(); });
-      navigator.serviceWorker.addEventListener("controllerchange", () => { if (refreshing) return; refreshing = true; window.location.reload(); });
-      window.addEventListener("load", async () => {
-        try {
-          const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
-          if (reg.waiting) showBanner(reg.waiting);
-          reg.addEventListener("updatefound", () => {
-            const nw = reg.installing; if (!nw) return;
-            nw.addEventListener("statechange", () => { if (nw.state === "installed" && navigator.serviceWorker.controller) showBanner(nw); });
-          });
-          reg.update();
-        } catch (e) {}
-      });
-    }
+    loadAll();
+    render();
   </script>
 </body>
 </html>
