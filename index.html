@@ -244,8 +244,8 @@
       background: #fff; color: var(--j-ink); font-family: inherit; font-size: 0.88rem; font-weight: 700;
     }
     .exp-form-grid { display: grid; grid-template-columns: 1.4fr 0.8fr 0.9fr auto; gap: 6px; }
-    .exp-input, .exp-select { border: 1px solid var(--j-line); border-radius: 11px; padding: 7px 8px; background: var(--j-paper); font-family: inherit; font-size: 0.88rem; min-width: 0; outline: none; }
-    .exp-summary-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.8rem; font-weight: 700; }
+    .exp-input, .exp-select { border: 1px solid var(--j-line); border-radius: 11px; padding: 8px 10px; background: var(--j-paper); font-family: inherit; font-size: 0.9rem; min-width: 0; outline: none; width: 100%; }
+    .exp-summary-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.8rem; font-weight: 700; }
     .exp-chip { background: var(--j-tile-bg); border-radius: 99px; padding: 3px 9px; color: var(--j-accent); }
     .exp-chip.warn { background: #fef3c7; color: #92400e; }
     .exp-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--j-line); border-radius: 13px; background: #fff; margin-top: 8px; }
@@ -253,15 +253,32 @@
     .exp-table th, .exp-table td { border-bottom: 1px solid var(--j-line); padding: 8px 6px; text-align: center; }
     .exp-table th { background: var(--j-tile-bg); color: var(--j-accent); font-weight: 700; }
     .exp-table tr.posted td { background: var(--j-ok-bg); }
-    .exp-mini-btn { border: 1px solid var(--j-line); background: #fff; border-radius: 7px; padding: 2px 7px; font-family: inherit; font-weight: 700; cursor: pointer; }
+    .exp-mini-btn { border: 1px solid var(--j-line); background: #fff; border-radius: 8px; padding: 4px 9px; font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
 
-    .kh-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    /* فلاتر وفورم الخوارج (مريح على الموبايل) */
+    .kh-filters {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .kh-filters::-webkit-scrollbar { display: none; }
     .kh-filter-btn {
+      flex-shrink: 0;
       border: 1px solid var(--j-line); background: var(--j-tile-bg); color: var(--j-ink);
-      border-radius: 99px; padding: 4px 10px; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      border-radius: 99px; padding: 4px 11px; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
     .kh-filter-btn.active { background: var(--j-accent); border-color: var(--j-accent); color: #fff; }
-    .kh-form { display: grid; grid-template-columns: 1.5fr 0.8fr 1fr auto; gap: 6px; margin-bottom: 8px; }
+    .kh-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    #khBayanInput { grid-column: 1 / -1; }
+    #addKhBtn { min-height: 40px; }
     .kh-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 9px 10px; border-radius: 13px; background: var(--j-paper); border: 1px solid var(--j-line); margin-bottom: 7px;
@@ -478,6 +495,14 @@
         <div class="card-head">
           <strong class="card-title">الخوارج</strong>
           <button type="button" id="pushKhToClosingBtn" class="add-btn" style="padding:4px 10px; font-size:0.8rem;">ترحيل لبند 13</button>
+        </div>
+
+        <div class="exp-date-bar">
+          <label for="khDatePicker" style="font-size:0.86rem; font-weight:700; color:var(--j-accent);">تاريخ الخوارج:</label>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="date" id="khDatePicker" class="exp-date-input" />
+            <button type="button" id="khTodayBtn" class="exp-mini-btn">اليوم</button>
+          </div>
         </div>
 
         <div class="exp-date-bar" style="flex-wrap:wrap;">
@@ -776,6 +801,16 @@
       saveState(); alert(`تم ترحيل مصاريف ${state.selectedDate} للبند 13 ✓`);
     });
 
+    const khDatePicker = document.getElementById("khDatePicker");
+    khDatePicker.addEventListener("change", (e) => {
+      if (!e.target.value) return;
+      state.selectedDate = e.target.value;
+      const d = new Date(`${state.selectedDate}T12:00:00`);
+      if (!Number.isNaN(d.getTime())) { state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); }
+      renderKhawareg(); renderGrid();
+    });
+    document.getElementById("khTodayBtn").addEventListener("click", () => { syncToLiveToday(true); renderKhawareg(); renderGrid(); });
+
     document.querySelectorAll(".kh-filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".kh-filter-btn").forEach(b => b.classList.remove("active"));
@@ -786,6 +821,7 @@
     });
 
     function renderKhawareg() {
+      khDatePicker.value = state.selectedDate;
       const day = getDayData(state.selectedDate);
       const all = day.khawareg || [];
       const total = all.reduce((s, x) => s + (Number(x.amount) || 0), 0);
