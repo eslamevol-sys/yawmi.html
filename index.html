@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
 
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
   <style>
     :root {
       --j-ink: #1b2421;
@@ -253,7 +255,6 @@
     .exp-table tr.posted td { background: var(--j-ok-bg); }
     .exp-mini-btn { border: 1px solid var(--j-line); background: #fff; border-radius: 7px; padding: 2px 7px; font-family: inherit; font-weight: 700; cursor: pointer; }
 
-    /* تنسيقات قسم الخوارج */
     .kh-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .kh-filter-btn {
       border: 1px solid var(--j-line); background: var(--j-tile-bg); color: var(--j-ink);
@@ -472,12 +473,25 @@
       </div>
     </section>
 
-    <!-- قسم الخوارج (بند زيادة مع الشغل) -->
     <section id="view-khawareg" class="view-panel">
       <div class="card">
         <div class="card-head">
           <strong class="card-title">الخوارج</strong>
           <button type="button" id="pushKhToClosingBtn" class="add-btn" style="padding:4px 10px; font-size:0.8rem;">ترحيل لبند 13</button>
+        </div>
+
+        <div class="exp-date-bar" style="flex-wrap:wrap;">
+          <button type="button" id="scanKhImgBtn" class="closing-sec-btn primary" style="flex:1;">📷 تصوير / استخراج الخوارج</button>
+          <input type="file" id="khImgInput" accept="image/*" capture="environment" hidden />
+        </div>
+        <div id="khScanStatus" class="kh-meta" style="margin-bottom:8px;"></div>
+
+        <div id="khDraftBox" style="display:none; background:var(--j-paper); border:1px solid var(--j-line); border-radius:14px; padding:10px; margin-bottom:10px;">
+          <div class="card-head">
+            <strong class="card-title">مراجعة البنود المستخرجة</strong>
+            <button type="button" id="applyKhDraftBtn" class="add-btn" style="padding:4px 10px; font-size:0.8rem;">اعتماد الكل</button>
+          </div>
+          <textarea id="khDraftText" class="note-area" style="min-height:120px; font-size:0.88rem;" placeholder="كل سطر: البيان | القيمة"></textarea>
         </div>
 
         <div class="kh-filters">
@@ -762,7 +776,7 @@
       saveState(); alert(`تم ترحيل مصاريف ${state.selectedDate} للبند 13 ✓`);
     });
 
-    // منطق الخوارج
+    // منطق الخوارج + استخراج الصور OCR
     document.querySelectorAll(".kh-filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".kh-filter-btn").forEach(b => b.classList.remove("active"));
@@ -841,6 +855,77 @@
       const st = getClosingStepState(day, "expenses_post");
       st.values.f_1 = `خوارج: ${khTotal}`;
       saveState(); alert("تم ترحيل إجمالي الخوارج لبند 13 ✓");
+    });
+
+    const khImgInput = document.getElementById("khImgInput");
+    const khScanStatus = document.getElementById("khScanStatus");
+    const khDraftBox = document.getElementById("khDraftBox");
+    const khDraftText = document.getElementById("khDraftText");
+
+    function parseKhLinesFromOcr(rawText) {
+      return rawText
+        .split(/\r?\n/)
+        .map(line => line.replace(/[|•]/g, " ").trim())
+        .filter(line => line.length > 1)
+        .map(line => {
+          const m = line.match(/(.+?)\s+(-?\d+(?:[.,]\d+)?)\s*$/);
+          if (m) return `${m[1].trim()} | ${parseFloat(m[2].replace(",", ".")) || 0}`;
+          return `${line} | 0`;
+        });
+    }
+
+    document.getElementById("scanKhImgBtn").addEventListener("click", () => khImgInput.click());
+
+    khImgInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      khDraftBox.style.display = "block";
+      khScanStatus.textContent = "⏳ جاري قراءة الصورة واستخراج البنود...";
+      try {
+        const res = await Tesseract.recognize(file, "ara+eng");
+        const parsed = parseKhLinesFromOcr(res.data?.text || "");
+        khDraftText.value = parsed.join("\n");
+        khScanStatus.textContent = `✓ تم استخراج ${parsed.length} سطر — راجعهم ثم اضغط اعتماد الكل.`;
+      } catch (err) {
+        khScanStatus.textContent = "تعذر القراءة التلقائية؛ يمكنك لصق أو كتابة الأسطر يدوياً هنا.";
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("applyKhDraftBtn").addEventListener("click", () => {
+      const lines = khDraftText.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return;
+      const day = getDayData(state.selectedDate);
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      lines.forEach(line => {
+        const parts = line.split("|");
+        const bayan = (parts[0] || "").trim();
+        const amount = parseFloat((parts[1] || "0").replace(/[^\d.]/g, "")) || 0;
+        if (!bayan && !amount) return;
+
+        let tag = "general";
+        if (/يرد\s*غد|غدا/.test(bayan)) tag = "return_tomorrow";
+        else if (/اوردر|أوردر|حساب/.test(bayan)) tag = "order_account";
+        else if (/سلف|عهد|موظف/.test(bayan)) tag = "advance";
+
+        day.khawareg.push({
+          id: "kh_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          bayan: bayan || "بند مستخرج",
+          amount,
+          tag,
+          time,
+          settled: false
+        });
+      });
+
+      khDraftBox.style.display = "none";
+      khDraftText.value = "";
+      khScanStatus.textContent = "";
+      saveState();
+      renderKhawareg();
+      renderGrid();
     });
 
     let activeVisaStepId = "visa";
